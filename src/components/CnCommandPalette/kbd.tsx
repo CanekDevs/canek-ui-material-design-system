@@ -24,7 +24,7 @@ export const KbdKeys = ({ hotkey, keys }: { hotkey?: string; keys?: string[] }) 
             justifyContent: "center",
             fontFamily: "inherit",
             fontSize: "var(--cn-font-size-xs, 11px)",
-            fontWeight: 600,
+            fontWeight: 700,
             lineHeight: 1,
             color: "var(--cn-color-text-muted, #6e7682)",
             backgroundColor: "var(--cn-color-surface-sunken, #f4f5f7)",

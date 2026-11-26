@@ -188,7 +188,7 @@ export const CnTopBar = forwardRef<HTMLElement, CnTopBarProps>(function CnTopBar
             flexShrink: 1,
             maxWidth: "40%",
             fontSize: "var(--cn-font-size-lg, 16px)",
-            fontWeight: 600,
+            fontWeight: 500,
             overflow: "hidden",
             textOverflow: "ellipsis",
             whiteSpace: "nowrap",
@@ -318,7 +318,7 @@ export const CnTopBar = forwardRef<HTMLElement, CnTopBarProps>(function CnTopBar
             }}
           >
             <Box sx={{ px: "16px", py: "8px", minWidth: 0 }} aria-hidden>
-              <Typography sx={{ fontSize: "14px", fontWeight: 600, overflowWrap: "anywhere" }}>
+              <Typography sx={{ fontSize: "14px", fontWeight: 500, overflowWrap: "anywhere" }}>
                 {user.name}
               </Typography>
               {user.detail && (

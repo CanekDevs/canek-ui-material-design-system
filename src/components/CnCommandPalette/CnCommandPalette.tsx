@@ -272,7 +272,7 @@ export function CnCommandPalette({
                     px: "10px",
                     py: "6px",
                     fontSize: "var(--cn-font-size-xs, 11px)",
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: "0.04em",
                     textTransform: "uppercase",
                     color: "var(--cn-color-text-muted, #6e7682)",
