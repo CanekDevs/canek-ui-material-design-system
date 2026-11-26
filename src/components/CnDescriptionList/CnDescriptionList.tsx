@@ -105,7 +105,7 @@ const CopyButton = ({
         height: "24px",
         borderRadius: "var(--cn-radius-sm, 4px)",
         color: copied
-          ? "var(--cn-color-success-600, #228740)"
+          ? "var(--cn-color-control-success-fg, var(--cn-color-success-600, #228740))"
           : "var(--cn-color-text-muted, #6e7682)",
         "&:hover": { backgroundColor: "var(--cn-color-surface-sunken, #f4f5f7)" },
         "&.Mui-focusVisible": {

@@ -298,7 +298,9 @@ export const CnRecordHeader = forwardRef<HTMLElement, CnRecordHeaderProps>(funct
                       sx={{
                         gap: "12px",
                         fontSize: "14px",
-                        color: action.danger ? "var(--cn-color-error-600, #b52f2f)" : undefined,
+                        color: action.danger
+                          ? "var(--cn-color-control-error-fg, var(--cn-color-error-600, #b52f2f))"
+                          : undefined,
                       }}
                     >
                       {action.icon && <CnIcon name={action.icon} size={18} />}

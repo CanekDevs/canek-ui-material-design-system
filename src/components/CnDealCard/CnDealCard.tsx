@@ -234,7 +234,7 @@ export const CnDealCard = forwardRef<HTMLDivElement, CnDealCardProps>(function C
             minWidth: 0,
             fontSize: "12px",
             color: nextActivity.overdue
-              ? "var(--cn-color-error-700, #8f2525)"
+              ? "var(--cn-color-control-error-fg-strong, var(--cn-color-error-700, #8f2525))"
               : "var(--cn-color-text-muted, #6e7682)",
           }}
         >
@@ -297,10 +297,10 @@ export const CnDealCard = forwardRef<HTMLDivElement, CnDealCardProps>(function C
     p: compact ? "12px" : "16px",
     border: "1px solid",
     borderColor: selected
-      ? "var(--cn-color-brand-600, #254d87)"
+      ? "var(--cn-color-tone-primary-main, var(--cn-color-brand-600, #254d87))"
       : "var(--cn-color-border, #dde0e4)",
     boxShadow: selected
-      ? "0 0 0 1px var(--cn-color-brand-600, #254d87)"
+      ? "0 0 0 1px var(--cn-color-tone-primary-main, var(--cn-color-brand-600, #254d87))"
       : "var(--cn-shadow-xs, none)",
     borderRadius: "var(--cn-radius-md, 8px)",
     backgroundColor: "var(--cn-color-surface, #ffffff)",

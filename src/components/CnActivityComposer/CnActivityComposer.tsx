@@ -349,7 +349,8 @@ export const CnActivityComposer = forwardRef<HTMLFormElement, CnActivityComposer
                 outline: "none",
                 "&::placeholder": { color: "var(--cn-color-text-subtle, #8a919b)", opacity: 1 },
                 "&:focus": {
-                  borderColor: "var(--cn-color-brand-600, #254d87)",
+                  borderColor:
+                    "var(--cn-color-tone-primary-main, var(--cn-color-brand-600, #254d87))",
                   boxShadow: "var(--cn-shadow-focus, 0 0 0 3px rgba(61, 90, 254, 0.35))",
                 },
                 "&:disabled": {
@@ -506,7 +507,8 @@ export const CnActivityComposer = forwardRef<HTMLFormElement, CnActivityComposer
               role="alert"
               sx={{
                 fontSize: "13px",
-                color: "var(--cn-color-error-700, #8f2525)",
+                color:
+                  "var(--cn-color-control-error-fg-strong, var(--cn-color-error-700, #8f2525))",
                 overflowWrap: "anywhere",
               }}
             >
