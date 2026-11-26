@@ -185,7 +185,7 @@ export const CnEmailComposer = forwardRef<HTMLDivElement, CnEmailComposerProps>(
       borderRadius: "var(--cn-radius-sm, 6px)",
       fontFamily: "inherit",
       fontSize: "var(--cn-font-size-sm, 12px)",
-      fontWeight: 600,
+      fontWeight: 700,
       color: "var(--cn-color-text-muted, #6e7682)",
       "&:hover": { backgroundColor: "var(--cn-color-hover, rgba(0, 0, 0, 0.04))" },
       "&.Mui-focusVisible": {
@@ -401,7 +401,7 @@ export const CnEmailComposer = forwardRef<HTMLDivElement, CnEmailComposerProps>(
             >
               Para: {draft.to.join(", ") || "—"}
             </Box>
-            <Box sx={{ fontWeight: 600, overflowWrap: "anywhere" }}>
+            <Box sx={{ fontWeight: 500, overflowWrap: "anywhere" }}>
               {fillVariables(draft.subject, variables) || "(Sin asunto)"}
             </Box>
             <CnRichTextField

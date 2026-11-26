@@ -279,7 +279,7 @@ export const CnConversationList = forwardRef<HTMLDivElement, CnConversationListP
                       px: "8px",
                       py: "4px",
                       fontSize: "var(--cn-font-size-xs, 11px)",
-                      fontWeight: 600,
+                      fontWeight: 700,
                       letterSpacing: "0.04em",
                       textTransform: "uppercase",
                       color: "var(--cn-color-text-muted, #6e7682)",
@@ -479,8 +479,10 @@ export const CnConversationList = forwardRef<HTMLDivElement, CnConversationListP
                                       justifyContent: "center",
                                       fontSize: "var(--cn-font-size-xs, 11px)",
                                       fontWeight: 700,
-                                      color: "var(--cn-color-tone-on-solid, #ffffff)",
-                                      backgroundColor: "var(--cn-color-brand-600, #254d87)",
+                                      color:
+                                        "var(--cn-color-control-primary-fg-strong, var(--cn-color-brand-700, #1c3d6d))",
+                                      backgroundColor:
+                                        "var(--cn-color-tone-primary-soft-hover, var(--cn-color-brand-100, #d4e0f4))",
                                     }}
                                   >
                                     {(c.unread ?? 0) > 99 ? "99+" : c.unread}
