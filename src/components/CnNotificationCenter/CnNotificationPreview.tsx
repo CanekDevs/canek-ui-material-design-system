@@ -130,7 +130,10 @@ export const CnNotificationPreview = ({
                 display: "block",
                 textAlign: "left",
                 borderRadius: "4px",
-                "&.Mui-focusVisible": { outline: "2px solid var(--cn-color-brand-500, #3562a6)" },
+                "&.Mui-focusVisible": {
+                  outline:
+                    "2px solid var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
+                },
               }}
             >
               <Box

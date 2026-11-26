@@ -205,7 +205,8 @@ export const CnOtpField = forwardRef<HTMLDivElement, CnOtpFieldProps>(function C
                 sx={{
                   width: 8,
                   height: 2,
-                  backgroundColor: "var(--cn-color-neutral-300, #c5cad0)",
+                  backgroundColor:
+                    "var(--cn-color-border-strong, var(--cn-color-neutral-300, #c5cad0))",
                 }}
               />
             )}
@@ -250,18 +251,18 @@ export const CnOtpField = forwardRef<HTMLDivElement, CnOtpFieldProps>(function C
                 borderRadius: "var(--cn-radius-md, 8px)",
                 border: "1px solid",
                 borderColor: control.error
-                  ? "var(--cn-color-error-500, #d63c3c)"
+                  ? "var(--cn-color-field-error, var(--cn-color-error-500, #d63c3c))"
                   : char
-                    ? "var(--cn-color-brand-300, #7c9fdc)"
+                    ? "var(--cn-color-field-focus-outline, var(--cn-color-brand-300, #7c9fdc))"
                     : "var(--cn-color-border, #dde0e4)",
                 backgroundColor: disabled
-                  ? "var(--cn-color-neutral-100, #f4f5f7)"
+                  ? "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))"
                   : "var(--cn-color-surface, #ffffff)",
                 outline: "none",
-                caretColor: "var(--cn-color-brand-500, #3562a6)",
+                caretColor: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
                 transition: "border-color 120ms ease, box-shadow 120ms ease",
                 "&:focus": {
-                  borderColor: "var(--cn-color-brand-500, #3562a6)",
+                  borderColor: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
                   boxShadow: "0 0 0 3px rgba(var(--cn-color-rgb-brand-500, 53, 98, 166), 0.18)",
                 },
               }}

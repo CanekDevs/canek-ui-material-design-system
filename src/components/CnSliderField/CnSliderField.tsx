@@ -188,8 +188,8 @@ export const CnSliderField = forwardRef<HTMLDivElement, CnSliderFieldProps>(func
           }}
           sx={{
             color: control.error
-              ? "var(--cn-color-error-500, #d63c3c)"
-              : "var(--cn-color-brand-600, #254d87)",
+              ? "var(--cn-color-field-error, var(--cn-color-error-500, #d63c3c))"
+              : "var(--cn-color-control-primary-fg, var(--cn-color-brand-600, #254d87))",
             "& .MuiSlider-markLabel": { fontSize: "var(--cn-font-size-xs, 11px)" },
           }}
         />

@@ -24,7 +24,10 @@ export const OptionMedia = ({ option, size = 24 }: { option: CnFieldOption; size
     return (
       <Box
         component="span"
-        sx={{ display: "inline-flex", color: "var(--cn-color-neutral-500, #6e7682)" }}
+        sx={{
+          display: "inline-flex",
+          color: "var(--cn-color-text-muted, var(--cn-color-neutral-500, #6e7682))",
+        }}
       >
         <CnIcon name={option.icon} size={Math.round(size * 0.75)} />
       </Box>
@@ -43,8 +46,9 @@ export const OptionMedia = ({ option, size = 24 }: { option: CnFieldOption; size
         height: size,
         fontSize: size * 0.42,
         fontWeight: 600,
-        color: "var(--cn-color-brand-700, #1c3d6d)",
-        backgroundColor: "var(--cn-color-brand-100, #d4e0f4)",
+        color: "var(--cn-color-control-primary-fg-strong, var(--cn-color-brand-700, #1c3d6d))",
+        backgroundColor:
+          "var(--cn-color-tone-primary-soft-hover, var(--cn-color-brand-100, #d4e0f4))",
       }}
     >
       {initials}

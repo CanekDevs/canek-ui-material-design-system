@@ -347,7 +347,7 @@ export const CnSelectFieldMenu = ({
                   aria-hidden
                   sx={{
                     fontSize: 18,
-                    color: "var(--cn-color-brand-600, #254d87)",
+                    color: "var(--cn-color-control-primary-fg, var(--cn-color-brand-600, #254d87))",
                     visibility: selected ? "visible" : "hidden",
                   }}
                 />
@@ -396,7 +396,12 @@ export const CnSelectFieldMenu = ({
             borderBottom: "1px solid var(--cn-color-border, #dde0e4)",
           }}
         >
-          <SearchIcon sx={{ fontSize: 16, color: "var(--cn-color-neutral-400, #9aa1aa)" }} />
+          <SearchIcon
+            sx={{
+              fontSize: 16,
+              color: "var(--cn-color-text-subtle, var(--cn-color-neutral-400, #9aa1aa))",
+            }}
+          />
           <InputBase
             autoFocus
             value={query}
@@ -474,8 +479,8 @@ const rowSx = (active: boolean, selected: boolean, disabled: boolean) => ({
   fontSize: "var(--cn-font-size-base, 13px)",
   fontWeight: selected ? 600 : 400,
   backgroundColor: active
-    ? "var(--cn-color-neutral-100, #f4f5f7)"
+    ? "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))"
     : selected
-      ? "var(--cn-color-brand-50, #eef3fb)"
+      ? "var(--cn-color-tone-primary-soft, var(--cn-color-brand-50, #eef3fb))"
       : undefined,
 });

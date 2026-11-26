@@ -287,7 +287,10 @@ export const CnKeyValueField = forwardRef<HTMLFieldSetElement, CnKeyValueFieldPr
                     size="small"
                     aria-label={`Eliminar fila ${index + 1}`}
                     onClick={() => emit(pairs.filter((_, i) => i !== index))}
-                    sx={{ mt: "6px", color: "var(--cn-color-error-600, #b52f2f)" }}
+                    sx={{
+                      mt: "6px",
+                      color: "var(--cn-color-control-error-fg, var(--cn-color-error-600, #b52f2f))",
+                    }}
                   >
                     <DeleteOutlineIcon fontSize="small" />
                   </IconButton>

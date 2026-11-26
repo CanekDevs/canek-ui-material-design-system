@@ -512,7 +512,7 @@ export const CnTreeSelectField = forwardRef<HTMLDivElement, CnTreeSelectFieldPro
                   )}
                   <ArrowDropDownIcon
                     sx={{
-                      color: "var(--cn-color-neutral-500, #6e7682)",
+                      color: "var(--cn-color-text-muted, var(--cn-color-neutral-500, #6e7682))",
                       transform: open ? "rotate(180deg)" : "none",
                     }}
                   />
@@ -554,7 +554,12 @@ export const CnTreeSelectField = forwardRef<HTMLDivElement, CnTreeSelectFieldPro
                 borderBottom: "1px solid var(--cn-color-border, #dde0e4)",
               }}
             >
-              <SearchIcon sx={{ fontSize: 16, color: "var(--cn-color-neutral-400, #9aa1aa)" }} />
+              <SearchIcon
+                sx={{
+                  fontSize: 16,
+                  color: "var(--cn-color-text-subtle, var(--cn-color-neutral-400, #9aa1aa))",
+                }}
+              />
               <InputBase
                 autoFocus
                 value={query}
@@ -630,10 +635,13 @@ export const CnTreeSelectField = forwardRef<HTMLDivElement, CnTreeSelectFieldPro
                     fontSize: "var(--cn-font-size-base, 13px)",
                     fontWeight: !multiple && isChecked ? 600 : 400,
                     backgroundColor:
-                      !multiple && isChecked ? "var(--cn-color-brand-50, #eef3fb)" : undefined,
+                      !multiple && isChecked
+                        ? "var(--cn-color-tone-primary-soft, var(--cn-color-brand-50, #eef3fb))"
+                        : undefined,
                     outline: "none",
                     "&:hover, &:focus-visible": {
-                      backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+                      backgroundColor:
+                        "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))",
                     },
                   }}
                 >

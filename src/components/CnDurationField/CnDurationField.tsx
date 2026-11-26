@@ -345,13 +345,14 @@ export const CnDurationField = forwardRef<HTMLFieldSetElement, CnDurationFieldPr
                     fontWeight: 500,
                     border: "1px solid var(--cn-color-border, #dde0e4)",
                     backgroundColor: active
-                      ? "var(--cn-color-brand-50, #eef3fb)"
+                      ? "var(--cn-color-tone-primary-soft, var(--cn-color-brand-50, #eef3fb))"
                       : "var(--cn-color-surface, #ffffff)",
                     color: active
-                      ? "var(--cn-color-brand-700, #1d3d6b)"
+                      ? "var(--cn-color-control-primary-fg-strong, var(--cn-color-brand-700, #1d3d6b))"
                       : "var(--cn-color-text-muted, #6e7682)",
                     "&.Mui-focusVisible": {
-                      outline: "2px solid var(--cn-color-brand-300, #7c9fdc)",
+                      outline:
+                        "2px solid var(--cn-color-field-focus-outline, var(--cn-color-brand-300, #7c9fdc))",
                       outlineOffset: 2,
                     },
                   }}

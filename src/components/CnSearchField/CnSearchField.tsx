@@ -480,7 +480,11 @@ export const CnSearchField = forwardRef<HTMLDivElement, CnSearchFieldProps>(func
                   recentStore.delete(storeKey);
                   setRecent([]);
                 }}
-                sx={{ fontSize: 11, color: "var(--cn-color-brand-600, #254d87)", fontWeight: 600 }}
+                sx={{
+                  fontSize: 11,
+                  color: "var(--cn-color-control-primary-fg, var(--cn-color-brand-600, #254d87))",
+                  fontWeight: 600,
+                }}
               >
                 Borrar
               </ButtonBase>
@@ -530,7 +534,9 @@ export const CnSearchField = forwardRef<HTMLDivElement, CnSearchFieldProps>(func
                     cursor: "pointer",
                     fontSize: 13,
                     backgroundColor:
-                      index === active ? "var(--cn-color-neutral-100, #f4f5f7)" : "transparent",
+                      index === active
+                        ? "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))"
+                        : "transparent",
                   }}
                 >
                   {showRecent && (

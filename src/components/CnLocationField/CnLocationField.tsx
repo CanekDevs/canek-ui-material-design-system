@@ -414,7 +414,7 @@ export const CnLocationField = forwardRef<HTMLFieldSetElement, CnLocationFieldPr
                   height: mapHeight,
                   borderRadius: "var(--cn-radius-md, 8px)",
                   border: "1px solid var(--cn-color-border, #dde0e4)",
-                  backgroundColor: "var(--cn-color-neutral-50, #fafbfc)",
+                  backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))",
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",

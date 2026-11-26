@@ -317,7 +317,7 @@ export const CnSectionCard = forwardRef<HTMLDivElement, CnSectionCardProps>(func
             zIndex: 2,
             backgroundColor:
               resolvedVariant === "filled"
-                ? "var(--cn-color-neutral-100, #f4f5f7)"
+                ? "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))"
                 : "var(--cn-color-surface, #ffffff)",
             borderTopLeftRadius: "inherit",
             borderTopRightRadius: "inherit",

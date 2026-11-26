@@ -46,13 +46,13 @@ const SIZE_MAP: Record<CnIconSize, number> = {
 
 const COLOR_MAP: Record<CnIconColor, string> = {
   inherit: "currentColor",
-  primary: "var(--cn-color-brand-600, #254d87)",
-  secondary: "var(--cn-color-neutral-700, #363d45)",
-  success: "var(--cn-color-success-600, #228740)",
-  warning: "var(--cn-color-warning-600, #b8831a)",
-  error: "var(--cn-color-error-600, #b52f2f)",
-  info: "var(--cn-color-info-600, #2367a8)",
-  accent: "var(--cn-color-accent-500, #3d5afe)",
+  primary: "var(--cn-color-control-primary-fg, var(--cn-color-brand-600, #254d87))",
+  secondary: "var(--cn-color-control-secondary-fg, var(--cn-color-neutral-700, #363d45))",
+  success: "var(--cn-color-control-success-fg, var(--cn-color-success-600, #228740))",
+  warning: "var(--cn-color-control-warning-fg, var(--cn-color-warning-600, #b8831a))",
+  error: "var(--cn-color-control-error-fg, var(--cn-color-error-600, #b52f2f))",
+  info: "var(--cn-color-control-info-fg, var(--cn-color-info-600, #2367a8))",
+  accent: "var(--cn-color-control-accent-fg, var(--cn-color-accent-500, #3d5afe))",
   muted: "var(--cn-color-text-muted, #6e7682)",
   subtle: "var(--cn-color-text-subtle, #9aa1aa)",
 };

@@ -80,12 +80,14 @@ const DefaultLink = ({ href, children, className, onClick }: CnLinkComponentProp
 
 const linkSx = {
   "& a, & .cn-breadcrumb-link": {
-    color: "var(--cn-color-brand-600, #254d87)",
+    color: "var(--cn-color-control-primary-fg, var(--cn-color-brand-600, #254d87))",
     textDecoration: "none",
     fontWeight: 500,
     borderRadius: "var(--cn-radius-xs, 4px)",
     "&:hover": { textDecoration: "underline" },
-    "&:focus-visible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+    "&:focus-visible": {
+      outline: "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+    },
   },
 };
 
@@ -155,7 +157,7 @@ export const CnPageContainer = forwardRef<HTMLDivElement, CnPageContainerProps>(
               sx={{
                 border: "1px solid var(--cn-color-border, #dde0e4)",
                 borderRadius: "var(--cn-radius-md, 8px)",
-                color: "var(--cn-color-neutral-600, #4e5660)",
+                color: "var(--cn-color-control-neutral-fg, var(--cn-color-neutral-600, #4e5660))",
               }}
             >
               <ArrowBackRoundedIcon fontSize="small" />
@@ -173,8 +175,9 @@ export const CnPageContainer = forwardRef<HTMLDivElement, CnPageContainerProps>(
               alignItems: "center",
               justifyContent: "center",
               borderRadius: "var(--cn-radius-md, 8px)",
-              backgroundColor: "var(--cn-color-brand-50, #eef3fb)",
-              color: "var(--cn-color-brand-600, #254d87)",
+              backgroundColor:
+                "var(--cn-color-tone-primary-soft, var(--cn-color-brand-50, #eef3fb))",
+              color: "var(--cn-color-control-primary-fg, var(--cn-color-brand-600, #254d87))",
             }}
           >
             <CnIcon name={icon} size="md" />
@@ -328,7 +331,11 @@ export const CnPageContainer = forwardRef<HTMLDivElement, CnPageContainerProps>(
                         {!last && (
                           <NavigateNextIcon
                             aria-hidden
-                            sx={{ fontSize: 14, color: "var(--cn-color-neutral-400, #9aa1aa)" }}
+                            sx={{
+                              fontSize: 14,
+                              color:
+                                "var(--cn-color-text-subtle, var(--cn-color-neutral-400, #9aa1aa))",
+                            }}
                           />
                         )}
                       </Box>

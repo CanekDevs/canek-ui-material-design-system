@@ -267,7 +267,8 @@ export const CnTimeRangeField = forwardRef<HTMLDivElement, CnTimeRangeFieldProps
                 fontSize: "var(--cn-font-size-sm, 12px)",
                 fontWeight: 600,
                 textAlign: "center",
-                backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+                backgroundColor:
+                  "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))",
                 color:
                   minutes === null
                     ? "var(--cn-color-text-subtle, #9aa1aa)"

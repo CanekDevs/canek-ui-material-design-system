@@ -240,14 +240,16 @@ export const CnTagsField = forwardRef<HTMLDivElement, CnTagsFieldProps>(function
           borderRadius: "var(--cn-radius-md, 8px)",
           border: "1px solid",
           borderColor: control.error
-            ? "var(--cn-color-error-500, #d63c3c)"
+            ? "var(--cn-color-field-error, var(--cn-color-error-500, #d63c3c))"
             : focused
-              ? "var(--cn-color-brand-500, #3562a6)"
+              ? "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))"
               : "var(--cn-color-border, #dde0e4)",
           boxShadow:
-            focused && !control.error ? "0 0 0 1px var(--cn-color-brand-500, #3562a6)" : "none",
+            focused && !control.error
+              ? "0 0 0 1px var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))"
+              : "none",
           backgroundColor: disabled
-            ? "var(--cn-color-neutral-100, #f4f5f7)"
+            ? "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))"
             : "var(--cn-color-surface, #ffffff)",
           transition: "border-color 140ms ease, box-shadow 140ms ease",
         }}
@@ -333,7 +335,10 @@ export const CnTagsField = forwardRef<HTMLDivElement, CnTagsFieldProps>(function
                 py: "6px",
                 cursor: "pointer",
                 fontSize: "var(--cn-font-size-base, 13px)",
-                "&:hover": { backgroundColor: "var(--cn-color-brand-50, #eef3fb)" },
+                "&:hover": {
+                  backgroundColor:
+                    "var(--cn-color-tone-primary-soft, var(--cn-color-brand-50, #eef3fb))",
+                },
               }}
             >
               {suggestion}

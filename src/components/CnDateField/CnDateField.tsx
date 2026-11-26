@@ -579,7 +579,9 @@ export const CnDateField = forwardRef<HTMLDivElement, CnDateFieldProps>(function
                       setDraft("");
                       emit("");
                     }}
-                    sx={{ color: "var(--cn-color-neutral-500, #6e7682)" }}
+                    sx={{
+                      color: "var(--cn-color-text-muted, var(--cn-color-neutral-500, #6e7682))",
+                    }}
                   >
                     <ClearIcon fontSize="small" />
                   </IconButton>
@@ -594,8 +596,8 @@ export const CnDateField = forwardRef<HTMLDivElement, CnDateFieldProps>(function
                   onClick={openPicker}
                   sx={{
                     color: open
-                      ? "var(--cn-color-brand-600, #254d87)"
-                      : "var(--cn-color-neutral-500, #6e7682)",
+                      ? "var(--cn-color-control-primary-fg, var(--cn-color-brand-600, #254d87))"
+                      : "var(--cn-color-text-muted, var(--cn-color-neutral-500, #6e7682))",
                   }}
                 >
                   <PickerIcon fontSize="small" />

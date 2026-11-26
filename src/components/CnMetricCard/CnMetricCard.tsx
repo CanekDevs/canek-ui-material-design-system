@@ -637,9 +637,11 @@ export const CnMetricCard = forwardRef<HTMLDivElement, CnMetricCardProps>(functi
     transition: "box-shadow 140ms ease, border-color 140ms ease",
     ...((onClick || href) && {
       cursor: "pointer",
-      "&:hover": { borderColor: "var(--cn-color-brand-300, #7c9fdc)" },
+      "&:hover": {
+        borderColor: "var(--cn-color-field-focus-outline, var(--cn-color-brand-300, #7c9fdc))",
+      },
       "&.Mui-focusVisible": {
-        outline: "2px solid var(--cn-color-brand-400, #5081c4)",
+        outline: "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
         outlineOffset: 2,
       },
     }),

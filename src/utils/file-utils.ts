@@ -222,34 +222,54 @@ export const FILE_KIND_META: Record<
   { icon: string; color: string; label: string }
 > = {
   image: { icon: "image", color: "var(--cn-color-info-500, #2f7dc4)", label: "Imagen" },
-  video: { icon: "movie", color: "var(--cn-color-accent-500, #3d5afe)", label: "Video" },
-  audio: { icon: "audio_file", color: "var(--cn-color-warning-600, #b8831a)", label: "Audio" },
-  pdf: { icon: "picture_as_pdf", color: "var(--cn-color-error-500, #d63c3c)", label: "PDF" },
+  video: {
+    icon: "movie",
+    color: "var(--cn-color-control-accent-fg, var(--cn-color-accent-500, #3d5afe))",
+    label: "Video",
+  },
+  audio: {
+    icon: "audio_file",
+    color: "var(--cn-color-control-warning-fg, var(--cn-color-warning-600, #b8831a))",
+    label: "Audio",
+  },
+  pdf: {
+    icon: "picture_as_pdf",
+    color: "var(--cn-color-field-error, var(--cn-color-error-500, #d63c3c))",
+    label: "PDF",
+  },
   document: {
     icon: "description",
-    color: "var(--cn-color-brand-500, #3562a6)",
+    color: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
     label: "Documento",
   },
   spreadsheet: {
     icon: "table_chart",
-    color: "var(--cn-color-success-600, #228740)",
+    color: "var(--cn-color-control-success-fg, var(--cn-color-success-600, #228740))",
     label: "Hoja de cálculo",
   },
   presentation: {
     icon: "slideshow",
-    color: "var(--cn-color-warning-600, #b8831a)",
+    color: "var(--cn-color-control-warning-fg, var(--cn-color-warning-600, #b8831a))",
     label: "Presentación",
   },
   archive: {
     icon: "folder_zip",
-    color: "var(--cn-color-neutral-600, #4e5660)",
+    color: "var(--cn-color-control-neutral-fg, var(--cn-color-neutral-600, #4e5660))",
     label: "Comprimido",
   },
-  text: { icon: "article", color: "var(--cn-color-neutral-600, #4e5660)", label: "Texto" },
-  code: { icon: "code", color: "var(--cn-color-accent-600, #3349d6)", label: "Código" },
+  text: {
+    icon: "article",
+    color: "var(--cn-color-control-neutral-fg, var(--cn-color-neutral-600, #4e5660))",
+    label: "Texto",
+  },
+  code: {
+    icon: "code",
+    color: "var(--cn-color-tone-accent-text, var(--cn-color-accent-600, #3349d6))",
+    label: "Código",
+  },
   other: {
     icon: "insert_drive_file",
-    color: "var(--cn-color-neutral-500, #6e7682)",
+    color: "var(--cn-color-text-muted, var(--cn-color-neutral-500, #6e7682))",
     label: "Archivo",
   },
 };

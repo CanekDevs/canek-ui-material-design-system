@@ -369,7 +369,8 @@
   --cn-color-tone-primary-soft-hover: rgba(83, 122, 179, 0.24);
 
   --cn-color-control-primary-fg: var(--cn-color-tone-primary-text);
-  --cn-color-control-primary-fg-strong: var(--cn-color-tone-primary-text);
+  /* «strong» = más contraste: en oscuro un azul más claro que el texto de tono. */
+  --cn-color-control-primary-fg-strong: #a3b8d9;
   --cn-color-control-secondary-fg: var(--cn-color-tone-neutral-text);
   --cn-color-control-secondary-fg-strong: var(--cn-color-tone-neutral-text);
   --cn-color-control-success-fg: var(--cn-color-tone-success-text);

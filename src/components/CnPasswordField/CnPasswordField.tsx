@@ -232,7 +232,7 @@ export const CnPasswordField = forwardRef<HTMLDivElement, CnPasswordFieldProps>(
                     gap: "6px",
                     fontSize: "var(--cn-font-size-xs, 11px)",
                     color: met
-                      ? "var(--cn-color-success-600, #228740)"
+                      ? "var(--cn-color-control-success-fg, var(--cn-color-success-600, #228740))"
                       : "var(--cn-color-text-muted, #6e7682)",
                     transition: "color 140ms ease",
                   }}

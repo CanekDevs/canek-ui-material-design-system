@@ -238,7 +238,7 @@ const Pane = ({
           px: "6px",
           py: "4px",
           borderBottom: "1px solid var(--cn-color-border, #dde0e4)",
-          backgroundColor: "var(--cn-color-neutral-50, #fafbfc)",
+          backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))",
         }}
       >
         <Checkbox
@@ -278,7 +278,12 @@ const Pane = ({
             borderBottom: "1px solid var(--cn-color-border, #dde0e4)",
           }}
         >
-          <SearchIcon sx={{ fontSize: 16, color: "var(--cn-color-neutral-400, #9aa1aa)" }} />
+          <SearchIcon
+            sx={{
+              fontSize: 16,
+              color: "var(--cn-color-text-subtle, var(--cn-color-neutral-400, #9aa1aa))",
+            }}
+          />
           <InputBase
             value={query}
             onChange={(event) => {
@@ -352,11 +357,17 @@ const Pane = ({
                   cursor: isDisabled ? "not-allowed" : "pointer",
                   opacity: isDisabled ? 0.5 : 1,
                   fontSize: "var(--cn-font-size-base, 13px)",
-                  backgroundColor: isChecked ? "var(--cn-color-brand-50, #eef3fb)" : undefined,
+                  backgroundColor: isChecked
+                    ? "var(--cn-color-tone-primary-soft, var(--cn-color-brand-50, #eef3fb))"
+                    : undefined,
                   outline: "none",
-                  "&:hover": { backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)" },
+                  "&:hover": {
+                    backgroundColor:
+                      "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))",
+                  },
                   "&:focus-visible": {
-                    boxShadow: "inset 0 0 0 2px var(--cn-color-brand-400, #5081c4)",
+                    boxShadow:
+                      "inset 0 0 0 2px var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
                   },
                 }}
               >

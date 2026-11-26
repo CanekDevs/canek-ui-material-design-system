@@ -74,10 +74,12 @@ export const FileThumb = ({
         placeItems: "center",
         overflow: "hidden",
         borderRadius: radius ?? (fill ? 0 : "var(--cn-radius-md, 8px)"),
-        color: error ? "var(--cn-color-error-600, #b52f2f)" : meta.color,
+        color: error
+          ? "var(--cn-color-control-error-fg, var(--cn-color-error-600, #b52f2f))"
+          : meta.color,
         backgroundColor: error
           ? "rgba(var(--cn-color-rgb-error-500, 214, 60, 60), 0.08)"
-          : "var(--cn-color-neutral-100, #f4f5f7)",
+          : "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))",
       }}
     >
       {showImage ? (

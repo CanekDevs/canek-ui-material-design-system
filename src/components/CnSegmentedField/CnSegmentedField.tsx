@@ -153,7 +153,8 @@ export const CnSegmentedField = forwardRef<HTMLDivElement, CnSegmentedFieldProps
           }}
           onBlur={onBlur}
           sx={{
-            backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+            backgroundColor:
+              "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))",
             borderRadius: "var(--cn-radius-md, 8px)",
             padding: "3px",
             gap: "2px",
@@ -184,11 +185,15 @@ export const CnSegmentedField = forwardRef<HTMLDivElement, CnSegmentedFieldProps
                   backgroundColor: "rgba(var(--cn-color-rgb-neutral-200, 221, 224, 228), 0.6)",
                 },
                 "&.Mui-selected, &.Mui-selected:hover": {
-                  color: "var(--cn-color-brand-700, #1c3d6d)",
+                  color:
+                    "var(--cn-color-control-primary-fg-strong, var(--cn-color-brand-700, #1c3d6d))",
                   backgroundColor: "var(--cn-color-surface, #ffffff)",
                   boxShadow: "0 1px 3px rgba(17, 20, 24, 0.12)",
                 },
-                "&.Mui-focusVisible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+                "&.Mui-focusVisible": {
+                  outline:
+                    "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+                },
               }}
             >
               {(option.icon || option.flag || option.avatar || option.initials) && (

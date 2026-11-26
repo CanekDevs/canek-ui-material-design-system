@@ -989,7 +989,9 @@ export const CnCopyButton = ({ text, label = "Copiar" }: { text: string; label?:
             opacity: 1,
             backgroundColor: "rgba(110, 118, 130, 0.12)",
           },
-          "&:focus-visible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+          "&:focus-visible": {
+            outline: "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+          },
           "&:active": { transform: "scale(0.92)" },
         }}
       >
@@ -1069,7 +1071,9 @@ export const CnCellPill = ({
         "&:hover": interactive
           ? { backgroundColor: `rgba(${colors.rgb}, 0.15)`, transform: "translateY(-1px)" }
           : undefined,
-        "&:focus-visible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+        "&:focus-visible": {
+          outline: "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+        },
       }}
     >
       {icon && (
@@ -1344,7 +1348,9 @@ const ContactPopover = ({
           cursor: "pointer",
           maxWidth: "100%",
           borderRadius: "999px",
-          "&:focus-visible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+          "&:focus-visible": {
+            outline: "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+          },
         }}
       >
         {children}
@@ -1442,7 +1448,9 @@ const ImageGallery = ({ images, max }: { images: string[]; max: number }) => {
           display: "inline-flex",
           alignItems: "center",
           borderRadius: "10px",
-          "&:focus-visible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+          "&:focus-visible": {
+            outline: "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+          },
           "&:hover img": { transform: "translateY(-1px)" },
         }}
       >
@@ -1676,7 +1684,10 @@ export const CnCellDetail = ({
                   color: "var(--cn-color-tone-accent-strong, var(--cn-color-accent-700, #2a3cb8))",
                   border: "1px solid rgba(61, 90, 254, 0.35)",
                   "&:hover": { backgroundColor: "rgba(61, 90, 254, 0.08)" },
-                  "&:focus-visible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+                  "&:focus-visible": {
+                    outline:
+                      "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+                  },
                 }}
               >
                 <CnIcon name={action.icon} size={15} />
@@ -4450,7 +4461,10 @@ export const renderTypedCell = (
                 whiteSpace: "nowrap",
               }}
             >
-              <Box component="span" sx={{ color: "var(--cn-color-brand-500, #3562a6)" }}>
+              <Box
+                component="span"
+                sx={{ color: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))" }}
+              >
                 •
               </Box>
               {item}
@@ -4518,7 +4532,10 @@ export const renderTypedCell = (
             <CnIcon
               name={options.icon}
               size={14}
-              sx={{ color: "var(--cn-color-brand-500, #3562a6)", flexShrink: 0 }}
+              sx={{
+                color: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
+                flexShrink: 0,
+              }}
             />
           )}
           <Box component="span" sx={{ display: "flex", flexDirection: "column", minWidth: 0 }}>

@@ -547,9 +547,9 @@ export const CnFileField = forwardRef<HTMLDivElement, CnFileFieldProps>(function
     cursor: blocked ? "not-allowed" : "pointer",
     border: "1.5px dashed",
     borderColor: control.error
-      ? "var(--cn-color-error-500, #d63c3c)"
+      ? "var(--cn-color-field-error, var(--cn-color-error-500, #d63c3c))"
       : dragOver
-        ? "var(--cn-color-brand-500, #3562a6)"
+        ? "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))"
         : "var(--cn-color-border-strong, #c5cad0)",
     backgroundColor: dragOver
       ? "var(--cn-color-tone-primary-soft, var(--cn-color-brand-50, #eef3fb))"
@@ -559,9 +559,11 @@ export const CnFileField = forwardRef<HTMLDivElement, CnFileFieldProps>(function
     color: "var(--cn-color-text-muted, #6e7682)",
     transition: "border-color 140ms ease, background-color 140ms ease",
     outline: "none",
-    "&:hover": blocked ? undefined : { borderColor: "var(--cn-color-brand-400, #5081c4)" },
+    "&:hover": blocked
+      ? undefined
+      : { borderColor: "var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))" },
     "&:focus-visible, &.Mui-focusVisible": {
-      borderColor: "var(--cn-color-brand-500, #3562a6)",
+      borderColor: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
       boxShadow: "0 0 0 3px rgba(var(--cn-color-rgb-brand-500, 53, 98, 166), 0.18)",
     },
   } as const;
@@ -773,7 +775,9 @@ export const CnFileField = forwardRef<HTMLDivElement, CnFileFieldProps>(function
                   color: "var(--cn-color-control-neutral-fg, var(--cn-color-neutral-600, #4e5660))",
                 },
               }),
-          "&:focus-visible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+          "&:focus-visible": {
+            outline: "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+          },
         }}
       >
         <DragIndicatorIcon sx={{ fontSize: overlay ? 16 : 20 }} />
@@ -887,7 +891,9 @@ export const CnFileField = forwardRef<HTMLDivElement, CnFileFieldProps>(function
       {busy ? (
         <CircularProgress size={20} />
       ) : (
-        <CloudUploadOutlinedIcon sx={{ color: "var(--cn-color-brand-500, #3562a6)" }} />
+        <CloudUploadOutlinedIcon
+          sx={{ color: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))" }}
+        />
       )}
       {labelText}
     </ButtonBase>
@@ -1421,7 +1427,10 @@ export const CnFileField = forwardRef<HTMLDivElement, CnFileFieldProps>(function
             <CircularProgress size={26} />
           ) : (
             <CloudUploadOutlinedIcon
-              sx={{ fontSize: 28, color: "var(--cn-color-brand-500, #3562a6)" }}
+              sx={{
+                fontSize: 28,
+                color: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
+              }}
             />
           )}
           <Box

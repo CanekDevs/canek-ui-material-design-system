@@ -178,7 +178,9 @@ export const CnCheckboxField = forwardRef<HTMLDivElement, CnCheckboxFieldProps>(
                       <Box
                         component="span"
                         aria-hidden
-                        sx={{ color: "var(--cn-color-error-500, #d63c3c)" }}
+                        sx={{
+                          color: "var(--cn-color-field-error, var(--cn-color-error-500, #d63c3c))",
+                        }}
                       >
                         {" *"}
                       </Box>

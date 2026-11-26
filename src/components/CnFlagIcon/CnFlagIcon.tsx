@@ -257,8 +257,9 @@ export const CnFlagIcon = ({
         borderRadius: "2px",
         fontSize: Math.max(8, size * 0.55),
         fontWeight: 700,
-        color: "var(--cn-color-neutral-600, #4e5660)",
-        backgroundColor: "var(--cn-color-neutral-150, #e9ecef)",
+        color: "var(--cn-color-control-neutral-fg, var(--cn-color-neutral-600, #4e5660))",
+        backgroundColor:
+          "var(--cn-color-tone-neutral-soft-hover, var(--cn-color-neutral-150, #e9ecef))",
       }}
     >
       {upper}

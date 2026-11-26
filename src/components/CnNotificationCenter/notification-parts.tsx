@@ -70,7 +70,8 @@ const ProgressBar = ({ progress }: { progress: CnNotificationProgress }) => {
           height: 4,
           borderRadius: 2,
           overflow: "hidden",
-          backgroundColor: "var(--cn-color-neutral-100, #eef0f2)",
+          backgroundColor:
+            "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #eef0f2))",
         }}
       >
         <Box
@@ -229,7 +230,7 @@ export const NotificationContent = ({
             objectFit: "cover",
             borderRadius: "var(--cn-radius-md, 8px)",
             border: "1px solid var(--cn-color-border-subtle, #e9ecef)",
-            backgroundColor: "var(--cn-color-neutral-50, #f8f9fa)",
+            backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #f8f9fa))",
           }}
         />
       )}
@@ -325,7 +326,10 @@ const bannerSx = (tone: "warning" | "info" | "neutral") => ({
   fontSize: 12,
   lineHeight: 1.4,
   color: tone === "neutral" ? "var(--cn-color-text-secondary, #4e5660)" : CN_TONES[tone].text,
-  backgroundColor: tone === "neutral" ? "var(--cn-color-neutral-50, #f8f9fa)" : CN_TONES[tone].soft,
+  backgroundColor:
+    tone === "neutral"
+      ? "var(--cn-color-bg, var(--cn-color-neutral-50, #f8f9fa))"
+      : CN_TONES[tone].soft,
   borderBottom: "1px solid var(--cn-color-border-subtle, #e9ecef)",
   minWidth: 0,
 });

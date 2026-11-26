@@ -616,7 +616,9 @@ export const CnListItem = forwardRef<HTMLDivElement, CnListItemProps>(function C
         }),
       ...((selected || active) && {
         backgroundColor: selectedBg,
-        ...(isCard && { borderColor: "var(--cn-color-brand-400, #5081c4)" }),
+        ...(isCard && {
+          borderColor: "var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+        }),
       }),
       ...(active && {
         "& [data-cn-list-title]": {
@@ -639,7 +641,8 @@ export const CnListItem = forwardRef<HTMLDivElement, CnListItemProps>(function C
         },
       }),
       "&:focus-visible": {
-        boxShadow: "inset 0 0 0 2px var(--cn-color-brand-500, #3562a6)",
+        boxShadow:
+          "inset 0 0 0 2px var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
         ...(isCard && { boxShadow: "var(--cn-shadow-focus, 0 0 0 3px rgba(80, 129, 196, 0.35))" }),
       },
       ...(disabled && { opacity: 0.55, cursor: "not-allowed" }),
@@ -703,7 +706,8 @@ export const CnListItem = forwardRef<HTMLDivElement, CnListItemProps>(function C
             outline: "none",
             "&::before": { content: '""', position: "absolute", inset: 0, zIndex: 0 },
             "&:focus-visible::before": {
-              boxShadow: "inset 0 0 0 2px var(--cn-color-brand-500, #3562a6)",
+              boxShadow:
+                "inset 0 0 0 2px var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
               borderRadius: "inherit",
             },
           }}
@@ -773,7 +777,8 @@ export const CnListItem = forwardRef<HTMLDivElement, CnListItemProps>(function C
             },
             "&:focus-visible": {
               outline: "none",
-              boxShadow: "0 0 0 2px var(--cn-color-brand-500, #3562a6)",
+              boxShadow:
+                "0 0 0 2px var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
             },
           }}
         >
@@ -1055,7 +1060,8 @@ export const CnListSubheader = forwardRef<HTMLDivElement, CnListSubheaderProps>(
               "&:hover": { color: "var(--cn-color-text, #222831)" },
             }),
             "&:focus-visible": {
-              boxShadow: "inset 0 0 0 2px var(--cn-color-brand-500, #3562a6)",
+              boxShadow:
+                "inset 0 0 0 2px var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
             },
           },
           ...(Array.isArray(sx) ? sx : [sx]),

@@ -468,7 +468,8 @@ export const CnOverlayBody = ({
           overflowWrap: "anywhere",
           outline: "none",
           "&:focus-visible": {
-            boxShadow: "inset 0 0 0 2px var(--cn-color-brand-500, #3562a6)",
+            boxShadow:
+              "inset 0 0 0 2px var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
           },
         },
         ...(Array.isArray(sx) ? sx : [sx]),

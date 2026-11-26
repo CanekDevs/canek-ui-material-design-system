@@ -330,7 +330,8 @@ export const CnFormSectionView = ({
                             "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))",
                         },
                         "&:focus-visible": {
-                          outline: "2px solid var(--cn-color-brand-400, #5081c4)",
+                          outline:
+                            "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
                           outlineOffset: 1,
                         },
                       }}

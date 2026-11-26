@@ -363,8 +363,8 @@ export const CnDateRangeField = forwardRef<HTMLDivElement, CnDateRangeFieldProps
               onClick={() => setOpen(true)}
               sx={{
                 color: open
-                  ? "var(--cn-color-brand-600, #254d87)"
-                  : "var(--cn-color-neutral-500, #6e7682)",
+                  ? "var(--cn-color-control-primary-fg, var(--cn-color-brand-600, #254d87))"
+                  : "var(--cn-color-text-muted, var(--cn-color-neutral-500, #6e7682))",
               }}
             >
               <CalendarMonthOutlinedIcon fontSize="small" />
@@ -426,9 +426,13 @@ export const CnDateRangeField = forwardRef<HTMLDivElement, CnDateRangeFieldProps
                         borderRadius: "var(--cn-radius-sm, 6px)",
                         fontSize: "var(--cn-font-size-sm, 12px)",
                         color: "var(--cn-color-text, #222831)",
-                        "&:hover": { backgroundColor: "var(--cn-color-brand-50, #eef3fb)" },
+                        "&:hover": {
+                          backgroundColor:
+                            "var(--cn-color-tone-primary-soft, var(--cn-color-brand-50, #eef3fb))",
+                        },
                         "&.Mui-focusVisible": {
-                          outline: "2px solid var(--cn-color-brand-400, #5081c4)",
+                          outline:
+                            "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
                         },
                       }}
                     >

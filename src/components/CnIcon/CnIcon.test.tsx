@@ -24,7 +24,9 @@ describe("CnIcon", () => {
   it("applies semantic color", () => {
     const { container } = render(<CnIcon name="check" color="success" />);
     const svg = container.querySelector("svg");
-    expect(svg).toHaveStyle({ color: "var(--cn-color-success-600, #228740)" });
+    expect(svg).toHaveStyle({
+      color: "var(--cn-color-control-success-fg, var(--cn-color-success-600, #228740))",
+    });
   });
 
   it("applies custom size as number", () => {

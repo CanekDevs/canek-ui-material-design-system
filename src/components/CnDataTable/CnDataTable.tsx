@@ -1229,7 +1229,7 @@ export const CnDataTable = <T extends CnRow>({
               "border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease",
             "&.Mui-focused": {
               backgroundColor: "var(--cn-color-surface, #fff)",
-              borderColor: "var(--cn-color-brand-500, #3562a6)",
+              borderColor: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
               boxShadow: "0 0 0 3px rgba(53, 98, 166, 0.15)",
             },
           }}
@@ -1400,7 +1400,8 @@ export const CnDataTable = <T extends CnRow>({
           ...(pinned &&
             lastPinned === column.id && { boxShadow: "4px 0 6px -4px rgba(17,20,24,0.18)" }),
           ...(dropTarget === column.id && {
-            boxShadow: "inset 3px 0 0 var(--cn-color-brand-500, #3562a6)",
+            boxShadow:
+              "inset 3px 0 0 var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
           }),
           opacity: dragging === column.id ? 0.5 : 1,
         }}
@@ -1419,7 +1420,10 @@ export const CnDataTable = <T extends CnRow>({
               minWidth: 0,
               flex: 1,
               borderRadius: "4px",
-              "&:focus-visible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+              "&:focus-visible": {
+                outline:
+                  "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+              },
               "&:hover .cn-sort-icon": { opacity: 1 },
             }}
           >
@@ -1427,7 +1431,7 @@ export const CnDataTable = <T extends CnRow>({
               <PushPinOutlinedIcon
                 sx={{
                   fontSize: 13,
-                  color: "var(--cn-color-brand-500, #3562a6)",
+                  color: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
                   transform: "rotate(45deg)",
                 }}
               />
@@ -1527,7 +1531,10 @@ export const CnDataTable = <T extends CnRow>({
             <Tooltip title="Agrupada" arrow>
               <Box
                 component="span"
-                sx={{ display: "inline-flex", color: "var(--cn-color-brand-500, #3562a6)" }}
+                sx={{
+                  display: "inline-flex",
+                  color: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
+                }}
               >
                 <CnIcon name="account_tree" size={15} />
               </Box>
@@ -1575,7 +1582,10 @@ export const CnDataTable = <T extends CnRow>({
                       ? "var(--cn-color-text, #222831)"
                       : "var(--cn-color-text-subtle, #9aa1aa)",
                     outline: "none",
-                    "&:focus": { borderBottom: "2px solid var(--cn-color-brand-500, #3562a6)" },
+                    "&:focus": {
+                      borderBottom:
+                        "2px solid var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
+                    },
                   }}
                 >
                   <option value="">Todos</option>
@@ -1614,7 +1624,8 @@ export const CnDataTable = <T extends CnRow>({
                       "1px solid var(--cn-color-text-subtle, var(--cn-color-neutral-400, #9aa1aa))",
                     transition: "border-color 140ms ease",
                     "&.Mui-focused": {
-                      borderBottom: "2px solid var(--cn-color-brand-500, #3562a6)",
+                      borderBottom:
+                        "2px solid var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
                     },
                     "& input::placeholder": {
                       color: "var(--cn-color-text-subtle, #9aa1aa)",
@@ -1651,7 +1662,7 @@ export const CnDataTable = <T extends CnRow>({
                 borderRadius: 2,
                 backgroundColor: header.column.getIsResizing()
                   ? "var(--cn-color-brand-500, #3562a6)"
-                  : "var(--cn-color-neutral-200, #dde0e4)",
+                  : "var(--cn-color-border, var(--cn-color-neutral-200, #dde0e4))",
                 transition: "background-color 140ms ease",
               },
               "&:hover::after": { backgroundColor: "var(--cn-color-brand-400, #5081c4)" },
@@ -1690,7 +1701,7 @@ export const CnDataTable = <T extends CnRow>({
       },
     }),
     "&:focus-visible": {
-      outline: "2px solid var(--cn-color-brand-400, #5081c4)",
+      outline: "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
       outlineOffset: -2,
     },
   });
@@ -2118,7 +2129,8 @@ export const CnDataTable = <T extends CnRow>({
                             p: "14px 20px 18px 56px",
                             backgroundColor:
                               "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))",
-                            borderLeft: "3px solid var(--cn-color-brand-500, #3562a6)",
+                            borderLeft:
+                              "3px solid var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
                           }}
                         >
                           {renderDetail(original)}

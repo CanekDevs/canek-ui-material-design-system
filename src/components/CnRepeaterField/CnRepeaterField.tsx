@@ -327,7 +327,8 @@ const CnRepeaterFieldInner = <T,>(
                     color: "var(--cn-color-text-subtle, #9aa1aa)",
                     borderRadius: "6px",
                     "&:focus-visible": {
-                      outline: "2px solid var(--cn-color-brand-300, #7c9fdc)",
+                      outline:
+                        "2px solid var(--cn-color-field-focus-outline, var(--cn-color-brand-300, #7c9fdc))",
                     },
                   }}
                 >
@@ -386,7 +387,10 @@ const CnRepeaterFieldInner = <T,>(
                   aria-label={`Eliminar ${labelOf(index)}`}
                   disabled={!canRemove}
                   onClick={() => remove(index)}
-                  sx={{ mt: "4px", color: "var(--cn-color-error-600, #b52f2f)" }}
+                  sx={{
+                    mt: "4px",
+                    color: "var(--cn-color-control-error-fg, var(--cn-color-error-600, #b52f2f))",
+                  }}
                 >
                   <DeleteOutlineIcon fontSize="small" />
                 </IconButton>
