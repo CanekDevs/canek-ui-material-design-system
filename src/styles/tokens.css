@@ -1,4 +1,9 @@
 :root {
+  /* Esquema de color: el navegador dibuja barras de desplazamiento, campos nativos y
+     selectores con el tema activo. scrollbar-color se hereda a todos los contenedores. */
+  color-scheme: light;
+  scrollbar-color: var(--cn-color-scrollbar-thumb) var(--cn-color-scrollbar-track);
+
   /* Skeletons (estados de carga) */
   --cn-skeleton-base: #e4e7eb;
   --cn-skeleton-soft: #eef0f3;
@@ -120,6 +125,10 @@
   --cn-color-border: var(--cn-color-neutral-200);
   --cn-color-border-subtle: var(--cn-color-neutral-150);
   --cn-color-border-strong: var(--cn-color-neutral-300);
+  /* Barras de desplazamiento */
+  --cn-color-scrollbar-thumb: var(--cn-color-neutral-300);
+  --cn-color-scrollbar-thumb-hover: var(--cn-color-neutral-400);
+  --cn-color-scrollbar-track: transparent;
   --cn-color-focus-ring: rgba(var(--cn-color-rgb-brand-400), 0.35);
 
   /* ============ TONE TOKENS ============ */
@@ -324,6 +333,9 @@
 }
 
 [data-cn-theme="dark"] {
+  color-scheme: dark;
+  scrollbar-color: var(--cn-color-scrollbar-thumb) var(--cn-color-scrollbar-track);
+
   /* Skeletons (estados de carga) */
   --cn-skeleton-base: #262b34;
   --cn-skeleton-soft: #1f232b;
@@ -342,6 +354,9 @@
   --cn-color-border: #2a2f38;
   --cn-color-border-subtle: #1f232b;
   --cn-color-border-strong: #3a414b;
+  --cn-color-scrollbar-thumb: #3a414b;
+  --cn-color-scrollbar-thumb-hover: #4e5660;
+  --cn-color-scrollbar-track: transparent;
 
   --cn-color-tone-primary-main: #537ab3;
   --cn-color-tone-primary-text: #7896c3;

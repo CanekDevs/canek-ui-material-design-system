@@ -1715,7 +1715,7 @@ export const CnDataTable = <T extends CnRow>({
         ...(fullscreen && { flex: 1, minHeight: 0, overscrollBehavior: "contain" }),
         scrollbarWidth: "thin",
         scrollbarColor:
-          "var(--cn-color-border-strong, var(--cn-color-neutral-300, #c4c9cf)) transparent",
+          "var(--cn-color-scrollbar-thumb) var(--cn-color-scrollbar-track)",
       }}
     >
       {loading && pageRows.length > 0 && (
