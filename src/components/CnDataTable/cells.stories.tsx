@@ -968,7 +968,7 @@ export const AllTypes: Story = {
               sx={{
                 "& td": {
                   p: "8px 12px",
-                  borderBottom: "1px solid #f0f1f3",
+                  borderBottom: "1px solid var(--cn-color-border-subtle, #f0f1f3)",
                   verticalAlign: "middle",
                 },
               }}

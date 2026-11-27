@@ -36,7 +36,7 @@ const Preview = ({ value }: { value: unknown }) => (
       p: 1.5,
       fontSize: 11,
       borderRadius: 1,
-      backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+      backgroundColor: "var(--cn-color-surface-sunken, var(--cn-color-neutral-100, #f4f5f7))",
       overflow: "auto",
       maxHeight: 240,
     }}

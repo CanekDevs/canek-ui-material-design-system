@@ -60,7 +60,7 @@ export const CnMapSkeleton = ({
       sx={{
         position: "absolute",
         inset: 0,
-        backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+        backgroundColor: "var(--cn-color-surface-sunken, var(--cn-color-neutral-100, #f4f5f7))",
       }}
     >
       {ROADS.map((road, index) => (

@@ -125,6 +125,11 @@
   --cn-color-border: var(--cn-color-neutral-200);
   --cn-color-border-subtle: var(--cn-color-neutral-150);
   --cn-color-border-strong: var(--cn-color-neutral-300);
+  /* Superficies translúcidas: vidrio y controles sobre imágenes o miniaturas */
+  --cn-color-surface-glass: rgba(255, 255, 255, 0.65);
+  --cn-color-surface-glass-border: rgba(255, 255, 255, 0.4);
+  --cn-color-surface-overlay: rgba(255, 255, 255, 0.92);
+  --cn-color-surface-overlay-hover: var(--cn-color-neutral-0);
   /* Barras de desplazamiento */
   --cn-color-scrollbar-thumb: var(--cn-color-neutral-300);
   --cn-color-scrollbar-thumb-hover: var(--cn-color-neutral-400);
@@ -354,6 +359,10 @@
   --cn-color-border: #2a2f38;
   --cn-color-border-subtle: #1f232b;
   --cn-color-border-strong: #3a414b;
+  --cn-color-surface-glass: rgba(31, 35, 43, 0.62);
+  --cn-color-surface-glass-border: rgba(255, 255, 255, 0.1);
+  --cn-color-surface-overlay: rgba(24, 27, 34, 0.88);
+  --cn-color-surface-overlay-hover: #1f232b;
   --cn-color-scrollbar-thumb: #3a414b;
   --cn-color-scrollbar-thumb-hover: #4e5660;
   --cn-color-scrollbar-track: transparent;

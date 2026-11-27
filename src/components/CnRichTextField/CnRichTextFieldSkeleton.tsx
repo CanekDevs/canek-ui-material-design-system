@@ -104,7 +104,7 @@ export const CnRichTextFieldSkeleton = ({
               gap: "2px",
               padding: "4px 6px",
               borderBottom: "1px solid var(--cn-color-border-subtle, #e9ecef)",
-              backgroundColor: "var(--cn-color-neutral-50, #fafbfc)",
+              backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))",
             }}
           >
             {pieces.map((piece, i) =>

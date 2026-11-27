@@ -50,7 +50,7 @@ const surfaceSx = (surface: CnListSurface) => {
     case "filled":
       return {
         borderRadius: "var(--cn-radius-lg, 12px)",
-        backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+        backgroundColor: "var(--cn-color-surface-sunken, var(--cn-color-neutral-100, #f4f5f7))",
         overflow: "hidden",
       };
     default:

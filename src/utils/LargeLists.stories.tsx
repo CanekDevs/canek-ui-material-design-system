@@ -136,7 +136,7 @@ const RenderStats = ({ id, children }: { id: string; children: ReactNode }) => {
           px: 1.5,
           py: 0.75,
           borderRadius: 1,
-          backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+          backgroundColor: "var(--cn-color-surface-sunken, var(--cn-color-neutral-100, #f4f5f7))",
           color: "var(--cn-color-text-muted, #6e7682)",
         }}
       >

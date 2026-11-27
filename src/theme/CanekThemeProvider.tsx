@@ -29,6 +29,130 @@ export type CanekThemeProviderProps = {
 
 type CssVarName = `--${string}`;
 
+/**
+ * Color de texto, borde e indicador por intención en modo oscuro. La paleta de MUI conserva los
+ * rellenos sólidos de la marca (iguales en claro y oscuro); lo que se dibuja como texto, borde o
+ * control sobre la superficie oscura lee los roles `control-*-fg` para no quedar azul marino sobre
+ * negro.
+ */
+const DARK_FG: Record<string, string> = {
+  primary: "var(--cn-color-control-primary-fg)",
+  secondary: "var(--cn-color-control-secondary-fg)",
+  accent: "var(--cn-color-control-accent-fg)",
+  success: "var(--cn-color-control-success-fg)",
+  warning: "var(--cn-color-control-warning-fg)",
+  error: "var(--cn-color-control-error-fg)",
+  info: "var(--cn-color-control-info-fg)",
+};
+
+type OwnerColor = { ownerState: { color?: unknown; variant?: string } };
+
+/** Rol de texto para un color de MUI; `null` para `inherit`, `default` u otros. */
+const darkFg = (color: unknown): string | null =>
+  typeof color === "string" ? (DARK_FG[color] ?? null) : null;
+
+/** Ajustes de componentes de MUI que solo aplican en oscuro. */
+function darkComponentOverrides() {
+  return {
+    MuiButton: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = ownerState.variant === "contained" ? null : darkFg(ownerState.color);
+          if (!fg) return {};
+          return {
+            color: fg,
+            ...(ownerState.variant === "outlined" && {
+              borderColor: `color-mix(in srgb, ${fg} 55%, transparent)`,
+              "&:hover": { borderColor: fg },
+            }),
+          };
+        },
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { color: fg } : {};
+        },
+      },
+    },
+    MuiLink: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color ?? "primary");
+          return fg
+            ? { color: fg, textDecorationColor: `color-mix(in srgb, ${fg} 40%, transparent)` }
+            : {};
+        },
+      },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: { "&.Mui-selected": { color: DARK_FG.primary } },
+      },
+    },
+    MuiTabs: {
+      styleOverrides: {
+        indicator: { backgroundColor: DARK_FG.primary },
+      },
+    },
+    MuiCheckbox: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { "&.Mui-checked, &.MuiCheckbox-indeterminate": { color: fg } } : {};
+        },
+      },
+    },
+    MuiRadio: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { "&.Mui-checked": { color: fg } } : {};
+        },
+      },
+    },
+    MuiSwitch: {
+      styleOverrides: {
+        switchBase: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg
+            ? {
+                "&.Mui-checked": { color: fg },
+                "&.Mui-checked + .MuiSwitch-track": { backgroundColor: fg },
+              }
+            : {};
+        },
+      },
+    },
+    MuiSlider: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { color: fg } : {};
+        },
+      },
+    },
+    MuiCircularProgress: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { color: fg } : {};
+        },
+      },
+    },
+    MuiLinearProgress: {
+      styleOverrides: {
+        bar: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { backgroundColor: fg } : {};
+        },
+      },
+    },
+  };
+}
+
 function readCssVar(name: CssVarName): string | null {
   if (typeof globalThis === "undefined") return null;
   if (typeof document === "undefined") return null;
@@ -120,6 +244,10 @@ export function createCanekTheme(mode: CanekThemeMode = "light", fontFamily?: st
       divider: ["--cn-color-border", light ? "#dde0e4" : "#2a2f38"],
     });
 
+  const darkOverrides: Partial<ReturnType<typeof darkComponentOverrides>> = light
+    ? {}
+    : darkComponentOverrides();
+
   const resolvedFontFamily = fontFamily ?? readCssColor("--cn-font-sans", "system-ui, sans-serif");
 
   return createTheme({
@@ -190,7 +318,9 @@ export function createCanekTheme(mode: CanekThemeMode = "light", fontFamily?: st
       },
     },
     components: {
+      ...darkOverrides,
       MuiButton: {
+        ...darkOverrides.MuiButton,
         defaultProps: {
           disableElevation: true,
         },

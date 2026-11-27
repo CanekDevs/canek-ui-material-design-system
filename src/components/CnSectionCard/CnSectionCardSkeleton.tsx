@@ -52,7 +52,7 @@ export const CnSectionCardSkeleton = ({
       boxShadow: "var(--cn-shadow-sm, 0 2px 4px rgba(15, 23, 42, 0.06))",
     },
     outlined: { border: "1px solid var(--cn-color-border, #dde0e4)" },
-    filled: { backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)" },
+    filled: { backgroundColor: "var(--cn-color-surface-sunken, var(--cn-color-neutral-100, #f4f5f7))" },
     ghost: {},
   }[variant];
   const hasBody = lines > 0 || Boolean(content);

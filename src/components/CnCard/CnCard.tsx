@@ -451,10 +451,10 @@ export const CnCard = forwardRef<HTMLDivElement, CnCardProps>(function CnCard(
 
   const glassSx: Record<string, unknown> = glass
     ? {
-        backgroundColor: "rgba(255, 255, 255, 0.65)",
+        backgroundColor: "var(--cn-color-surface-glass, rgba(255, 255, 255, 0.65))",
         backdropFilter: "blur(12px) saturate(180%)",
         WebkitBackdropFilter: "blur(12px) saturate(180%)",
-        border: "1px solid rgba(255, 255, 255, 0.4)",
+        border: "1px solid var(--cn-color-surface-glass-border, rgba(255, 255, 255, 0.4))",
       }
     : {};
 

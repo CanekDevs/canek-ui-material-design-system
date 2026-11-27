@@ -247,7 +247,7 @@ export const AvatarGroups: Story = {
                 placeItems: "center",
                 fontSize: 12,
                 fontWeight: 700,
-                border: "2px solid white",
+                border: "2px solid var(--cn-color-surface, #ffffff)",
               }}
             >
               +{surplus}

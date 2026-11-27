@@ -83,7 +83,7 @@ export const CnTabsSkeleton = ({
           variant === "pill" ? "var(--cn-radius-full, 9999px)" : "var(--cn-radius-lg, 12px)",
         ...(variant === "outlined"
           ? { border: "1px solid var(--cn-color-border, #dde0e4)" }
-          : { backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)" }),
+          : { backgroundColor: "var(--cn-color-surface-sunken, var(--cn-color-neutral-100, #f4f5f7))" }),
       };
 
   const tabRadius =

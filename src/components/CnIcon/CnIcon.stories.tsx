@@ -103,7 +103,7 @@ export const Gallery: Story = {
             key={name}
             alignItems="center"
             spacing={1}
-            sx={{ p: 1.5, border: "1px solid #e9ecef", borderRadius: 1 }}
+            sx={{ p: 1.5, border: "1px solid var(--cn-color-border-subtle, #e9ecef)", borderRadius: 1 }}
           >
             <CnIcon name={name} size="lg" color="primary" />
             <Typography variant="caption" sx={{ fontSize: 10, textAlign: "center" }}>

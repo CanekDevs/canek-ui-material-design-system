@@ -482,9 +482,9 @@ export const CnDocCard = forwardRef<HTMLDivElement, CnDocCardProps>(function CnD
           position: "absolute",
           top: 6,
           left: 6,
-          backgroundColor: "rgba(255,255,255,0.92)",
+          backgroundColor: "var(--cn-color-surface-overlay, rgba(255, 255, 255, 0.92))",
           borderRadius: "var(--cn-radius-sm, 6px)",
-          "&:hover": { backgroundColor: "#fff" },
+          "&:hover": { backgroundColor: "var(--cn-color-surface-overlay-hover, #ffffff)" },
         }),
       }}
     />
@@ -751,7 +751,7 @@ export const CnDocCard = forwardRef<HTMLDivElement, CnDocCardProps>(function CnD
                 display: "flex",
                 gap: "2px",
                 borderRadius: "var(--cn-radius-md, 8px)",
-                backgroundColor: "rgba(255,255,255,0.92)",
+                backgroundColor: "var(--cn-color-surface-overlay, rgba(255, 255, 255, 0.92))",
               }}
             >
               {extraActions}

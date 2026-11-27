@@ -114,13 +114,13 @@ export const Colors: Story = {
 export const Sizes: Story = {
   render: () => (
     <Stack direction="row" spacing={3} alignItems="flex-start">
-      <Box sx={{ flex: 1, border: "1px dashed #dde0e4", borderRadius: 2 }}>
+      <Box sx={{ flex: 1, border: "1px dashed var(--cn-color-border, #dde0e4)", borderRadius: 2 }}>
         <CnEmptyState size="sm" icon="search" title="Small" description="Compacto" />
       </Box>
-      <Box sx={{ flex: 1, border: "1px dashed #dde0e4", borderRadius: 2 }}>
+      <Box sx={{ flex: 1, border: "1px dashed var(--cn-color-border, #dde0e4)", borderRadius: 2 }}>
         <CnEmptyState size="md" icon="search" title="Medium" description="Por defecto" />
       </Box>
-      <Box sx={{ flex: 1, border: "1px dashed #dde0e4", borderRadius: 2 }}>
+      <Box sx={{ flex: 1, border: "1px dashed var(--cn-color-border, #dde0e4)", borderRadius: 2 }}>
         <CnEmptyState size="lg" icon="search" title="Large" description="Hero state" />
       </Box>
     </Stack>
@@ -167,7 +167,7 @@ export const CompactForTable: Story = {
   render: () => (
     <Box
       sx={{
-        border: "1px solid #dde0e4",
+        border: "1px solid var(--cn-color-border, #dde0e4)",
         borderRadius: 2,
         overflow: "hidden",
       }}
@@ -176,7 +176,7 @@ export const CompactForTable: Story = {
         sx={{
           px: 2,
           py: 1.5,
-          borderBottom: "1px solid #dde0e4",
+          borderBottom: "1px solid var(--cn-color-border, #dde0e4)",
           backgroundColor: "var(--cn-color-surface-sunken, #f4f5f7)",
           fontSize: 12,
           fontWeight: 600,
