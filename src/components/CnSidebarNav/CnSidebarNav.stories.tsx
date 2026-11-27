@@ -21,7 +21,7 @@ const Brand = ({ mini = false }: { mini?: boolean }) => (
         display: "grid",
         placeItems: "center",
         fontWeight: 700,
-        color: "var(--cn-color-text-inverse, #ffffff)",
+        color: "var(--cn-color-tone-on-solid, #ffffff)",
         backgroundColor: "var(--cn-color-brand-600, #254d87)",
       }}
     >
