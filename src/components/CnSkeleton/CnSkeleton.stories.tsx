@@ -132,7 +132,7 @@ export const TableSkeleton: Story = {
           gap: 2,
           px: 2,
           py: 1.5,
-          backgroundColor: "var(--cn-color-neutral-050, #fafbfc)",
+          backgroundColor: "var(--cn-color-surface-sunken, #f4f5f7)",
           borderBottom: "1px solid var(--cn-color-border, #dde0e4)",
         }}
       >
