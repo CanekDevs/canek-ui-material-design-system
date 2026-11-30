@@ -9,6 +9,8 @@ incluir cambios incompatibles; se marcan como **Cambios de comportamiento**.
 
 ### Agregado
 
+- Storybook: selector «Tema» (Claro / Oscuro) en la barra de herramientas para ver todas las historias en los dos modos; también con `&globals=cnTheme:dark` en la URL.
+
 - `CnDocCard`: tarjeta de documento con tipo por mime/extensión, miniatura, metadatos, estado,
   etiquetas, versión, acciones (ver, descargar, compartir, menú), selección, progreso de carga y error;
   vista previa de imágenes, video, audio y PDF.
