@@ -63,7 +63,7 @@ export const CnSegmentedFieldSkeleton = ({
             padding: "3px",
             gap: "2px",
             borderRadius: "var(--cn-radius-md, 8px)",
-            backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+            backgroundColor: "var(--cn-color-surface-sunken, var(--cn-color-neutral-100, #f4f5f7))",
           }}
         >
           {segments.map((hasIcon, index) => (

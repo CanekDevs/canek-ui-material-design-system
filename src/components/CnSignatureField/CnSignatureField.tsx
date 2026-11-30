@@ -257,10 +257,10 @@ export const CnSignatureField = forwardRef<HTMLDivElement, CnSignatureFieldProps
             borderRadius: "var(--cn-radius-md, 8px)",
             border: "1px dashed",
             borderColor: control.error
-              ? "var(--cn-color-error-500, #d63c3c)"
+              ? "var(--cn-color-field-error, var(--cn-color-error-500, #d63c3c))"
               : "var(--cn-color-border-strong, #c5cad0)",
             backgroundColor: disabled
-              ? "var(--cn-color-neutral-100, #f4f5f7)"
+              ? "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))"
               : "var(--cn-color-surface, #ffffff)",
             overflow: "hidden",
           }}
@@ -323,7 +323,8 @@ export const CnSignatureField = forwardRef<HTMLDivElement, CnSignatureFieldProps
                 left: 16,
                 right: 16,
                 bottom: 28,
-                borderBottom: "1px solid var(--cn-color-neutral-300, #c5cad0)",
+                borderBottom:
+                  "1px solid var(--cn-color-border-strong, var(--cn-color-neutral-300, #c5cad0))",
                 pointerEvents: "none",
                 fontSize: "var(--cn-font-size-xs, 11px)",
                 color: "var(--cn-color-text-subtle, #9aa1aa)",

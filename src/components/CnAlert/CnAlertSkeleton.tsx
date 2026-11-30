@@ -106,7 +106,7 @@ export const CnAlertSkeleton = ({
                     borderLeftColor: "var(--cn-color-border-strong, #c5cad0)",
                     backgroundColor: "var(--cn-color-surface, #ffffff)",
                   }
-                : { backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)" }),
+                : { backgroundColor: "var(--cn-color-surface-sunken, var(--cn-color-neutral-100, #f4f5f7))" }),
           }}
         >
           {icon && <SkBlock circle width={ICON} sx={{ mr: "10px" }} />}

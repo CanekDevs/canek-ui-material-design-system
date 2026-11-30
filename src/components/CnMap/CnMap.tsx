@@ -545,7 +545,7 @@ export const CnMap = ({
     overflow: "hidden",
     borderRadius: typeof radius === "number" ? `${radius}px` : radius,
     border: framed ? "1px solid var(--cn-color-border, #dde0e4)" : 0,
-    backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+    backgroundColor: "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))",
   } as const;
 
   const listMarkers = allMarkers.filter((m) => m.id !== PICKER_ID);
@@ -737,7 +737,9 @@ export const CnMap = ({
               color: "var(--cn-color-text-muted, #6e7682)",
             }}
           >
-            <ErrorOutlineIcon sx={{ color: "var(--cn-color-error-500, #d32f2f)" }} />
+            <ErrorOutlineIcon
+              sx={{ color: "var(--cn-color-field-error, var(--cn-color-error-500, #d32f2f))" }}
+            />
             <span>{errorMessage ?? "No se pudo cargar el mapa"}</span>
             <Box sx={{ display: "flex", gap: "8px", flexWrap: "wrap", justifyContent: "center" }}>
               <Button

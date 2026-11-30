@@ -6,7 +6,7 @@ Los componentes deben usar tokens (`var(--cn-color-*)`, `theme.palette.*`, `CN_T
 como respaldo de un token (`var(--cn-color-border, #dde0e4)`) no cuenta. La línea base solo puede
 bajar: al corregir un archivo, regenera este reporte.
 
-Total pendiente: **108** en **34** archivos.
+Total pendiente: **107** en **33** archivos.
 
 | Archivo                                                   | Hex sin token |
 | --------------------------------------------------------- | ------------- |
@@ -36,7 +36,6 @@ Total pendiente: **108** en **34** archivos.
 | `src/components/CnCharts/CnRadialCharts.tsx`              | 1             |
 | `src/components/CnCharts/CnTreemap.tsx`                   | 1             |
 | `src/components/CnDataTable/CnDataTable.types.ts`         | 1             |
-| `src/components/CnDocCard/CnDocCard.tsx`                  | 1             |
 | `src/components/CnDocCard/FileThumb.tsx`                  | 1             |
 | `src/components/CnEventCalendar/CnEventCalendar.tsx`      | 1             |
 | `src/components/CnEventCalendar/CnEventCalendar.types.ts` | 1             |

@@ -482,9 +482,9 @@ export const CnDocCard = forwardRef<HTMLDivElement, CnDocCardProps>(function CnD
           position: "absolute",
           top: 6,
           left: 6,
-          backgroundColor: "rgba(255,255,255,0.92)",
+          backgroundColor: "var(--cn-color-surface-overlay, rgba(255, 255, 255, 0.92))",
           borderRadius: "var(--cn-radius-sm, 6px)",
-          "&:hover": { backgroundColor: "#fff" },
+          "&:hover": { backgroundColor: "var(--cn-color-surface-overlay-hover, #ffffff)" },
         }),
       }}
     />
@@ -667,7 +667,7 @@ export const CnDocCard = forwardRef<HTMLDivElement, CnDocCardProps>(function CnD
         flexWrap: "wrap",
         gap: "6px",
         fontSize: "var(--cn-font-size-xs, 11px)",
-        color: "var(--cn-color-error-600, #b52f2f)",
+        color: "var(--cn-color-control-error-fg, var(--cn-color-error-600, #b52f2f))",
       }}
     >
       <Box component="span" sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
@@ -708,9 +708,9 @@ export const CnDocCard = forwardRef<HTMLDivElement, CnDocCardProps>(function CnD
         },
       }),
       ...(selected && {
-        borderColor: "var(--cn-color-brand-500, #3562a6)",
+        borderColor: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
         backgroundColor: "rgba(var(--cn-color-rgb-brand-500, 53, 98, 166), 0.05)",
-        boxShadow: "0 0 0 1px var(--cn-color-brand-500, #3562a6)",
+        boxShadow: "0 0 0 1px var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
       }),
       ...(hasError && {
         borderColor: "rgba(var(--cn-color-rgb-error-500, 214, 60, 60), 0.5)",
@@ -751,7 +751,7 @@ export const CnDocCard = forwardRef<HTMLDivElement, CnDocCardProps>(function CnD
                 display: "flex",
                 gap: "2px",
                 borderRadius: "var(--cn-radius-md, 8px)",
-                backgroundColor: "rgba(255,255,255,0.92)",
+                backgroundColor: "var(--cn-color-surface-overlay, rgba(255, 255, 255, 0.92))",
               }}
             >
               {extraActions}
@@ -913,7 +913,9 @@ export const CnDocCard = forwardRef<HTMLDivElement, CnDocCardProps>(function CnD
             }}
             sx={{
               fontSize: "var(--cn-font-size-sm, 13px)",
-              ...(entry.danger && { color: "var(--cn-color-error-600, #b52f2f)" }),
+              ...(entry.danger && {
+                color: "var(--cn-color-control-error-fg, var(--cn-color-error-600, #b52f2f))",
+              }),
             }}
           >
             {entry.icon && (

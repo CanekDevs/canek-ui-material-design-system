@@ -411,7 +411,11 @@ export const CnScheduleField = forwardRef<HTMLFieldSetElement, CnScheduleFieldPr
                   {issue && (
                     <Box
                       id={issueId}
-                      sx={{ fontSize: 11, color: "var(--cn-color-error-600, #b52f2f)" }}
+                      sx={{
+                        fontSize: 11,
+                        color:
+                          "var(--cn-color-control-error-fg, var(--cn-color-error-600, #b52f2f))",
+                      }}
                     >
                       {issue}
                     </Box>

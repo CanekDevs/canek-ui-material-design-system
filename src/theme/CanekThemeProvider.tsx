@@ -29,20 +29,180 @@ export type CanekThemeProviderProps = {
 
 type CssVarName = `--${string}`;
 
+/**
+ * Color de texto, borde e indicador por intención en modo oscuro. La paleta de MUI conserva los
+ * rellenos sólidos de la marca (iguales en claro y oscuro); lo que se dibuja como texto, borde o
+ * control sobre la superficie oscura lee los roles `control-*-fg` para no quedar azul marino sobre
+ * negro.
+ */
+const DARK_FG: Record<string, string> = {
+  primary: "var(--cn-color-control-primary-fg)",
+  secondary: "var(--cn-color-control-secondary-fg)",
+  accent: "var(--cn-color-control-accent-fg)",
+  success: "var(--cn-color-control-success-fg)",
+  warning: "var(--cn-color-control-warning-fg)",
+  error: "var(--cn-color-control-error-fg)",
+  info: "var(--cn-color-control-info-fg)",
+};
+
+type OwnerColor = { ownerState: { color?: unknown; variant?: string } };
+
+/** Rol de texto para un color de MUI; `null` para `inherit`, `default` u otros. */
+const darkFg = (color: unknown): string | null =>
+  typeof color === "string" ? (DARK_FG[color] ?? null) : null;
+
+/** Ajustes de componentes de MUI que solo aplican en oscuro. */
+function darkComponentOverrides() {
+  return {
+    MuiButton: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = ownerState.variant === "contained" ? null : darkFg(ownerState.color);
+          if (!fg) return {};
+          return {
+            color: fg,
+            ...(ownerState.variant === "outlined" && {
+              borderColor: `color-mix(in srgb, ${fg} 55%, transparent)`,
+              "&:hover": { borderColor: fg },
+            }),
+          };
+        },
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { color: fg } : {};
+        },
+      },
+    },
+    MuiLink: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color ?? "primary");
+          return fg
+            ? { color: fg, textDecorationColor: `color-mix(in srgb, ${fg} 40%, transparent)` }
+            : {};
+        },
+      },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: { "&.Mui-selected": { color: DARK_FG.primary } },
+      },
+    },
+    MuiTabs: {
+      styleOverrides: {
+        indicator: { backgroundColor: DARK_FG.primary },
+      },
+    },
+    MuiCheckbox: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { "&.Mui-checked, &.MuiCheckbox-indeterminate": { color: fg } } : {};
+        },
+      },
+    },
+    MuiRadio: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { "&.Mui-checked": { color: fg } } : {};
+        },
+      },
+    },
+    MuiSwitch: {
+      styleOverrides: {
+        switchBase: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg
+            ? {
+                "&.Mui-checked": { color: fg },
+                "&.Mui-checked + .MuiSwitch-track": { backgroundColor: fg },
+              }
+            : {};
+        },
+      },
+    },
+    MuiSlider: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { color: fg } : {};
+        },
+      },
+    },
+    MuiCircularProgress: {
+      styleOverrides: {
+        root: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { color: fg } : {};
+        },
+      },
+    },
+    MuiLinearProgress: {
+      styleOverrides: {
+        bar: ({ ownerState }: OwnerColor) => {
+          const fg = darkFg(ownerState.color);
+          return fg ? { backgroundColor: fg } : {};
+        },
+      },
+    },
+  };
+}
+
 function readCssVar(name: CssVarName): string | null {
   if (typeof globalThis === "undefined") return null;
   if (typeof document === "undefined") return null;
 
-  const value = globalThis
-    .getComputedStyle(document.documentElement)
-    .getPropertyValue(name)
-    .trim();
+  const value = globalThis.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
   return value || null;
 }
 
 function readCssColor(name: CssVarName, fallback: string): string {
   return readCssVar(name) ?? fallback;
+}
+
+/**
+ * Lee roles que cambian por modo (fondo, superficie, texto, borde). En oscuro los lee de un
+ * elemento sonda con `data-cn-theme="dark"`: así no depende de que `<html>` ya tenga el atributo
+ * (el proveedor lo pone en un efecto, después de crear el tema).
+ */
+function readModeColors<K extends string>(
+  mode: CanekThemeMode,
+  roles: Record<K, [CssVarName, string]>,
+): Record<K, string> {
+  const keys = Object.keys(roles) as K[];
+  const fallback = () => Object.fromEntries(keys.map((k) => [k, roles[k][1]])) as Record<K, string>;
+  if (typeof document === "undefined" || !document.body) return fallback();
+  if (mode === "light") {
+    // Al volver de oscuro, `<html>` aún trae el atributo: se quita un momento para leer el claro.
+    const root = document.documentElement;
+    const previous = root.getAttribute("data-cn-theme");
+    if (previous) root.removeAttribute("data-cn-theme");
+    try {
+      return Object.fromEntries(
+        keys.map((k) => [k, readCssColor(roles[k][0], roles[k][1])]),
+      ) as Record<K, string>;
+    } finally {
+      if (previous) root.setAttribute("data-cn-theme", previous);
+    }
+  }
+  const probe = document.createElement("div");
+  probe.setAttribute("data-cn-theme", mode);
+  probe.style.display = "none";
+  document.body.appendChild(probe);
+  try {
+    const style = globalThis.getComputedStyle(probe);
+    return Object.fromEntries(
+      keys.map((k) => [k, style.getPropertyValue(roles[k][0]).trim() || roles[k][1]]),
+    ) as Record<K, string>;
+  } finally {
+    probe.remove();
+  }
 }
 
 export function createCanekTheme(mode: CanekThemeMode = "light", fontFamily?: string): Theme {
@@ -74,30 +234,19 @@ export function createCanekTheme(mode: CanekThemeMode = "light", fontFamily?: st
   const accentDark = readCssColor("--cn-color-accent-600", "#304ffe");
   const accentLight = readCssColor("--cn-color-accent-300", "#8c9eff");
 
-  const backgroundDefault =
-    mode === "light"
-      ? readCssColor("--cn-color-bg", "#fafbfc")
-      : readCssColor("--cn-color-bg", "#0f1116");
+  const light = mode === "light";
+  const { backgroundDefault, backgroundPaper, textPrimary, textSecondary, divider } =
+    readModeColors(mode, {
+      backgroundDefault: ["--cn-color-bg", light ? "#fafbfc" : "#0f1116"],
+      backgroundPaper: ["--cn-color-surface", light ? "#ffffff" : "#181b22"],
+      textPrimary: ["--cn-color-text", light ? "#222831" : "#eef0f3"],
+      textSecondary: ["--cn-color-text-muted", light ? "#6e7682" : "#9aa1aa"],
+      divider: ["--cn-color-border", light ? "#dde0e4" : "#2a2f38"],
+    });
 
-  const backgroundPaper =
-    mode === "light"
-      ? readCssColor("--cn-color-surface", "#ffffff")
-      : readCssColor("--cn-color-surface", "#181b22");
-
-  const textPrimary =
-    mode === "light"
-      ? readCssColor("--cn-color-text", "#222831")
-      : readCssColor("--cn-color-text", "#eef0f3");
-
-  const textSecondary =
-    mode === "light"
-      ? readCssColor("--cn-color-text-muted", "#6e7682")
-      : readCssColor("--cn-color-text-muted", "#9aa1aa");
-
-  const divider =
-    mode === "light"
-      ? readCssColor("--cn-color-border", "#dde0e4")
-      : readCssColor("--cn-color-border", "#2a2f38");
+  const darkOverrides: Partial<ReturnType<typeof darkComponentOverrides>> = light
+    ? {}
+    : darkComponentOverrides();
 
   const resolvedFontFamily = fontFamily ?? readCssColor("--cn-font-sans", "system-ui, sans-serif");
 
@@ -169,7 +318,9 @@ export function createCanekTheme(mode: CanekThemeMode = "light", fontFamily?: st
       },
     },
     components: {
+      ...darkOverrides,
       MuiButton: {
+        ...darkOverrides.MuiButton,
         defaultProps: {
           disableElevation: true,
         },
@@ -202,7 +353,7 @@ export function CanekThemeProvider({
 
   return (
     <ThemeProvider theme={theme}>
-      <CssBaseline />
+      <CssBaseline enableColorScheme />
       {children}
     </ThemeProvider>
   );

@@ -110,7 +110,7 @@ const surfaceSx = (surface: CnListSurface) => {
     case "filled":
       return {
         borderRadius: "var(--cn-radius-lg, 12px)",
-        backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+        backgroundColor: "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))",
         overflow: "hidden",
       };
     default:
@@ -1020,7 +1020,8 @@ export function CnList<T = CnListItemData>(props: CnListProps<T>) {
           sx={{
             gridColumn: "1 / -1",
             ...(surface === "filled" && {
-              backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+              backgroundColor:
+                "var(--cn-color-tone-neutral-soft, var(--cn-color-neutral-100, #f4f5f7))",
             }),
           }}
         />
@@ -1144,7 +1145,8 @@ export function CnList<T = CnListItemData>(props: CnListProps<T>) {
               ? "rgba(var(--cn-color-rgb-brand-500, 53, 98, 166), 0.08)"
               : undefined,
             "&:focus-visible": {
-              boxShadow: "inset 0 0 0 2px var(--cn-color-brand-500, #3562a6)",
+              boxShadow:
+                "inset 0 0 0 2px var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
             },
           }}
         >
@@ -1301,7 +1303,10 @@ export function CnList<T = CnListItemData>(props: CnListProps<T>) {
           name="search"
           size={18}
           aria-hidden
-          sx={{ color: "var(--cn-color-neutral-500, #6e7682)", mr: "6px" }}
+          sx={{
+            color: "var(--cn-color-text-muted, var(--cn-color-neutral-500, #6e7682))",
+            mr: "6px",
+          }}
         />
       }
       endAdornment={
@@ -1319,12 +1324,12 @@ export function CnList<T = CnListItemData>(props: CnListProps<T>) {
         px: "10px",
         fontSize: "0.82rem",
         borderRadius: "999px",
-        backgroundColor: "var(--cn-color-neutral-50, #fafbfc)",
+        backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))",
         border: "1px solid var(--cn-color-border, #dde0e4)",
         transition: "border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease",
         "&.Mui-focused": {
           backgroundColor: "var(--cn-color-surface, #fff)",
-          borderColor: "var(--cn-color-brand-500, #3562a6)",
+          borderColor: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
           boxShadow: "0 0 0 3px rgba(53, 98, 166, 0.15)",
         },
         "& input::-webkit-search-cancel-button": { display: "none" },
@@ -1392,12 +1397,12 @@ export function CnList<T = CnListItemData>(props: CnListProps<T>) {
         component="span"
         data-cn-list-selection-count=""
         sx={{
-          px: "10px",
+          px: "14px",
           py: "4px",
           borderRadius: "999px",
           fontSize: "0.75rem",
           fontWeight: 700,
-          color: "var(--cn-color-brand-700, #1c3d6d)",
+          color: "var(--cn-color-control-primary-fg-strong, var(--cn-color-brand-700, #1c3d6d))",
           backgroundColor: "rgba(37, 77, 135, 0.1)",
         }}
       >
@@ -1679,7 +1684,7 @@ export function CnList<T = CnListItemData>(props: CnListProps<T>) {
             gap: "8px",
             px: "16px",
             py: "8px",
-            color: "var(--cn-color-error-700, #922626)",
+            color: "var(--cn-color-control-error-fg-strong, var(--cn-color-error-700, #922626))",
             backgroundColor: "rgba(214, 60, 60, 0.07)",
             fontSize: "0.8rem",
             borderBottom: "1px solid rgba(214, 60, 60, 0.2)",

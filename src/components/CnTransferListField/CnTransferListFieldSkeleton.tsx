@@ -61,7 +61,7 @@ const Pane = ({
           height: 46,
           boxSizing: "border-box",
           borderBottom: "1px solid var(--cn-color-border, #dde0e4)",
-          backgroundColor: "var(--cn-color-neutral-50, #fafbfc)",
+          backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))",
         }}
       >
         <SkBlock width={16} height={16} radius={3} />

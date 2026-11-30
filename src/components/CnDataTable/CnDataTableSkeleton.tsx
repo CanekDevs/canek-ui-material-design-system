@@ -388,7 +388,7 @@ export const CnDataTableSkeleton = ({
             alignItems: "center",
             gap: "8px",
             borderRadius: "999px",
-            backgroundColor: "var(--cn-color-neutral-50, #fafbfc)",
+            backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))",
             border: "1px solid var(--cn-color-border, #dde0e4)",
           }}
         >
@@ -553,7 +553,7 @@ export const CnDataTableSkeleton = ({
               data-sk-part="row"
               sx={{
                 backgroundColor:
-                  striped && r % 2 === 1 ? "var(--cn-color-neutral-50, #fafbfc)" : "transparent",
+                  striped && r % 2 === 1 ? "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))" : "transparent",
               }}
             >
               {leads.map((lead) => (

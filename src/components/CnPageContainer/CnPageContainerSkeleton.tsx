@@ -114,7 +114,7 @@ export const CnPageContainerSkeleton = ({
                   px: "16px",
                   height: r === 0 ? 40 : 48,
                   borderTop: r === 0 ? "none" : "1px solid var(--cn-color-border-subtle, #e9ecef)",
-                  ...(r === 0 && { backgroundColor: "var(--cn-color-neutral-50, #f8f9fa)" }),
+                  ...(r === 0 && { backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #f8f9fa))" }),
                 }}
               >
                 {[0, 1, 2, 3].map((c) => (

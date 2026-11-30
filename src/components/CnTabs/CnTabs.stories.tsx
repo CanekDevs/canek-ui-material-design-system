@@ -130,7 +130,7 @@ const VerticalTabsStory = () => {
         orientation="vertical"
         verticalWidth={240}
       />
-      <Box sx={{ flex: 1, p: 2, border: "1px dashed #dde0e4", borderRadius: 1 }}>
+      <Box sx={{ flex: 1, p: 2, border: "1px dashed var(--cn-color-border, #dde0e4)", borderRadius: 1 }}>
         <Typography variant="h6" sx={{ mb: 1 }}>
           Sección: {value}
         </Typography>
@@ -200,7 +200,7 @@ const ContainedWithContentStory = () => {
         color="primary"
         fullWidth
       />
-      <Box sx={{ p: 3, mt: 2, backgroundColor: "#fafbfc", borderRadius: 2 }}>
+      <Box sx={{ p: 3, mt: 2, backgroundColor: "var(--cn-color-bg, #fafbfc)", borderRadius: 2 }}>
         <Typography variant="body2">
           Contenido de <strong>{value}</strong>
         </Typography>

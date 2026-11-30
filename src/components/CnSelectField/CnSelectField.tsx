@@ -542,7 +542,9 @@ export const CnSelectField = forwardRef<HTMLDivElement, CnSelectFieldProps>(func
                       size="small"
                       aria-label="Limpiar selección"
                       onClick={() => emitKeys(multiple ? [] : "")}
-                      sx={{ color: "var(--cn-color-neutral-500, #6e7682)" }}
+                      sx={{
+                        color: "var(--cn-color-text-muted, var(--cn-color-neutral-500, #6e7682))",
+                      }}
                     >
                       <ClearIcon fontSize="small" />
                     </IconButton>

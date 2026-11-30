@@ -194,7 +194,7 @@ export const CnFieldSkeleton = ({
           ...(variant === "filled" && {
             borderBottom: "1px solid var(--cn-color-border-strong, #c5cad0)",
             borderRadius: "var(--cn-radius-md, 8px) var(--cn-radius-md, 8px) 0 0",
-            backgroundColor: "var(--cn-color-neutral-100, #f4f5f7)",
+            backgroundColor: "var(--cn-color-surface-sunken, var(--cn-color-neutral-100, #f4f5f7))",
             pt: label ? "14px" : undefined,
           }),
           ...(variant === "standard" && {

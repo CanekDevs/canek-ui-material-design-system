@@ -925,7 +925,7 @@ const SectionShape = ({
             : "1px solid transparent",
         backgroundColor:
           appearance === "filled"
-            ? "var(--cn-color-neutral-50, #fafbfc)"
+            ? "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))"
             : appearance === "plain"
               ? "transparent"
               : "var(--cn-color-surface, #ffffff)",
@@ -957,7 +957,7 @@ const SectionShape = ({
                 p: "12px",
                 borderRadius: "var(--cn-radius-md, 8px)",
                 border: "1px solid var(--cn-color-border, #dde0e4)",
-                backgroundColor: "var(--cn-color-neutral-50, #fafbfc)",
+                backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))",
               }}
             >
               <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>

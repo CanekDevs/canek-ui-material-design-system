@@ -25,10 +25,10 @@ const SURFACE: Record<CnProfileCardVariant, Record<string, unknown>> = {
     boxShadow: "var(--cn-shadow-sm, 0 2px 4px rgba(15, 23, 42, 0.06))",
   },
   tinted: {
-    backgroundColor: "var(--cn-color-neutral-50, #f8f9fa)",
+    backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #f8f9fa))",
     border: "1px solid var(--cn-color-border-subtle, #e9ecef)",
   },
-  solid: { backgroundColor: "var(--cn-color-neutral-150, #e9ecef)" },
+  solid: { backgroundColor: "var(--cn-skeleton-soft, var(--cn-color-neutral-150, #e9ecef))" },
 };
 
 const AVATAR: Record<CnProfileCardLayout, number> = { compact: 40, horizontal: 48, vertical: 64 };

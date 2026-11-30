@@ -256,7 +256,7 @@ const EnterpriseStory = () => {
       />
       <Box
         component="pre"
-        sx={{ m: 0, p: 2, fontSize: 12, bgcolor: "#f4f5f7", borderRadius: 2, overflow: "auto" }}
+        sx={{ m: 0, p: 2, fontSize: 12, bgcolor: "var(--cn-color-surface-sunken, #f4f5f7)", borderRadius: 2, overflow: "auto" }}
       >
         {JSON.stringify(values, null, 2)}
       </Box>

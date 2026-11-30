@@ -452,7 +452,7 @@ export const CnAutocompleteField = forwardRef<HTMLDivElement, CnAutocompleteFiel
               sx={{
                 fontSize: "var(--cn-font-size-base, 13px)",
                 ...((option as CreateOption).__create && {
-                  color: "var(--cn-color-brand-600, #254d87)",
+                  color: "var(--cn-color-control-primary-fg, var(--cn-color-brand-600, #254d87))",
                   fontWeight: 600,
                 }),
               }}

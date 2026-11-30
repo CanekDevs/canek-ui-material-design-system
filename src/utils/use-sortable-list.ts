@@ -158,7 +158,10 @@ export const useSortableList = ({
     }
     if (axis === "grid") {
       return index === drag.target
-        ? { outline: "2px dashed var(--cn-color-brand-500, #3562a6)", outlineOffset: 2 }
+        ? {
+            outline: "2px dashed var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
+            outlineOffset: 2,
+          }
         : { transition: "opacity 120ms ease", opacity: 0.85 };
     }
     const dragged = drag.rects[drag.index];

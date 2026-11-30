@@ -920,8 +920,9 @@ export const CnProfileCard = forwardRef<HTMLDivElement, CnProfileCardProps>(func
               boxShadow: `0 0 0 2px ${palette.border}, var(--cn-shadow-sm, 0 2px 4px rgba(15, 23, 42, 0.06))`,
             }),
             ...(selected && {
-              borderColor: "var(--cn-color-brand-500, #3562a6)",
-              boxShadow: "0 0 0 1px var(--cn-color-brand-500, #3562a6)",
+              borderColor: "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
+              boxShadow:
+                "0 0 0 1px var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))",
             }),
           },
           ...(Array.isArray(sx) ? sx : [sx]),

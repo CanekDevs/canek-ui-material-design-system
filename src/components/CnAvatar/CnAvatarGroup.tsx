@@ -98,7 +98,7 @@ export const CnAvatarGroup = forwardRef<HTMLDivElement, CnAvatarGroupProps>(func
             fontFamily: "var(--cn-font-sans, system-ui, sans-serif)",
             border: "2px solid var(--cn-color-surface, #ffffff)",
             backgroundColor: "var(--cn-color-neutral-500, #6e7682)",
-            color: "var(--cn-color-neutral-0, #ffffff)",
+            color: "var(--cn-color-tone-on-solid, var(--cn-color-neutral-0, #ffffff))",
             transition: "transform var(--cn-duration-fast, 140ms) var(--cn-ease-standard, ease)",
             "&:hover": {
               transform: "translateY(-2px)",

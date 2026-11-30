@@ -150,7 +150,10 @@ export const CnColorField = forwardRef<HTMLDivElement, CnColorFieldProps>(functi
               onClick={() => setOpen(true)}
               sx={{
                 borderRadius: "var(--cn-radius-xs, 4px)",
-                "&.Mui-focusVisible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+                "&.Mui-focusVisible": {
+                  outline:
+                    "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+                },
               }}
             >
               <Swatch color={current ?? ""} size={22} />
@@ -194,9 +197,14 @@ export const CnColorField = forwardRef<HTMLDivElement, CnColorFieldProps>(functi
                   borderRadius: "50%",
                   backgroundColor: color,
                   border: "1px solid rgba(0,0,0,0.15)",
-                  outline: selected ? "2px solid var(--cn-color-brand-500, #3562a6)" : "none",
+                  outline: selected
+                    ? "2px solid var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))"
+                    : "none",
                   outlineOffset: 2,
-                  "&.Mui-focusVisible": { outline: "2px solid var(--cn-color-brand-400, #5081c4)" },
+                  "&.Mui-focusVisible": {
+                    outline:
+                      "2px solid var(--cn-color-focus-outline, var(--cn-color-brand-400, #5081c4))",
+                  },
                 }}
               />
             );

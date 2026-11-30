@@ -149,7 +149,7 @@ export const CnMetricCardSkeleton = ({
           }),
           backgroundColor:
             variant === "filled" || variant === "soft"
-              ? "var(--cn-color-neutral-100, #f4f5f7)"
+              ? "var(--cn-color-surface-sunken, var(--cn-color-neutral-100, #f4f5f7))"
               : "var(--cn-color-surface, #ffffff)",
           boxShadow:
             variant === "elevated"

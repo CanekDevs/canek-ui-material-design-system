@@ -185,11 +185,11 @@ export const CnRadioGroupField = forwardRef<HTMLDivElement, CnRadioGroupFieldPro
                         padding: "8px 12px 8px 4px",
                         border: "1px solid",
                         borderColor: checked
-                          ? "var(--cn-color-brand-500, #3562a6)"
+                          ? "var(--cn-color-field-accent, var(--cn-color-brand-500, #3562a6))"
                           : "var(--cn-color-border, #dde0e4)",
                         borderRadius: "var(--cn-radius-md, 8px)",
                         backgroundColor: checked
-                          ? "var(--cn-color-brand-50, #eef3fb)"
+                          ? "var(--cn-color-tone-primary-soft, var(--cn-color-brand-50, #eef3fb))"
                           : "var(--cn-color-surface, #ffffff)",
                         transition: "border-color 140ms ease, background-color 140ms ease",
                         "& .MuiRadio-root": { paddingTop: "2px" },

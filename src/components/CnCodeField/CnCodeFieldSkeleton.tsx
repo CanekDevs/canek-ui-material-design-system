@@ -57,7 +57,7 @@ export const CnCodeFieldSkeleton = ({
               px: "10px",
               height: 30,
               borderBottom: "1px solid var(--cn-color-border-subtle, #e9ecef)",
-              backgroundColor: "var(--cn-color-neutral-50, #fafbfc)",
+              backgroundColor: "var(--cn-color-bg, var(--cn-color-neutral-50, #fafbfc))",
             }}
           >
             <SkText width={36} size={11} />
