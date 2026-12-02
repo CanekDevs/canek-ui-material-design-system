@@ -31,7 +31,8 @@ aquí tienen prioridad sobre tus costumbres por defecto.
 | `src/components/CnX/`                        | Un componente por carpeta: `CnX.tsx`, `CnXSkeleton.tsx`, `CnX.stories.tsx`, `CnX.test.tsx`, `index.ts` y archivos de apoyo.                                                                        |
 | `src/catalog/`                               | **Catálogo**: fuente única de "Para qué sirve / Cuándo NO usarlo / Relación con vecinos". `entries/*.ts` por familia, `types.ts`, `catalogDocs()`.                                                 |
 | `src/catalog/roadmap.ts`                     | Componentes **planeados** (no existen aún). Genera `docs/ROADMAP.md`.                                                                                                                              |
-| `src/__governance__/`                        | Pruebas de gobierno del repo (estructura, exports, colores, catálogo, docs generadas, términos prohibidos).                                                                                        |
+| `governance/`                                | **Gobierno** (a mano): manifiesto, fronteras y niveles de personalización, RACI, ADR, política de cambio y registro de excepciones.                                                                |
+| `src/__governance__/`                        | Pruebas de gobierno del repo (estructura, exports, colores, catálogo, docs generadas, términos prohibidos, documentos de gobierno).                                                                |
 | `src/tokens/`                                | Tokens como objetos TS (`colors`, `spacing`, `radii`, `shadows`, `motion`, `zIndex`).                                                                                                              |
 | `src/styles/tokens.css`                      | Los mismos tokens como CSS variables `--cn-*` (claro y oscuro). Se publica como `styles.css`.                                                                                                      |
 | `src/theme/`                                 | `CanekThemeProvider` y `createCanekTheme`: tema MUI que lee los tokens.                                                                                                                            |
@@ -139,9 +140,24 @@ qué haría. Después, la lista completa (la misma que la plantilla de PR):
 | `exports.test.ts`         | Lo que exporta cada carpeta llega a su entrada pública; `package.json#exports` = entradas de Vite; la entrada principal no arrastra tiptap ni `@mui/x-charts`. |
 | `colors.test.ts`          | Trinquete de hex sin token: ningún archivo puede subir su conteo de `hardcoded-colors.baseline.json`; archivos nuevos, cero.                                   |
 | `catalog-docs.test.ts`    | README, `docs/catalog.json` y `docs/ROADMAP.md` al día; la hoja de ruta no repite componentes existentes y sus dependencias existen.                           |
+| `governance.test.ts`      | `governance/` completo: cada actividad RACI con un solo aprobador, ADR con campos, secciones e índice, y excepciones con motivo, responsable, revisión y plan. |
 
 Si una regla de gobierno estorba, no la apagues: agrega una excepción con su motivo en el mismo
-archivo y explícala en el PR.
+archivo, regístrala en `governance/excepciones/registro.json` y explícala en el PR.
+
+## Gobierno
+
+Canek UI es un sistema de diseño soberano híbrido: núcleo compartido y gobernado, temas
+intercambiables, extensiones por producto y agentes de IA sujetos a contratos. Las reglas de fondo
+viven en [`governance/`](./governance/README.md):
+
+- **Manifiesto**: principios que no se negocian (un tema nunca cambia comportamiento; la IA propone
+  y las pruebas y las personas deciden; el diseño explora y el repositorio decide).
+- **Fronteras**: qué capa es dueña de qué y los niveles de personalización (0 invariantes, 1 visual,
+  2 producto, 3 núcleo). Clasifica cada cambio por nivel antes de hacerlo.
+- **RACI**: quién aprueba cada tipo de cambio (UX Lead: principios, tokens y diseño; Tech Lead:
+  código, arquitectura y publicación).
+- **ADR**: un cambio que fija o cambia una regla lleva su ADR en `governance/adr/`.
 
 ## Ramas, commits, versiones y releases
 
