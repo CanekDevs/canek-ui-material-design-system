@@ -9,6 +9,28 @@ incluir cambios incompatibles; se marcan como **Cambios de comportamiento**.
 
 ### Agregado
 
+- Tokens en capas: capa `ref` (`--cn-ref-*`, 439 variables) generada desde
+  `tokens/base.tokens.json` y capa `sys` (`--cn-sys-*`) con 47 roles de color para claro y oscuro
+  (`[data-cn-theme="dark"]`) y 15 roles de texto. `npm run tokens` los regenera; se exportan `ref`,
+  `refVar`, `sys`, `sysVar` y `typeAlias`, y `styles.css` los incluye. Pruebas de contraste AA para
+  cada par texto/fondo de la capa `sys`.
+- Gobierno del sistema de diseño en `governance/`: manifiesto, fronteras y niveles de
+  personalización, matriz RACI, ADR-001 (arquitectura híbrida), ADR-002 (el diseño explora, el
+  repositorio decide), política de cambio y excepción y registro de excepciones. Prueba de gobierno
+  `governance.test.ts` (un solo aprobador por actividad, ADR completos e indexados, excepciones con
+  motivo, responsable, revisión y plan).
+- Contratos de tokens (DS-TOK-001) y temas (DS-THM-001): la fuente de tokens pasa al formato
+  DTCG 2025.10 (`tokens/core.tokens.json`, `tokens/sys.tokens.json` y el tema
+  `tokens/themes/canek/` con su manifiesto `theme.json` y un archivo por modo), con esquemas
+  ejecutables en `schemas/` y validación semántica en `scripts/tokens/`. `npm run tokens` falla si
+  el contrato no se cumple. Prueba de gobierno `tokens-contract.test.ts`. Las variables
+  `--cn-ref-*`/`--cn-sys-*` y los objetos `ref`/`sys` no cambian (se quitó
+  `--cn-ref-elevation-module-icon`, una sombra sin color que no se usaba; usa
+  `--cn-ref-elevation-module-<color>`). ADR-003.
+- Contrato de componente (DS-CMP-001), piloto con `CnButton`, `CnTextField` y `CnDataTable`:
+  anatomía, todas las props propias, estados, eventos, teclado, foco, accesibilidad y ejemplos en
+  `src/catalog/contracts/`. Prueba de gobierno `component-contract.test.ts`: falla con una prop sin
+  documentar o inventada. ADR-004.
 - `CnDocCard`: tarjeta de documento con tipo por mime/extensión, miniatura, metadatos, estado,
   etiquetas, versión, acciones (ver, descargar, compartir, menú), selección, progreso de carga y error;
   vista previa de imágenes, video, audio y PDF.

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "theme.schema.json",
+  "title": "Manifiesto de tema de Canek UI (DS-THM-001)",
+  "description": "Un tema es una identidad visual intercambiable: solo aporta valores de roles de color por modo y nunca cambia comportamiento. scripts/tokens/dtcg.mjs comprueba además compatibilidad con el núcleo, cobertura de roles y resolución de alias.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "version",
+    "compatibleCore",
+    "modes",
+    "defaultMode",
+    "tokenSources"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": "1.0.0" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "$ref": "#/$defs/semver" },
+    "compatibleCore": {
+      "type": "string",
+      "description": "Rango del núcleo (versión del paquete) con el que funciona, p. ej. \">=0.13.0 <1.0.0\".",
+      "pattern": "^>=\\d+\\.\\d+\\.\\d+( <\\d+\\.\\d+\\.\\d+)?$"
+    },
+    "modes": { "type": "array", "minItems": 1, "items": { "enum": ["light", "dark"] } },
+    "defaultMode": { "enum": ["light", "dark"] },
+    "tokenSources": {
+      "type": "object",
+      "propertyNames": { "enum": ["light", "dark"] },
+      "additionalProperties": { "type": "string", "pattern": "^\\./[a-z0-9-]+\\.tokens\\.json$" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "semver": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+  }
+}
