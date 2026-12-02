@@ -31,8 +31,11 @@ aquí tienen prioridad sobre tus costumbres por defecto.
 | `src/components/CnX/`                        | Un componente por carpeta: `CnX.tsx`, `CnXSkeleton.tsx`, `CnX.stories.tsx`, `CnX.test.tsx`, `index.ts` y archivos de apoyo.                                                                        |
 | `src/catalog/`                               | **Catálogo**: fuente única de "Para qué sirve / Cuándo NO usarlo / Relación con vecinos". `entries/*.ts` por familia, `types.ts`, `catalogDocs()`.                                                 |
 | `src/catalog/roadmap.ts`                     | Componentes **planeados** (no existen aún). Genera `docs/ROADMAP.md`.                                                                                                                              |
-| `src/__governance__/`                        | Pruebas de gobierno del repo (estructura, exports, colores, catálogo, docs generadas, términos prohibidos).                                                                                        |
-| `src/tokens/`                                | Tokens como objetos TS (`colors`, `spacing`, `radii`, `shadows`, `motion`, `zIndex`).                                                                                                              |
+| `governance/`                                | **Gobierno** (a mano): manifiesto, fronteras y niveles de personalización, RACI, ADR, política de cambio y registro de excepciones.                                                                |
+| `src/__governance__/`                        | Pruebas de gobierno del repo (estructura, exports, colores, catálogo, docs generadas, términos prohibidos, documentos de gobierno).                                                                |
+| `tokens/`                                    | **Fuente canónica de tokens** en formato DTCG 2025.10: `core.tokens.json` (capa ref), `sys.tokens.json` (capa sys sin modo) y `themes/<id>/` (manifiesto `theme.json` + roles de color por modo).  |
+| `schemas/`                                   | Contratos ejecutables: `tokens.schema.json` (DS-TOK-001) y `theme.schema.json` (DS-THM-001).                                                                                                       |
+| `src/tokens/`                                | Tokens como objetos TS (`colors`, `spacing`, `radii`, `shadows`, `motion`, `zIndex`) y las capas generadas `ref.ts` y `sys.ts`.                                                                    |
 | `src/styles/tokens.css`                      | Los mismos tokens como CSS variables `--cn-*` (claro y oscuro). Se publica como `styles.css`.                                                                                                      |
 | `src/theme/`                                 | `CanekThemeProvider` y `createCanekTheme`: tema MUI que lee los tokens.                                                                                                                            |
 | `src/utils/`                                 | Lógica compartida: control de campos (`field-control`, `field-state`, `field-styles`), fechas, números, máscaras, archivos, listas grandes (virtualización, opciones remotas), tonos (`tones.ts`). |
@@ -51,6 +54,13 @@ debe poder usar el paquete. Un componente que necesite uno de ellos va en su ent
 
 ### Tokens y tema
 
+- La fuente de los tokens es `tokens/` (DTCG 2025.10). `npm run tokens` valida el contrato
+  (`schemas/*.schema.json` + reglas de `scripts/tokens/dtcg.mjs`) y genera `tokens.ref.css`,
+  `tokens.sys.css`, `ref.ts` y `sys.ts`; si el contrato no se cumple, el build falla. Nunca edites
+  los generados: edita el JSON.
+- Un valor nuevo entra como token con `$type`, `$value` y `$description`. Un rol de color nuevo se
+  define en **todos** los modos del tema (`tokens/themes/<id>/*.tokens.json`); un tema solo puede
+  definir roles `sys.color.*`.
 - Colores, radios, sombras, espaciado y movimiento salen de `tokens.css` (`--cn-*`). En `sx` usa
   `var(--cn-color-text, #222831)`, `var(--cn-radius-md, 8px)`, etc. Respaldos habituales:
   texto `#222831`, texto atenuado `#6e7682`, borde `#dde0e4`, superficie `#ffffff`.
@@ -131,17 +141,33 @@ qué haría. Después, la lista completa (la misma que la plantilla de PR):
 
 ### Pruebas de gobierno (`src/__governance__`)
 
-| Archivo                   | Regla                                                                                                                                                          |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `forbidden-terms.test.ts` | Ningún archivo versionado menciona sistemas externos ni prefijos ajenos.                                                                                       |
-| `catalog.test.ts`         | Cada carpeta tiene entrada de catálogo con las tres secciones y cada historia usa `catalogDocs`.                                                               |
-| `structure.test.ts`       | Cada carpeta tiene `index.ts`, `*Skeleton.tsx`, `*.test.tsx`, `*.stories.tsx` y su componente acepta `skeleton` (excepciones justificadas en el archivo).      |
-| `exports.test.ts`         | Lo que exporta cada carpeta llega a su entrada pública; `package.json#exports` = entradas de Vite; la entrada principal no arrastra tiptap ni `@mui/x-charts`. |
-| `colors.test.ts`          | Trinquete de hex sin token: ningún archivo puede subir su conteo de `hardcoded-colors.baseline.json`; archivos nuevos, cero.                                   |
-| `catalog-docs.test.ts`    | README, `docs/catalog.json` y `docs/ROADMAP.md` al día; la hoja de ruta no repite componentes existentes y sus dependencias existen.                           |
+| Archivo                   | Regla                                                                                                                                                                                           |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `forbidden-terms.test.ts` | Ningún archivo versionado menciona sistemas externos ni prefijos ajenos.                                                                                                                        |
+| `catalog.test.ts`         | Cada carpeta tiene entrada de catálogo con las tres secciones y cada historia usa `catalogDocs`.                                                                                                |
+| `structure.test.ts`       | Cada carpeta tiene `index.ts`, `*Skeleton.tsx`, `*.test.tsx`, `*.stories.tsx` y su componente acepta `skeleton` (excepciones justificadas en el archivo).                                       |
+| `exports.test.ts`         | Lo que exporta cada carpeta llega a su entrada pública; `package.json#exports` = entradas de Vite; la entrada principal no arrastra tiptap ni `@mui/x-charts`.                                  |
+| `colors.test.ts`          | Trinquete de hex sin token: ningún archivo puede subir su conteo de `hardcoded-colors.baseline.json`; archivos nuevos, cero.                                                                    |
+| `catalog-docs.test.ts`    | README, `docs/catalog.json` y `docs/ROADMAP.md` al día; la hoja de ruta no repite componentes existentes y sus dependencias existen.                                                            |
+| `tokens-contract.test.ts` | `tokens/` cumple DS-TOK-001 y DS-THM-001: esquema, tipos, alias que existen y del mismo tipo, sin ciclos, hex = componentes, tema compatible con el núcleo y con los mismos roles en cada modo. |
+| `governance.test.ts`      | `governance/` completo: cada actividad RACI con un solo aprobador, ADR con campos, secciones e índice, y excepciones con motivo, responsable, revisión y plan.                                  |
 
 Si una regla de gobierno estorba, no la apagues: agrega una excepción con su motivo en el mismo
-archivo y explícala en el PR.
+archivo, regístrala en `governance/excepciones/registro.json` y explícala en el PR.
+
+## Gobierno
+
+Canek UI es un sistema de diseño soberano híbrido: núcleo compartido y gobernado, temas
+intercambiables, extensiones por producto y agentes de IA sujetos a contratos. Las reglas de fondo
+viven en [`governance/`](./governance/README.md):
+
+- **Manifiesto**: principios que no se negocian (un tema nunca cambia comportamiento; la IA propone
+  y las pruebas y las personas deciden; el diseño explora y el repositorio decide).
+- **Fronteras**: qué capa es dueña de qué y los niveles de personalización (0 invariantes, 1 visual,
+  2 producto, 3 núcleo). Clasifica cada cambio por nivel antes de hacerlo.
+- **RACI**: quién aprueba cada tipo de cambio (UX Lead: principios, tokens y diseño; Tech Lead:
+  código, arquitectura y publicación).
+- **ADR**: un cambio que fija o cambia una regla lleva su ADR en `governance/adr/`.
 
 ## Ramas, commits, versiones y releases
 

@@ -1,0 +1,267 @@
+{
+  "$schema": "../../../schemas/tokens.schema.json",
+  "$description": "Tema Canek, modo claro: roles de color de la capa sys. Formato DTCG 2025.10.",
+  "sys": {
+    "color": {
+      "primary": {
+        "$type": "color",
+        "$value": "{ref.color.action}",
+        "$description": "Botones principales, foco, controles seleccionados, enlaces."
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{ref.color.action-hover}",
+        "$description": "Hover de elementos primary rellenos."
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "{ref.color.white}",
+        "$description": "Texto e íconos sobre primary."
+      },
+      "primary-container": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2392, 0.3529, 0.9961],
+          "hex": "#3d5afe",
+          "alpha": 0.12
+        },
+        "$description": "Fondo suave de elementos primary (chips seleccionados, filas activas)."
+      },
+      "on-primary-container": {
+        "$type": "color",
+        "$value": "{ref.color.indigo-600}",
+        "$description": "Texto sobre primary-container."
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{ref.color.brand-primary}",
+        "$description": "Identidad de marca: navbar, encabezados de marca, estado por defecto."
+      },
+      "brand-dark": {
+        "$type": "color",
+        "$value": "{ref.color.brand-primary-dark}",
+        "$description": "Hover y variantes oscuras de brand."
+      },
+      "brand-light": {
+        "$type": "color",
+        "$value": "{ref.color.brand-primary-light}",
+        "$description": "Acentos claros de marca."
+      },
+      "on-brand": {
+        "$type": "color",
+        "$value": "{ref.color.white}",
+        "$description": "Texto sobre brand."
+      },
+      "brand-container": {
+        "$type": "color",
+        "$value": "{ref.tint.brand-700-12}",
+        "$description": "Fondos suaves de marca."
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{ref.color.app-bg}",
+        "$description": "Fondo de la aplicación."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{ref.color.surface}",
+        "$description": "Paper, tarjetas, diálogos, menús."
+      },
+      "surface-container": {
+        "$type": "color",
+        "$value": "{ref.color.surface-soft}",
+        "$description": "Superficies anidadas, encabezados de tabla, inputs rellenos."
+      },
+      "surface-container-high": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-100}",
+        "$description": "Superficie con más énfasis (hover de filas, tooltips claros)."
+      },
+      "on-surface": {
+        "$type": "color",
+        "$value": "{ref.color.text-primary}",
+        "$description": "Texto principal."
+      },
+      "on-surface-variant": {
+        "$type": "color",
+        "$value": "{ref.color.text-secondary}",
+        "$description": "Texto secundario, labels, íconos."
+      },
+      "text-title": {
+        "$type": "color",
+        "$value": "{ref.color.text-title}",
+        "$description": "Títulos (regla de marca: negro #2E2E2E)."
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{ref.color.text-muted}",
+        "$description": "Texto de apoyo y placeholders."
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "{ref.color.border-default}",
+        "$description": "Bordes y divisores."
+      },
+      "outline-strong": {
+        "$type": "color",
+        "$value": "{ref.color.input-border}",
+        "$description": "Borde de inputs outlined."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{ref.color.status-success}",
+        "$description": "Íconos, bordes e indicadores de éxito."
+      },
+      "success-fill": {
+        "$type": "color",
+        "$value": "{ref.color.green-800}",
+        "$description": "Relleno con texto encima (botón Success, chip relleno). Más oscuro que success para cumplir AA."
+      },
+      "on-success": {
+        "$type": "color",
+        "$value": "{ref.color.white}",
+        "$description": "Texto sobre success-fill."
+      },
+      "success-text": {
+        "$type": "color",
+        "$value": "{ref.color.green-800}",
+        "$description": "Texto de éxito sobre surface."
+      },
+      "success-container": {
+        "$type": "color",
+        "$value": "{ref.tint.status-success-12}",
+        "$description": "Fondo de alertas y chips de éxito."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{ref.color.status-warning}",
+        "$description": "Íconos, bordes e indicadores de advertencia."
+      },
+      "warning-fill": {
+        "$type": "color",
+        "$value": "{ref.color.status-warning}",
+        "$description": "Relleno con texto encima (botón Warning). Ya cumple AA con on-warning oscuro."
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-900}",
+        "$description": "Texto sobre warning (regla de marca: texto oscuro)."
+      },
+      "warning-text": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6039, 0.3569, 0],
+          "hex": "#9a5b00"
+        },
+        "$description": "Texto de advertencia sobre surface."
+      },
+      "warning-container": {
+        "$type": "color",
+        "$value": "{ref.tint.status-warning-12}",
+        "$description": "Fondo de alertas de advertencia."
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{ref.color.status-error}",
+        "$description": "Bordes, íconos e indicadores de error."
+      },
+      "error-fill": {
+        "$type": "color",
+        "$value": "{ref.color.red-700}",
+        "$description": "Relleno con texto encima (botón Danger, chip relleno). Más oscuro que error para cumplir AA."
+      },
+      "on-error": {
+        "$type": "color",
+        "$value": "{ref.color.white}",
+        "$description": "Texto sobre error-fill."
+      },
+      "error-text": {
+        "$type": "color",
+        "$value": "{ref.color.red-700}",
+        "$description": "Mensajes de error y helper text."
+      },
+      "error-container": {
+        "$type": "color",
+        "$value": "{ref.tint.status-error-12}",
+        "$description": "Fondo de alertas de error."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{ref.color.status-info}",
+        "$description": "Íconos, bordes e indicadores informativos."
+      },
+      "info-fill": {
+        "$type": "color",
+        "$value": "{ref.color.sky-800}",
+        "$description": "Relleno con texto encima (botón Info, chip relleno). Más oscuro que info para cumplir AA."
+      },
+      "on-info": {
+        "$type": "color",
+        "$value": "{ref.color.white}",
+        "$description": "Texto sobre info-fill."
+      },
+      "info-text": {
+        "$type": "color",
+        "$value": "{ref.color.sky-800}",
+        "$description": "Texto informativo sobre surface."
+      },
+      "info-container": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0118, 0.6078, 0.898],
+          "hex": "#039be5",
+          "alpha": 0.12
+        },
+        "$description": "Fondo de alertas informativas."
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{ref.color.action}",
+        "$description": "Enlaces."
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{ref.color.action}",
+        "$description": "Anillo de foco (:focus-visible)."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "hex": "#000000",
+          "alpha": 0.38
+        },
+        "$description": "Texto e íconos deshabilitados."
+      },
+      "disabled-container": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "hex": "#000000",
+          "alpha": 0.12
+        },
+        "$description": "Fondo de controles deshabilitados."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{ref.tint.black-50}",
+        "$description": "Fondo detrás de modales."
+      },
+      "navbar": {
+        "$type": "color",
+        "$value": "{ref.color.navbar}",
+        "$description": "Barra de navegación superior."
+      },
+      "on-navbar": {
+        "$type": "color",
+        "$value": "{ref.color.white}",
+        "$description": "Texto sobre navbar."
+      }
+    }
+  }
+}

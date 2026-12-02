@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../schemas/theme.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "canek",
+  "name": "Canek",
+  "version": "1.0.0",
+  "compatibleCore": ">=0.13.0 <1.0.0",
+  "modes": ["light", "dark"],
+  "defaultMode": "light",
+  "tokenSources": {
+    "light": "./light.tokens.json",
+    "dark": "./dark.tokens.json"
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "$schema": "../schemas/tokens.schema.json",
+  "$description": "Roles del sistema. Un valor entre llaves apunta a un token de la capa ref (tokens/base.tokens.json); el resto son valores derivados para el modo oscuro, que la marca no tiene. Los componentes solo usan esta capa o la comp. Formato DTCG 2025.10. Los colores por modo están en el tema (tokens/themes/*).",
+  "sys": {
+    "state": {
+      "hover": {
+        "$type": "number",
+        "$value": "{ref.alpha.hover}"
+      },
+      "selected": {
+        "$type": "number",
+        "$value": "{ref.alpha.selected}"
+      },
+      "pressed": {
+        "$type": "number",
+        "$value": "{ref.alpha.soft}"
+      },
+      "focus": {
+        "$type": "number",
+        "$value": "{ref.alpha.soft}"
+      }
+    },
+    "shape": {
+      "corner-xs": {
+        "$type": "dimension",
+        "$value": "{ref.radius.code}"
+      },
+      "corner-sm": {
+        "$type": "dimension",
+        "$value": "{ref.radius.input}"
+      },
+      "corner-control": {
+        "$type": "dimension",
+        "$value": "{ref.radius.button}"
+      },
+      "corner-toast": {
+        "$type": "dimension",
+        "$value": "{ref.radius.toast}"
+      },
+      "corner-md": {
+        "$type": "dimension",
+        "$value": "{ref.tb.radius}"
+      },
+      "corner-lg": {
+        "$type": "dimension",
+        "$value": "{ref.radius.panel}"
+      },
+      "corner-full": {
+        "$type": "dimension",
+        "$value": "{ref.radius.pill}"
+      }
+    },
+    "elevation": {
+      "level-0": {
+        "$type": "shadow",
+        "$value": "{ref.elevation.0}"
+      },
+      "level-1": {
+        "$type": "shadow",
+        "$value": "{ref.elevation.1}"
+      },
+      "level-2": {
+        "$type": "shadow",
+        "$value": "{ref.elevation.2}"
+      },
+      "level-3": {
+        "$type": "shadow",
+        "$value": "{ref.elevation.3}"
+      },
+      "level-4": {
+        "$type": "shadow",
+        "$value": "{ref.elevation.4}"
+      },
+      "dialog": {
+        "$type": "shadow",
+        "$value": "{ref.elevation.dialog}"
+      },
+      "navbar": {
+        "$type": "shadow",
+        "$value": "{ref.elevation.navbar}"
+      }
+    },
+    "motion": {
+      "$description": "La marca no define movimiento: se usan curvas y duraciones estándar.",
+      "easing-standard": {
+        "$type": "cubicBezier",
+        "$value": [0.2, 0, 0, 1]
+      },
+      "easing-emphasized-decelerate": {
+        "$type": "cubicBezier",
+        "$value": [0.05, 0.7, 0.1, 1]
+      },
+      "easing-emphasized-accelerate": {
+        "$type": "cubicBezier",
+        "$value": [0.3, 0, 0.8, 0.15]
+      },
+      "duration-short": {
+        "$type": "duration",
+        "$value": {
+          "value": 150,
+          "unit": "ms"
+        }
+      },
+      "duration-medium": {
+        "$type": "duration",
+        "$value": {
+          "value": 300,
+          "unit": "ms"
+        }
+      },
+      "duration-long": {
+        "$type": "duration",
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        }
+      }
+    },
+    "type": {
+      "$description": "15 roles de texto con valores de los estilos de la marca. alias: nombres de origen que apuntan al rol.",
+      "display-large": {
+        "$type": "typography",
+        "$value": "{ref.type.h1}",
+        "$extensions": {
+          "canek": {
+            "alias": ["h1", "h2"]
+          }
+        }
+      },
+      "display-medium": {
+        "$type": "typography",
+        "$value": "{ref.type.h3}",
+        "$extensions": {
+          "canek": {
+            "alias": ["h3"]
+          }
+        }
+      },
+      "display-small": {
+        "$type": "typography",
+        "$value": "{ref.type.h4}",
+        "$extensions": {
+          "canek": {
+            "alias": ["h4"]
+          }
+        }
+      },
+      "headline-large": {
+        "$type": "typography",
+        "$value": "{ref.type.h5}",
+        "$extensions": {
+          "canek": {
+            "alias": ["h5"]
+          }
+        }
+      },
+      "headline-medium": {
+        "$type": "typography",
+        "$value": "{ref.type.page-title}",
+        "$extensions": {
+          "canek": {
+            "alias": ["page-title"]
+          }
+        }
+      },
+      "headline-small": {
+        "$type": "typography",
+        "$value": "{ref.type.card-title}",
+        "$extensions": {
+          "canek": {
+            "alias": ["card-title"]
+          }
+        }
+      },
+      "title-large": {
+        "$type": "typography",
+        "$value": "{ref.type.dialog-title}",
+        "$extensions": {
+          "canek": {
+            "alias": ["dialog-title"]
+          }
+        }
+      },
+      "title-medium": {
+        "$type": "typography",
+        "$value": "{ref.type.card-subtitle}",
+        "$extensions": {
+          "canek": {
+            "alias": ["card-subtitle", "h6"]
+          }
+        }
+      },
+      "title-small": {
+        "$type": "typography",
+        "$value": "{ref.type.card-subtitle2}",
+        "$extensions": {
+          "canek": {
+            "alias": ["card-subtitle2", "table-head"]
+          }
+        }
+      },
+      "body-large": {
+        "$type": "typography",
+        "$value": "{ref.type.body1}",
+        "$extensions": {
+          "canek": {
+            "alias": ["body1", "card-description"]
+          }
+        }
+      },
+      "body-medium": {
+        "$type": "typography",
+        "$value": "{ref.type.body2}",
+        "$extensions": {
+          "canek": {
+            "alias": ["body2"]
+          }
+        }
+      },
+      "body-small": {
+        "$type": "typography",
+        "$value": "{ref.type.small}",
+        "$extensions": {
+          "canek": {
+            "alias": ["small", "helper-text", "card-data", "toast-body"]
+          }
+        }
+      },
+      "label-large": {
+        "$type": "typography",
+        "$value": "{ref.type.button}",
+        "$extensions": {
+          "canek": {
+            "alias": ["button"],
+            "textTransform": "uppercase"
+          }
+        }
+      },
+      "label-medium": {
+        "$type": "typography",
+        "$value": "{ref.type.w12-medium}",
+        "$extensions": {
+          "canek": {
+            "alias": ["w12-medium"]
+          }
+        }
+      },
+      "label-small": {
+        "$type": "typography",
+        "$value": "{ref.type.w10-bold}",
+        "$extensions": {
+          "canek": {
+            "alias": ["w10-bold"]
+          }
+        }
+      }
+    }
+  }
+}

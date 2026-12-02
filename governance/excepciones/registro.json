@@ -1,0 +1,38 @@
+{
+  "$comment": "Registro de excepciones. Política: governance/politicas/cambio-y-excepcion.md. La valida src/__governance__/governance.test.ts.",
+  "excepciones": [
+    {
+      "id": "EXC-001",
+      "regla": "Tokens, no colores sueltos (colors.test.ts)",
+      "alcance": "34 archivos de componentes con 108 hex sin token (ver docs/governance/colores-hardcodeados.md)",
+      "motivo": "Deuda heredada de antes de las capas de tokens; corregirla toca muchos componentes a la vez.",
+      "responsable": "Tech Lead",
+      "revision": "2027-01-15",
+      "plan": "Reemplazar por roles de intención por familia de componentes; la línea base solo puede bajar.",
+      "origen": "src/__governance__/hardcoded-colors.baseline.json",
+      "estado": "abierta"
+    },
+    {
+      "id": "EXC-002",
+      "regla": "Tokens, no colores sueltos (colors.test.ts)",
+      "alcance": "Estilos de mapa, banderas, paleta del selector de color, paleta y exportación de gráficas, exportación de tablas",
+      "motivo": "Los proveedores externos, los archivos exportados y el canvas no leen variables CSS; las banderas y la paleta del usuario son valores literales por naturaleza.",
+      "responsable": "Tech Lead",
+      "revision": "2027-06-01",
+      "plan": "Permanente mientras esas salidas no admitan variables; revisar si cambia el proveedor o el formato de exportación.",
+      "origen": "src/__governance__/colors.test.ts (permitidos por naturaleza)",
+      "estado": "permanente"
+    },
+    {
+      "id": "EXC-003",
+      "regla": "Cada carpeta tiene skeleton propio y prop skeleton (structure.test.ts)",
+      "alcance": "CnForm, CnFormSkeleton, CnSkeleton, CnCharts, CnDataTable, CnEventCalendar, CnList",
+      "motivo": "Usan un skeleton compartido o una prop loading con filas skeleton internas; cada caso está justificado junto a la prueba.",
+      "responsable": "Tech Lead",
+      "revision": "2027-06-01",
+      "plan": "Permanente mientras la carga se resuelva con loading; revisar al unificar la API de carga.",
+      "origen": "src/__governance__/structure.test.ts (SKELETON_FILE_EXCEPTIONS, SKELETON_PROP_EXCEPTIONS)",
+      "estado": "permanente"
+    }
+  ]
+}
