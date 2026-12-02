@@ -1,0 +1,5041 @@
+{
+  "$schema": "../schemas/tokens.schema.json",
+  "$description": "Capa ref (primitivos). Valores brutos de la marca. Los componentes no los usan directo: consultan la capa sys. Formato DTCG 2025.10.",
+  "ref": {
+    "$extensions": {
+      "canek": {
+        "source": {
+          "source": "producto de origen (repositorio interno)",
+          "ref": "develop@b7fe93e",
+          "synced": "2026-11-04T20:44:56Z",
+          "precedence": "Regla de diseño > código > sitio en vivo. Cada token cambiado guarda el valor del código en `code`."
+        }
+      }
+    },
+    "color": {
+      "neutral-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9804, 0.9804, 0.9804],
+          "hex": "#fafafa"
+        },
+        "$description": "Rampa neutral, paso 050. 050–200 fondos y separadores suaves; 300 bordes (`color-border-default`); 600–650 texto secundario; 800 texto principal."
+      },
+      "neutral-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9608, 0.9608, 0.9608],
+          "hex": "#f5f5f5"
+        },
+        "$description": "Rampa neutral, paso 100. 050–200 fondos y separadores suaves; 300 bordes (`color-border-default`); 600–650 texto secundario; 800 texto principal."
+      },
+      "neutral-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9333, 0.9333, 0.9333],
+          "hex": "#eeeeee"
+        },
+        "$description": "Rampa neutral, paso 200. 050–200 fondos y separadores suaves; 300 bordes (`color-border-default`); 600–650 texto secundario; 800 texto principal."
+      },
+      "neutral-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8784, 0.8784, 0.8784],
+          "hex": "#e0e0e0"
+        },
+        "$description": "Divisor MUI y borde 1px de Paper, DataTable y controles outlined neutros."
+      },
+      "neutral-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7412, 0.7412, 0.7412],
+          "hex": "#bdbdbd"
+        },
+        "$description": "Rampa neutral, paso 400. 050–200 fondos y separadores suaves; 300 bordes (`color-border-default`); 600–650 texto secundario; 800 texto principal."
+      },
+      "neutral-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6196, 0.6196, 0.6196],
+          "hex": "#9e9e9e"
+        },
+        "$description": "Rampa neutral, paso 500. 050–200 fondos y separadores suaves; 300 bordes (`color-border-default`); 600–650 texto secundario; 800 texto principal."
+      },
+      "neutral-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4588, 0.4588, 0.4588],
+          "hex": "#757575"
+        },
+        "$description": "Rampa neutral, paso 600. 050–200 fondos y separadores suaves; 300 bordes (`color-border-default`); 600–650 texto secundario; 800 texto principal."
+      },
+      "neutral-650": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3804, 0.3804, 0.3804],
+          "hex": "#616161"
+        },
+        "$description": "Texto secundario. Sobre blanco: 6.19:1."
+      },
+      "neutral-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3412, 0.3412, 0.3412],
+          "hex": "#575757"
+        },
+        "$description": "Rampa neutral, paso 700. 050–200 fondos y separadores suaves; 300 bordes (`color-border-default`); 600–650 texto secundario; 800 texto principal."
+      },
+      "neutral-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2588, 0.2588, 0.2588],
+          "hex": "#424242"
+        },
+        "$description": "Texto principal y fondo de Tooltip. Sobre `color-app-bg`: 9.17:1."
+      },
+      "neutral-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1294, 0.1294, 0.1294],
+          "hex": "#212121"
+        },
+        "$description": "Rampa neutral, paso 900. 050–200 fondos y separadores suaves; 300 bordes (`color-border-default`); 600–650 texto secundario; 800 texto principal."
+      },
+      "transparent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "hex": "#000000",
+          "alpha": 0
+        },
+        "$description": "Transparente explícito."
+      },
+      "white": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff"
+        },
+        "$description": "Superficie de tarjetas, Paper, tablas e inputs; texto sobre rellenos sólidos."
+      },
+      "sky-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8824, 0.9608, 0.9961],
+          "hex": "#e1f5fe"
+        },
+        "$description": "Rampa sky, paso 050. Info: botón y alerta `info`, capacitaciones en calendario, serie `info` de gráficas."
+      },
+      "sky-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.702, 0.898, 0.9882],
+          "hex": "#b3e5fc"
+        },
+        "$description": "Rampa sky, paso 100. Info: botón y alerta `info`, capacitaciones en calendario, serie `info` de gráficas."
+      },
+      "sky-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5059, 0.8314, 0.9804],
+          "hex": "#81d4fa"
+        },
+        "$description": "Rampa sky, paso 200. Info: botón y alerta `info`, capacitaciones en calendario, serie `info` de gráficas."
+      },
+      "sky-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3098, 0.7647, 0.9686],
+          "hex": "#4fc3f7"
+        },
+        "$description": "Rampa sky, paso 300. Info: botón y alerta `info`, capacitaciones en calendario, serie `info` de gráficas."
+      },
+      "sky-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1608, 0.7137, 0.9647],
+          "hex": "#29b6f6"
+        },
+        "$description": "Rampa sky, paso 400. Info: botón y alerta `info`, capacitaciones en calendario, serie `info` de gráficas."
+      },
+      "sky-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0118, 0.6627, 0.9569],
+          "hex": "#03a9f4"
+        },
+        "$description": "Rampa sky, paso 500. Info: botón y alerta `info`, capacitaciones en calendario, serie `info` de gráficas."
+      },
+      "sky-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0118, 0.6078, 0.898],
+          "hex": "#039be5"
+        },
+        "$description": "Rampa sky, paso 600. Info: botón y alerta `info`, capacitaciones en calendario, serie `info` de gráficas."
+      },
+      "sky-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0078, 0.5333, 0.8196],
+          "hex": "#0288d1"
+        },
+        "$description": "Rampa sky, paso 700. Info: botón y alerta `info`, capacitaciones en calendario, serie `info` de gráficas."
+      },
+      "sky-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0078, 0.4667, 0.7412],
+          "hex": "#0277bd"
+        },
+        "$description": "Rampa sky, paso 800. Info: botón y alerta `info`, capacitaciones en calendario, serie `info` de gráficas."
+      },
+      "sky-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0039, 0.3412, 0.6078],
+          "hex": "#01579b"
+        },
+        "$description": "Rampa sky, paso 900. Info: botón y alerta `info`, capacitaciones en calendario, serie `info` de gráficas."
+      },
+      "amber-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.9725, 0.8824],
+          "hex": "#fff8e1"
+        },
+        "$description": "Rampa amber, paso 050. Advertencia (MUI `warning` = 700). 100/700 también pintan los módulos Documentos, Timesheet, Normativa y Centro de atención."
+      },
+      "amber-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.9255, 0.702],
+          "hex": "#ffecb3"
+        },
+        "$description": "Rampa amber, paso 100. Advertencia (MUI `warning` = 700). 100/700 también pintan los módulos Documentos, Timesheet, Normativa y Centro de atención."
+      },
+      "amber-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.8784, 0.5098],
+          "hex": "#ffe082"
+        },
+        "$description": "Rampa amber, paso 200. Advertencia (MUI `warning` = 700). 100/700 también pintan los módulos Documentos, Timesheet, Normativa y Centro de atención."
+      },
+      "amber-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.8353, 0.3098],
+          "hex": "#ffd54f"
+        },
+        "$description": "Rampa amber, paso 300. Advertencia (MUI `warning` = 700). 100/700 también pintan los módulos Documentos, Timesheet, Normativa y Centro de atención."
+      },
+      "amber-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.7922, 0.1569],
+          "hex": "#ffca28"
+        },
+        "$description": "Rampa amber, paso 400. Advertencia (MUI `warning` = 700). 100/700 también pintan los módulos Documentos, Timesheet, Normativa y Centro de atención."
+      },
+      "amber-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.7569, 0.0275],
+          "hex": "#ffc107"
+        },
+        "$description": "Rampa amber, paso 500. Advertencia (MUI `warning` = 700). 100/700 también pintan los módulos Documentos, Timesheet, Normativa y Centro de atención."
+      },
+      "amber-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.702, 0],
+          "hex": "#ffb300"
+        },
+        "$description": "Rampa amber, paso 600. Advertencia (MUI `warning` = 700). 100/700 también pintan los módulos Documentos, Timesheet, Normativa y Centro de atención."
+      },
+      "amber-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.6275, 0],
+          "hex": "#ffa000"
+        },
+        "$description": "MUI warning.main. El tema pone texto blanco encima (2.04:1, valor de origen conservado: no usar para texto)."
+      },
+      "amber-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.5608, 0],
+          "hex": "#ff8f00"
+        },
+        "$description": "Rampa amber, paso 800. Advertencia (MUI `warning` = 700). 100/700 también pintan los módulos Documentos, Timesheet, Normativa y Centro de atención."
+      },
+      "amber-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.4353, 0],
+          "hex": "#ff6f00"
+        },
+        "$description": "Rampa amber, paso 900. Advertencia (MUI `warning` = 700). 100/700 también pintan los módulos Documentos, Timesheet, Normativa y Centro de atención."
+      },
+      "red-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.9216, 0.9333],
+          "hex": "#ffebee"
+        },
+        "$description": "Rampa red, paso 050. Error (MUI `error` = 600). 050/500 pintan los módulos Comunicación y Riesgos."
+      },
+      "red-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.8039, 0.8235],
+          "hex": "#ffcdd2"
+        },
+        "$description": "Rampa red, paso 100. Error (MUI `error` = 600). 050/500 pintan los módulos Comunicación y Riesgos."
+      },
+      "red-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9373, 0.6039, 0.6039],
+          "hex": "#ef9a9a"
+        },
+        "$description": "Rampa red, paso 200. Error (MUI `error` = 600). 050/500 pintan los módulos Comunicación y Riesgos."
+      },
+      "red-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.898, 0.451, 0.451],
+          "hex": "#e57373"
+        },
+        "$description": "Rampa red, paso 300. Error (MUI `error` = 600). 050/500 pintan los módulos Comunicación y Riesgos."
+      },
+      "red-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9373, 0.3255, 0.3137],
+          "hex": "#ef5350"
+        },
+        "$description": "Rampa red, paso 400. Error (MUI `error` = 600). 050/500 pintan los módulos Comunicación y Riesgos."
+      },
+      "red-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.2627, 0.2118],
+          "hex": "#f44336"
+        },
+        "$description": "Rampa red, paso 500. Error (MUI `error` = 600). 050/500 pintan los módulos Comunicación y Riesgos."
+      },
+      "red-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.898, 0.2235, 0.2078],
+          "hex": "#e53935"
+        },
+        "$description": "MUI error.main: borde, label y helper text de inputs con error."
+      },
+      "red-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8275, 0.1843, 0.1843],
+          "hex": "#d32f2f"
+        },
+        "$description": "Rampa red, paso 700. Error (MUI `error` = 600). 050/500 pintan los módulos Comunicación y Riesgos."
+      },
+      "red-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7765, 0.1569, 0.1569],
+          "hex": "#c62828"
+        },
+        "$description": "Rampa red, paso 800. Error (MUI `error` = 600). 050/500 pintan los módulos Comunicación y Riesgos."
+      },
+      "red-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7176, 0.1098, 0.1098],
+          "hex": "#b71c1c"
+        },
+        "$description": "Rampa red, paso 900. Error (MUI `error` = 600). 050/500 pintan los módulos Comunicación y Riesgos."
+      },
+      "green-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9098, 0.9608, 0.9137],
+          "hex": "#e8f5e9"
+        },
+        "$description": "Rampa green, paso 050. Éxito (MUI `success` = 700): estados Activo/Aprobado, ingresos en calendario."
+      },
+      "green-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7843, 0.902, 0.7882],
+          "hex": "#c8e6c9"
+        },
+        "$description": "Rampa green, paso 100. Éxito (MUI `success` = 700): estados Activo/Aprobado, ingresos en calendario."
+      },
+      "green-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6471, 0.8392, 0.6549],
+          "hex": "#a5d6a7"
+        },
+        "$description": "Rampa green, paso 200. Éxito (MUI `success` = 700): estados Activo/Aprobado, ingresos en calendario."
+      },
+      "green-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5059, 0.7804, 0.5176],
+          "hex": "#81c784"
+        },
+        "$description": "Rampa green, paso 300. Éxito (MUI `success` = 700): estados Activo/Aprobado, ingresos en calendario."
+      },
+      "green-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4, 0.7333, 0.4157],
+          "hex": "#66bb6a"
+        },
+        "$description": "Rampa green, paso 400. Éxito (MUI `success` = 700): estados Activo/Aprobado, ingresos en calendario."
+      },
+      "green-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.298, 0.6863, 0.3137],
+          "hex": "#4caf50"
+        },
+        "$description": "Rampa green, paso 500. Éxito (MUI `success` = 700): estados Activo/Aprobado, ingresos en calendario."
+      },
+      "green-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2627, 0.6275, 0.2784],
+          "hex": "#43a047"
+        },
+        "$description": "Rampa green, paso 600. Éxito (MUI `success` = 700): estados Activo/Aprobado, ingresos en calendario."
+      },
+      "green-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2196, 0.5569, 0.2353],
+          "hex": "#388e3c"
+        },
+        "$description": "MUI success.main."
+      },
+      "green-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1804, 0.4902, 0.1961],
+          "hex": "#2e7d32"
+        },
+        "$description": "Rampa green, paso 800. Éxito (MUI `success` = 700): estados Activo/Aprobado, ingresos en calendario."
+      },
+      "green-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1059, 0.3686, 0.1255],
+          "hex": "#1b5e20"
+        },
+        "$description": "Rampa green, paso 900. Éxito (MUI `success` = 700): estados Activo/Aprobado, ingresos en calendario."
+      },
+      "teal-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8863, 0.9608, 0.9725],
+          "hex": "#e2f5f8"
+        },
+        "$description": "Rampa teal, paso 050. Módulos Gestión de talento y Configurar capital humano (100/700); eventos en calendario."
+      },
+      "teal-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7176, 0.8941, 0.9333],
+          "hex": "#b7e4ee"
+        },
+        "$description": "Rampa teal, paso 100. Módulos Gestión de talento y Configurar capital humano (100/700); eventos en calendario."
+      },
+      "teal-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5451, 0.8235, 0.8941],
+          "hex": "#8bd2e4"
+        },
+        "$description": "Rampa teal, paso 300. Módulos Gestión de talento y Configurar capital humano (100/700); eventos en calendario."
+      },
+      "teal-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4039, 0.7529, 0.8549],
+          "hex": "#67c0da"
+        },
+        "$description": "Rampa teal, paso 400. Módulos Gestión de talento y Configurar capital humano (100/700); eventos en calendario."
+      },
+      "teal-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3137, 0.702, 0.8314],
+          "hex": "#50b3d4"
+        },
+        "$description": "Rampa teal, paso 500. Módulos Gestión de talento y Configurar capital humano (100/700); eventos en calendario."
+      },
+      "teal-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2549, 0.6549, 0.8118],
+          "hex": "#41a7cf"
+        },
+        "$description": "Rampa teal, paso 600. Módulos Gestión de talento y Configurar capital humano (100/700); eventos en calendario."
+      },
+      "teal-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2235, 0.6, 0.7569],
+          "hex": "#3999c1"
+        },
+        "$description": "Rampa teal, paso 700. Módulos Gestión de talento y Configurar capital humano (100/700); eventos en calendario."
+      },
+      "teal-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1882, 0.5255, 0.6863],
+          "hex": "#3086af"
+        },
+        "$description": "Rampa teal, paso 800. Módulos Gestión de talento y Configurar capital humano (100/700); eventos en calendario."
+      },
+      "teal-850": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1765, 0.4627, 0.6078],
+          "hex": "#2d769b"
+        },
+        "$description": "Rampa teal, paso 850. Módulos Gestión de talento y Configurar capital humano (100/700); eventos en calendario."
+      },
+      "teal-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1333, 0.3412, 0.4784],
+          "hex": "#22577a"
+        },
+        "$description": "Rampa teal, paso 900. Módulos Gestión de talento y Configurar capital humano (100/700); eventos en calendario."
+      },
+      "brand-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9059, 0.9529, 0.9882],
+          "hex": "#e7f3fc"
+        },
+        "$description": "Fondo de inputs deshabilitados."
+      },
+      "brand-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7686, 0.8863, 0.9725],
+          "hex": "#c4e2f8"
+        },
+        "$description": "Fondo del icono de módulos azules (Mi perfil, Capacitaciones, Calendario, Solicitudes, Administración)."
+      },
+      "brand-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6353, 0.8157, 0.9529],
+          "hex": "#a2d0f3"
+        },
+        "$description": "Rampa brand, paso 300. Azul de marca."
+      },
+      "brand-350": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5176, 0.7412, 0.9294],
+          "hex": "#84bded"
+        },
+        "$description": "Rampa brand, paso 350. Azul de marca."
+      },
+      "brand-450": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4353, 0.6863, 0.9137],
+          "hex": "#6fafe9"
+        },
+        "$description": "Icono de módulos azules sobre `color-brand-100`."
+      },
+      "brand-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3804, 0.6353, 0.898],
+          "hex": "#61a2e5"
+        },
+        "$description": "primary-light; anillo de foco `.tb-focus-ring` y cursor de gráficas."
+      },
+      "brand-550": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.349, 0.5765, 0.8431],
+          "hex": "#5993d7"
+        },
+        "$description": "Rampa brand, paso 550. Azul de marca."
+      },
+      "brand-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3137, 0.5059, 0.7686],
+          "hex": "#5081c4"
+        },
+        "$description": "Relleno de Button y Chip `primary`; marcador de navegación activo. Texto blanco encima: 3.98:1, por debajo de 4.5:1 en 14px (valor de origen conservado)."
+      },
+      "brand-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2824, 0.4392, 0.698],
+          "hex": "#4870b2"
+        },
+        "$description": "PRIMARY del tema MUI: botón contenido, borde de input en hover/foco, label enfocado, tab activa. Texto blanco encima: 4.96:1."
+      },
+      "brand-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2314, 0.3255, 0.5686],
+          "hex": "#3b5391"
+        },
+        "$description": "primary-dark y MUI `secondary`; texto de reuniones en calendario."
+      },
+      "indigo-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.549, 0.6196, 1],
+          "hex": "#8c9eff"
+        },
+        "$description": "Rampa indigo, paso 300. Acento: `accent` en MUI, Button y Chip."
+      },
+      "indigo-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3255, 0.4275, 0.9961],
+          "hex": "#536dfe"
+        },
+        "$description": "Rampa indigo, paso 400. Acento: `accent` en MUI, Button y Chip."
+      },
+      "indigo-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2392, 0.3529, 0.9961],
+          "hex": "#3d5afe"
+        },
+        "$description": "MUI accent.main."
+      },
+      "indigo-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1882, 0.3098, 0.9961],
+          "hex": "#304ffe"
+        },
+        "$description": "Rampa indigo, paso 600. Acento: `accent` en MUI, Button y Chip."
+      },
+      "cyan-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8784, 0.9686, 0.9804],
+          "hex": "#e0f7fa"
+        },
+        "$description": "Rampa cyan, paso 050. Rampa disponible para gráficas y InfoCard `cyan`."
+      },
+      "cyan-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.698, 0.9216, 0.949],
+          "hex": "#b2ebf2"
+        },
+        "$description": "Rampa cyan, paso 100. Rampa disponible para gráficas y InfoCard `cyan`."
+      },
+      "cyan-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.502, 0.8706, 0.9176],
+          "hex": "#80deea"
+        },
+        "$description": "Rampa cyan, paso 200. Rampa disponible para gráficas y InfoCard `cyan`."
+      },
+      "cyan-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.302, 0.8157, 0.8824],
+          "hex": "#4dd0e1"
+        },
+        "$description": "Rampa cyan, paso 300. Rampa disponible para gráficas y InfoCard `cyan`."
+      },
+      "cyan-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.149, 0.7765, 0.8549],
+          "hex": "#26c6da"
+        },
+        "$description": "Rampa cyan, paso 400. Rampa disponible para gráficas y InfoCard `cyan`."
+      },
+      "cyan-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.7373, 0.8314],
+          "hex": "#00bcd4"
+        },
+        "$description": "Rampa cyan, paso 500. Rampa disponible para gráficas y InfoCard `cyan`."
+      },
+      "cyan-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.6745, 0.7569],
+          "hex": "#00acc1"
+        },
+        "$description": "Rampa cyan, paso 600. Rampa disponible para gráficas y InfoCard `cyan`."
+      },
+      "cyan-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.5922, 0.6549],
+          "hex": "#0097a7"
+        },
+        "$description": "Rampa cyan, paso 700. Rampa disponible para gráficas y InfoCard `cyan`."
+      },
+      "cyan-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.5137, 0.5608],
+          "hex": "#00838f"
+        },
+        "$description": "Rampa cyan, paso 800. Rampa disponible para gráficas y InfoCard `cyan`."
+      },
+      "cyan-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.3765, 0.3922],
+          "hex": "#006064"
+        },
+        "$description": "Rampa cyan, paso 900. Rampa disponible para gráficas y InfoCard `cyan`."
+      },
+      "purple-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9529, 0.898, 0.9608],
+          "hex": "#f3e5f5"
+        },
+        "$description": "Rampa purple, paso 050. Button `secondary`; recordatorios en calendario."
+      },
+      "purple-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8824, 0.7451, 0.9059],
+          "hex": "#e1bee7"
+        },
+        "$description": "Rampa purple, paso 100. Button `secondary`; recordatorios en calendario."
+      },
+      "purple-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8078, 0.5765, 0.8471],
+          "hex": "#ce93d8"
+        },
+        "$description": "Rampa purple, paso 200. Button `secondary`; recordatorios en calendario."
+      },
+      "purple-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7294, 0.4078, 0.7843],
+          "hex": "#ba68c8"
+        },
+        "$description": "Rampa purple, paso 300. Button `secondary`; recordatorios en calendario."
+      },
+      "purple-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6706, 0.2784, 0.7373],
+          "hex": "#ab47bc"
+        },
+        "$description": "Rampa purple, paso 400. Button `secondary`; recordatorios en calendario."
+      },
+      "purple-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6118, 0.1529, 0.6902],
+          "hex": "#9c27b0"
+        },
+        "$description": "Rampa purple, paso 500. Button `secondary`; recordatorios en calendario."
+      },
+      "purple-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5569, 0.1412, 0.6667],
+          "hex": "#8e24aa"
+        },
+        "$description": "Rampa purple, paso 600. Button `secondary`; recordatorios en calendario."
+      },
+      "purple-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4824, 0.1216, 0.6353],
+          "hex": "#7b1fa2"
+        },
+        "$description": "Rampa purple, paso 700. Button `secondary`; recordatorios en calendario."
+      },
+      "purple-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4157, 0.1059, 0.6039],
+          "hex": "#6a1b9a"
+        },
+        "$description": "Rampa purple, paso 800. Button `secondary`; recordatorios en calendario."
+      },
+      "purple-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2902, 0.0784, 0.549],
+          "hex": "#4a148c"
+        },
+        "$description": "Rampa purple, paso 900. Button `secondary`; recordatorios en calendario."
+      },
+      "deep-purple-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9294, 0.9059, 0.9647],
+          "hex": "#ede7f6"
+        },
+        "$description": "Rampa deep-purple, paso 050. Módulos Gestión contractual, Visitantes y Configurar organización (100/400)."
+      },
+      "deep-purple-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8196, 0.7686, 0.9137],
+          "hex": "#d1c4e9"
+        },
+        "$description": "Rampa deep-purple, paso 100. Módulos Gestión contractual, Visitantes y Configurar organización (100/400)."
+      },
+      "deep-purple-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.702, 0.6157, 0.8588],
+          "hex": "#b39ddb"
+        },
+        "$description": "Rampa deep-purple, paso 200. Módulos Gestión contractual, Visitantes y Configurar organización (100/400)."
+      },
+      "deep-purple-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5843, 0.4588, 0.8039],
+          "hex": "#9575cd"
+        },
+        "$description": "Rampa deep-purple, paso 300. Módulos Gestión contractual, Visitantes y Configurar organización (100/400)."
+      },
+      "deep-purple-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4941, 0.3412, 0.7608],
+          "hex": "#7e57c2"
+        },
+        "$description": "Rampa deep-purple, paso 400. Módulos Gestión contractual, Visitantes y Configurar organización (100/400)."
+      },
+      "deep-purple-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4039, 0.2275, 0.7176],
+          "hex": "#673ab7"
+        },
+        "$description": "Rampa deep-purple, paso 500. Módulos Gestión contractual, Visitantes y Configurar organización (100/400)."
+      },
+      "deep-purple-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3686, 0.2078, 0.6941],
+          "hex": "#5e35b1"
+        },
+        "$description": "Rampa deep-purple, paso 600. Módulos Gestión contractual, Visitantes y Configurar organización (100/400)."
+      },
+      "deep-purple-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3176, 0.1765, 0.6588],
+          "hex": "#512da8"
+        },
+        "$description": "Rampa deep-purple, paso 700. Módulos Gestión contractual, Visitantes y Configurar organización (100/400)."
+      },
+      "deep-purple-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2706, 0.1529, 0.6275],
+          "hex": "#4527a0"
+        },
+        "$description": "Rampa deep-purple, paso 800. Módulos Gestión contractual, Visitantes y Configurar organización (100/400)."
+      },
+      "deep-purple-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1922, 0.1059, 0.5725],
+          "hex": "#311b92"
+        },
+        "$description": "Rampa deep-purple, paso 900. Módulos Gestión contractual, Visitantes y Configurar organización (100/400)."
+      },
+      "pink-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9882, 0.8941, 0.9255],
+          "hex": "#fce4ec"
+        },
+        "$description": "Rampa pink, paso 050. Cumpleaños en calendario; InfoCard `pink`."
+      },
+      "pink-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9725, 0.7333, 0.8157],
+          "hex": "#f8bbd0"
+        },
+        "$description": "Rampa pink, paso 100. Cumpleaños en calendario; InfoCard `pink`."
+      },
+      "pink-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.5608, 0.6941],
+          "hex": "#f48fb1"
+        },
+        "$description": "Rampa pink, paso 200. Cumpleaños en calendario; InfoCard `pink`."
+      },
+      "pink-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9412, 0.3843, 0.5725],
+          "hex": "#f06292"
+        },
+        "$description": "Rampa pink, paso 300. Cumpleaños en calendario; InfoCard `pink`."
+      },
+      "pink-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9255, 0.251, 0.4784],
+          "hex": "#ec407a"
+        },
+        "$description": "Rampa pink, paso 400. Cumpleaños en calendario; InfoCard `pink`."
+      },
+      "pink-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9137, 0.1176, 0.3882],
+          "hex": "#e91e63"
+        },
+        "$description": "Rampa pink, paso 500. Cumpleaños en calendario; InfoCard `pink`."
+      },
+      "pink-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8471, 0.1059, 0.3765],
+          "hex": "#d81b60"
+        },
+        "$description": "Rampa pink, paso 600. Cumpleaños en calendario; InfoCard `pink`."
+      },
+      "pink-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7608, 0.0941, 0.3569],
+          "hex": "#c2185b"
+        },
+        "$description": "Rampa pink, paso 700. Cumpleaños en calendario; InfoCard `pink`."
+      },
+      "pink-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6784, 0.0784, 0.3412],
+          "hex": "#ad1457"
+        },
+        "$description": "Rampa pink, paso 800. Cumpleaños en calendario; InfoCard `pink`."
+      },
+      "pink-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5333, 0.0549, 0.3098],
+          "hex": "#880e4f"
+        },
+        "$description": "Rampa pink, paso 900. Cumpleaños en calendario; InfoCard `pink`."
+      },
+      "orange-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.9529, 0.8784],
+          "hex": "#fff3e0"
+        },
+        "$description": "Rampa orange, paso 050. Días festivos en calendario; InfoCard `orange`."
+      },
+      "orange-100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.8784, 0.698],
+          "hex": "#ffe0b2"
+        },
+        "$description": "Rampa orange, paso 100. Días festivos en calendario; InfoCard `orange`."
+      },
+      "orange-200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.8, 0.502],
+          "hex": "#ffcc80"
+        },
+        "$description": "Rampa orange, paso 200. Días festivos en calendario; InfoCard `orange`."
+      },
+      "orange-300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.7176, 0.302],
+          "hex": "#ffb74d"
+        },
+        "$description": "Rampa orange, paso 300. Días festivos en calendario; InfoCard `orange`."
+      },
+      "orange-400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.6549, 0.149],
+          "hex": "#ffa726"
+        },
+        "$description": "Rampa orange, paso 400. Días festivos en calendario; InfoCard `orange`."
+      },
+      "orange-500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.5961, 0],
+          "hex": "#ff9800"
+        },
+        "$description": "Rampa orange, paso 500. Días festivos en calendario; InfoCard `orange`."
+      },
+      "orange-600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9843, 0.549, 0],
+          "hex": "#fb8c00"
+        },
+        "$description": "Rampa orange, paso 600. Días festivos en calendario; InfoCard `orange`."
+      },
+      "orange-700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9608, 0.4863, 0],
+          "hex": "#f57c00"
+        },
+        "$description": "Rampa orange, paso 700. Días festivos en calendario; InfoCard `orange`."
+      },
+      "orange-800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9373, 0.4235, 0],
+          "hex": "#ef6c00"
+        },
+        "$description": "Rampa orange, paso 800. Días festivos en calendario; InfoCard `orange`."
+      },
+      "orange-900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.902, 0.3176, 0],
+          "hex": "#e65100"
+        },
+        "$description": "Rampa orange, paso 900. Días festivos en calendario; InfoCard `orange`."
+      },
+      "lavender-050": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.9333, 1],
+          "hex": "#f4eeff"
+        },
+        "$description": "Rampa lavender, paso 050. Tinte lila muy claro."
+      },
+      "app-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.949, 0.9569, 1],
+          "hex": "#f2f4ff"
+        },
+        "$description": "Fondo de página de toda la app (`body`, MUI background.default). Lila-azulado muy claro, nunca blanco puro."
+      },
+      "brand-primary": {
+        "$type": "color",
+        "$value": "{ref.color.brand-700}",
+        "$description": "Alias semántico del primario. Úsalo cuando el rol es \"marca\"."
+      },
+      "brand-primary-dark": {
+        "$type": "color",
+        "$value": "{ref.color.brand-900}",
+        "$description": "Primario oscuro."
+      },
+      "brand-primary-light": {
+        "$type": "color",
+        "$value": "{ref.color.brand-500}",
+        "$description": "Primario claro: foco y realces."
+      },
+      "text-primary": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-900}",
+        "$description": "Texto principal (#212121, estilo «Texto Normal» del Figma). Cuerpo de tarjetas, celdas, correos.",
+        "$extensions": {
+          "canek": {
+            "code": "{color-neutral-800}",
+            "rule": "Colores · Texto Normal"
+          }
+        }
+      },
+      "text-secondary": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-650}",
+        "$description": "Texto secundario, captions y labels sobre `color-white` (6.2:1)."
+      },
+      "border-default": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-300}",
+        "$description": "Bordes de tarjetas, Paper y tablas (1px)."
+      },
+      "input-border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7098, 0.7098, 0.7098],
+          "hex": "#b5b5b5"
+        },
+        "$description": "Borde 1.5px de inputs en reposo y deshabilitados. Es un literal en `theme.ts`, no una variable CSS del código."
+      },
+      "core-negro": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1804, 0.1804, 0.1804],
+          "hex": "#2e2e2e"
+        },
+        "$description": "Variable «Negro». Títulos de diálogos y alertas (22px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-gris": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4549, 0.4549, 0.4549],
+          "hex": "#747474"
+        },
+        "$description": "Variable «Gris». Descripción de diálogos y alertas (16px), iconos de fila (⋮).",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-azul-claro": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8471, 0.8824, 0.9255],
+          "hex": "#d8e1ec"
+        },
+        "$description": "Variable «Azul claro». Fondos suaves de marca.",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-alertas": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8392, 0.9294, 1],
+          "hex": "#d6edff"
+        },
+        "$description": "Variable «Alertas». Fondo de avisos informativos.",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-fondo": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9176, 0.9216, 0.9529],
+          "hex": "#eaebf3"
+        },
+        "$description": "Variable «Fondo». OJO: el marco de Colores y el código usan #f2f4ff como lienzo; ver VERIFICACION.md.",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-seleccion": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9333, 0.9569, 1],
+          "hex": "#eef4ff"
+        },
+        "$description": "Variable «Selección lateral». Ítem activo del menú lateral.",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-azul-cards": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1176, 0.5804, 0.6588],
+          "hex": "#1e94a8"
+        },
+        "$description": "Variable «Azul cards».",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-verde-insignia": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1647, 0.749, 0.4941],
+          "hex": "#2abf7e"
+        },
+        "$description": "Variable «Verde insignia» (Recompensas).",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-morado-insignia": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.298, 0, 1],
+          "hex": "#4c00ff"
+        },
+        "$description": "Variable «Morado insignia» (Recompensas).",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-table-head": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9725, 0.9725, 0.9725],
+          "hex": "#f8f8f8"
+        },
+        "$description": "Fondo del encabezado de Tabla básica (5790:989).",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-table-line": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.898, 0.898, 0.898],
+          "hex": "#e5e5e5"
+        },
+        "$description": "Borde del encabezado de Tabla básica.",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-row-selected": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8471, 0.8706, 1],
+          "hex": "#d8deff"
+        },
+        "$description": "Fila seleccionada de Tabla básica.",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-mail-border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8196, 0.8196, 0.8196],
+          "hex": "#d1d1d1"
+        },
+        "$description": "Borde 1px de la tarjeta de correo (Correos 5789:484).",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-mail-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4392, 0.4392, 0.4392],
+          "hex": "#707070"
+        },
+        "$description": "URL del pie de correo.",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-module-label": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2157, 0.2784, 0.3098],
+          "hex": "#37474f"
+        },
+        "$description": "Etiqueta de los tiles del menú de módulos (Modulos 5095:5381).",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "core-badge": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9608, 0.6196, 0.0431],
+          "hex": "#f59e0b"
+        },
+        "$description": "Contador de notificaciones del Navbar. Fuera de la paleta base; ver VERIFICACION.md.",
+        "$extensions": {
+          "canek": {
+            "rule": "Figma"
+          }
+        }
+      },
+      "canvas": {
+        "$type": "color",
+        "$value": "{ref.color.app-bg}",
+        "$description": "Lienzo de toda pantalla (#f2f4ff, marco Colores).",
+        "$extensions": {
+          "canek": {
+            "rule": "Colores"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{ref.color.white}",
+        "$description": "Tarjetas, tablas, diálogos, correos.",
+        "$extensions": {
+          "canek": {
+            "rule": "Cards"
+          }
+        }
+      },
+      "surface-soft": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-050}",
+        "$description": "Panel de módulos y alertas de confirmación (#fafafa).",
+        "$extensions": {
+          "canek": {
+            "rule": "Modulos · Alertas"
+          }
+        }
+      },
+      "heading": {
+        "$type": "color",
+        "$value": "{ref.color.brand-700}",
+        "$description": "Color de h1–subtitle1 y del título de tarjeta (muestras azules del marco Tipografía).",
+        "$extensions": {
+          "canek": {
+            "rule": "Tipografía"
+          }
+        }
+      },
+      "text-title": {
+        "$type": "color",
+        "$value": "{ref.color.core-negro}",
+        "$description": "Título de diálogo y alerta.",
+        "$extensions": {
+          "canek": {
+            "rule": "Modales · Alertas"
+          }
+        }
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{ref.color.core-gris}",
+        "$description": "Descripción de diálogo y alerta.",
+        "$extensions": {
+          "canek": {
+            "rule": "Alertas"
+          }
+        }
+      },
+      "text-caption": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-500}",
+        "$description": "Texto caption (16px gris, «Textos especiales»).",
+        "$extensions": {
+          "canek": {
+            "rule": "Tipografía"
+          }
+        }
+      },
+      "action": {
+        "$type": "color",
+        "$value": "{ref.color.indigo-500}",
+        "$description": "Relleno de botón primario, borde y texto del secundario, enlaces de correo (#3D5AFE «Action Normal»).",
+        "$extensions": {
+          "canek": {
+            "rule": "Colores · Tipografía · Alertas · Correos"
+          }
+        }
+      },
+      "action-hover": {
+        "$type": "color",
+        "$value": "{ref.color.indigo-600}",
+        "$description": "Hover/pressed del botón primario (#304FFE).",
+        "$extensions": {
+          "canek": {
+            "rule": "Colores"
+          }
+        }
+      },
+      "link-data": {
+        "$type": "color",
+        "$value": "{ref.color.teal-800}",
+        "$description": "Código/folio enlazado en tablas (#3086AF «Titulos e iconos»).",
+        "$extensions": {
+          "canek": {
+            "rule": "Tabla"
+          }
+        }
+      },
+      "status-default": {
+        "$type": "color",
+        "$value": "{ref.color.brand-700}",
+        "$description": "Chip de estado neutro de marca: Elaboración, Todos.",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes · Tabla"
+          }
+        }
+      },
+      "status-success": {
+        "$type": "color",
+        "$value": "{ref.color.green-500}",
+        "$description": "Aprobado, Publicado, Alta; toast de confirmación usa este mismo verde.",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes · Modales"
+          }
+        }
+      },
+      "status-warning": {
+        "$type": "color",
+        "$value": "{ref.color.amber-700}",
+        "$description": "Pendiente, En revisión; toast de advertencia.",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes · Modales"
+          }
+        }
+      },
+      "status-error": {
+        "$type": "color",
+        "$value": "{ref.color.red-500}",
+        "$description": "Rechazado, Baja; botón destructivo; toast de error.",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes · Modales"
+          }
+        }
+      },
+      "status-info": {
+        "$type": "color",
+        "$value": "{ref.color.sky-600}",
+        "$description": "Activo (chip chico), toast neutral/informativo.",
+        "$extensions": {
+          "canek": {
+            "rule": "Tabla básica · Modales"
+          }
+        }
+      },
+      "status-draft": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-500}",
+        "$description": "Borrador.",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes"
+          }
+        }
+      },
+      "status-inactive": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-650}",
+        "$description": "Inactivo, Archivado (chip chico).",
+        "$extensions": {
+          "canek": {
+            "rule": "Tabla básica"
+          }
+        }
+      },
+      "navbar": {
+        "$type": "color",
+        "$value": "{ref.color.brand-700}",
+        "$description": "Fondo del Navbar (85px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes"
+          }
+        }
+      },
+      "navbar-avatar": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5451, 0.6039, 0.7098],
+          "hex": "#8b9ab5"
+        },
+        "$description": "Fondo del avatar en el Navbar.",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes"
+          }
+        }
+      },
+      "text-on-brand-muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff",
+          "alpha": 0.6
+        },
+        "$description": "Texto secundario blanco al 60% sobre fondos de marca (GreetingBanner).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      }
+    },
+    "tb": {
+      "primary": {
+        "$type": "color",
+        "$value": "{ref.color.brand-primary}",
+        "$description": "Alias heredado `--tb-primary`."
+      },
+      "module-bg": {
+        "$type": "color",
+        "$value": "{ref.color.app-bg}",
+        "$description": "Alias heredado `--tb-module-bg`: fondo de módulos y de `body`."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Radio global `--tb-radius` (MUI shape): Paper, Card, Dialog, Popover, Chip, Tooltip, Snackbar, ToggleButton, IconButton, DataTable, Alert."
+      }
+    },
+    "cal": {
+      "birthday-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9137, 0.1176, 0.3882],
+          "hex": "#e91e63",
+          "alpha": 0.1
+        },
+        "$description": "Cumpleaños en Calendar: fondo de la píldora del evento."
+      },
+      "birthday-text": {
+        "$type": "color",
+        "$value": "{ref.color.pink-700}",
+        "$description": "Cumpleaños: texto sobre `cal-birthday-bg`."
+      },
+      "birthday-dot": {
+        "$type": "color",
+        "$value": "{ref.color.pink-500}",
+        "$description": "Cumpleaños: punto indicador y leyenda."
+      },
+      "birthday-border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9137, 0.1176, 0.3882],
+          "hex": "#e91e63",
+          "alpha": 0.15
+        },
+        "$description": "Cumpleaños: borde de la píldora."
+      },
+      "holiday-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.5961, 0],
+          "hex": "#ff9800",
+          "alpha": 0.12
+        },
+        "$description": "Días festivos en Calendar: fondo de la píldora del evento."
+      },
+      "holiday-text": {
+        "$type": "color",
+        "$value": "{ref.color.orange-900}",
+        "$description": "Días festivos: texto sobre `cal-holiday-bg`."
+      },
+      "holiday-dot": {
+        "$type": "color",
+        "$value": "{ref.color.orange-500}",
+        "$description": "Días festivos: punto indicador y leyenda."
+      },
+      "holiday-border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.5961, 0],
+          "hex": "#ff9800",
+          "alpha": 0.15
+        },
+        "$description": "Días festivos: borde de la píldora."
+      },
+      "meeting-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2824, 0.4392, 0.698],
+          "hex": "#4870b2",
+          "alpha": 0.12
+        },
+        "$description": "Reuniones en Calendar: fondo de la píldora del evento."
+      },
+      "meeting-text": {
+        "$type": "color",
+        "$value": "{ref.color.brand-900}",
+        "$description": "Reuniones: texto sobre `cal-meeting-bg`."
+      },
+      "meeting-dot": {
+        "$type": "color",
+        "$value": "{ref.color.brand-700}",
+        "$description": "Reuniones: punto indicador y leyenda."
+      },
+      "meeting-border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2824, 0.4392, 0.698],
+          "hex": "#4870b2",
+          "alpha": 0.15
+        },
+        "$description": "Reuniones: borde de la píldora."
+      },
+      "event-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2549, 0.6549, 0.8118],
+          "hex": "#41a7cf",
+          "alpha": 0.12
+        },
+        "$description": "Eventos en Calendar: fondo de la píldora del evento."
+      },
+      "event-text": {
+        "$type": "color",
+        "$value": "{ref.color.teal-850}",
+        "$description": "Eventos: texto sobre `cal-event-bg`."
+      },
+      "event-dot": {
+        "$type": "color",
+        "$value": "{ref.color.teal-600}",
+        "$description": "Eventos: punto indicador y leyenda."
+      },
+      "event-border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2549, 0.6549, 0.8118],
+          "hex": "#41a7cf",
+          "alpha": 0.15
+        },
+        "$description": "Eventos: borde de la píldora."
+      },
+      "reminder-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6118, 0.1529, 0.6902],
+          "hex": "#9c27b0",
+          "alpha": 0.12
+        },
+        "$description": "Recordatorios en Calendar: fondo de la píldora del evento."
+      },
+      "reminder-text": {
+        "$type": "color",
+        "$value": "{ref.color.purple-800}",
+        "$description": "Recordatorios: texto sobre `cal-reminder-bg`."
+      },
+      "reminder-dot": {
+        "$type": "color",
+        "$value": "{ref.color.purple-500}",
+        "$description": "Recordatorios: punto indicador y leyenda."
+      },
+      "reminder-border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6118, 0.1529, 0.6902],
+          "hex": "#9c27b0",
+          "alpha": 0.15
+        },
+        "$description": "Recordatorios: borde de la píldora."
+      },
+      "ingreso-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2627, 0.6275, 0.2784],
+          "hex": "#43a047",
+          "alpha": 0.12
+        },
+        "$description": "Ingresos de colaboradores en Calendar: fondo de la píldora del evento."
+      },
+      "ingreso-text": {
+        "$type": "color",
+        "$value": "{ref.color.green-800}",
+        "$description": "Ingresos de colaboradores: texto sobre `cal-ingreso-bg`."
+      },
+      "ingreso-dot": {
+        "$type": "color",
+        "$value": "{ref.color.green-500}",
+        "$description": "Ingresos de colaboradores: punto indicador y leyenda."
+      },
+      "ingreso-border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2627, 0.6275, 0.2784],
+          "hex": "#43a047",
+          "alpha": 0.15
+        },
+        "$description": "Ingresos de colaboradores: borde de la píldora."
+      },
+      "training-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0118, 0.6627, 0.9569],
+          "hex": "#03a9f4",
+          "alpha": 0.12
+        },
+        "$description": "Capacitaciones en Calendar: fondo de la píldora del evento."
+      },
+      "training-text": {
+        "$type": "color",
+        "$value": "{ref.color.sky-900}",
+        "$description": "Capacitaciones: texto sobre `cal-training-bg`."
+      },
+      "training-dot": {
+        "$type": "color",
+        "$value": "{ref.color.sky-500}",
+        "$description": "Capacitaciones: punto indicador y leyenda."
+      },
+      "training-border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0118, 0.6627, 0.9569],
+          "hex": "#03a9f4",
+          "alpha": 0.15
+        },
+        "$description": "Capacitaciones: borde de la píldora."
+      },
+      "task-bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4588, 0.4588, 0.4588],
+          "hex": "#757575",
+          "alpha": 0.1
+        },
+        "$description": "Tareas en Calendar: fondo de la píldora del evento."
+      },
+      "task-text": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-800}",
+        "$description": "Tareas: texto sobre `cal-task-bg`."
+      },
+      "task-dot": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-500}",
+        "$description": "Tareas: punto indicador y leyenda."
+      },
+      "task-border": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4588, 0.4588, 0.4588],
+          "hex": "#757575",
+          "alpha": 0.15
+        },
+        "$description": "Tareas: borde de la píldora."
+      }
+    },
+    "chart": {
+      "grid": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-200}",
+        "$description": "Rejilla horizontal punteada (3 3) de gráficas Recharts."
+      },
+      "axis": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-400}",
+        "$description": "Ejes de gráficas."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-700}",
+        "$description": "Etiquetas de ejes y leyendas."
+      },
+      "tooltip-border": {
+        "$type": "color",
+        "$value": "{ref.color.neutral-300}",
+        "$description": "Borde del tooltip de gráficas (fondo blanco)."
+      }
+    },
+    "tint": {
+      "brand-700-12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2824, 0.4392, 0.698],
+          "hex": "#4870b2",
+          "alpha": 0.12
+        },
+        "$description": "brand-700 al 12%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "status-success-12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.298, 0.6863, 0.3137],
+          "hex": "#4caf50",
+          "alpha": 0.12
+        },
+        "$description": "status-success al 12%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "status-warning-12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.6275, 0],
+          "hex": "#ffa000",
+          "alpha": 0.12
+        },
+        "$description": "status-warning al 12%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "status-error-12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.2627, 0.2118],
+          "hex": "#f44336",
+          "alpha": 0.12
+        },
+        "$description": "status-error al 12%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "neutral-600-12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4588, 0.4588, 0.4588],
+          "hex": "#757575",
+          "alpha": 0.12
+        },
+        "$description": "neutral-600 al 12%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "brand-700-10": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2824, 0.4392, 0.698],
+          "hex": "#4870b2",
+          "alpha": 0.1
+        },
+        "$description": "brand-700 al 10%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "status-info-25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0118, 0.6078, 0.898],
+          "hex": "#039be5",
+          "alpha": 0.25
+        },
+        "$description": "status-info al 25%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "status-success-25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.298, 0.6863, 0.3137],
+          "hex": "#4caf50",
+          "alpha": 0.25
+        },
+        "$description": "status-success al 25%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "status-warning-25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.6275, 0],
+          "hex": "#ffa000",
+          "alpha": 0.25
+        },
+        "$description": "status-warning al 25%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "status-error-25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.2627, 0.2118],
+          "hex": "#f44336",
+          "alpha": 0.25
+        },
+        "$description": "status-error al 25%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "brand-700-8": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2824, 0.4392, 0.698],
+          "hex": "#4870b2",
+          "alpha": 0.08
+        },
+        "$description": "brand-700 al 8%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "white-15": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff",
+          "alpha": 0.15
+        },
+        "$description": "white al 15%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "white-30": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff",
+          "alpha": 0.3
+        },
+        "$description": "white al 30%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "white-50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff",
+          "alpha": 0.5
+        },
+        "$description": "white al 50%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "white-12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff",
+          "alpha": 0.12
+        },
+        "$description": "white al 12%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "white-25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff",
+          "alpha": 0.25
+        },
+        "$description": "white al 25%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "white-40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff",
+          "alpha": 0.4
+        },
+        "$description": "white al 40%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "white-20": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff",
+          "alpha": 0.2
+        },
+        "$description": "white al 20%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "white-18": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 1, 1],
+          "hex": "#ffffff",
+          "alpha": 0.18
+        },
+        "$description": "white al 18%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "pink-500-12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9137, 0.1176, 0.3882],
+          "hex": "#e91e63",
+          "alpha": 0.12
+        },
+        "$description": "pink-500 al 12%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "orange-500-12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1, 0.5961, 0],
+          "hex": "#ff9800",
+          "alpha": 0.12
+        },
+        "$description": "orange-500 al 12%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "teal-600-12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2549, 0.6549, 0.8118],
+          "hex": "#41a7cf",
+          "alpha": 0.12
+        },
+        "$description": "teal-600 al 12%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "sky-500-12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0118, 0.6627, 0.9569],
+          "hex": "#03a9f4",
+          "alpha": 0.12
+        },
+        "$description": "sky-500 al 12%: fondos y bordes translúcidos (chips soft, avisos, controles sobre banners).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "black-50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "hex": "#000000",
+          "alpha": 0.5
+        },
+        "$description": "Velo negro al 50% sobre imágenes y video (MediaCard, VideoPlayer).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      }
+    },
+    "gradient": {
+      "006947": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0.4118, 0.2784],
+          "hex": "#006947"
+        },
+        "$description": "Parada de degradado de banners y skeleton.",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "cf1226": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8118, 0.0706, 0.149],
+          "hex": "#cf1226"
+        },
+        "$description": "Parada de degradado de banners y skeleton.",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "000000-75": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "hex": "#000000",
+          "alpha": 0.75
+        },
+        "$description": "Parada de degradado de banners y skeleton.",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      }
+    },
+    "space": {
+      "1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Padding `xs` de Card; gap de tabs medianas; padding vertical de MenuItem."
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Padding por defecto (`medium`) de Card, SectionCard y MetricCard md; padding horizontal de MenuItem."
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Padding `xl` de Card y MetricCard xl."
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Márgenes de correo (arriba, lados, entre bloques).",
+        "$extensions": {
+          "canek": {
+            "rule": "Correos"
+          }
+        }
+      },
+      "0-5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Gap icono-texto en chips, breadcrumbs y tabs pequeñas; margen superior del helper text."
+      },
+      "1-5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Padding `small` de Card y SectionCard; padding horizontal de celdas de tabla."
+      },
+      "2-5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Padding `large` de tarjetas; padding horizontal de tabs medianas."
+      },
+      "1-75": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$description": "Gap entre bloques de Card Tipo 1 y entre párrafos de correo.",
+        "$extensions": {
+          "canek": {
+            "rule": "Cards · Correos"
+          }
+        }
+      },
+      "2-25": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        },
+        "$description": "Padding de Card Tipo 2 (documento).",
+        "$extensions": {
+          "canek": {
+            "rule": "Cards"
+          }
+        }
+      },
+      "3-75": {
+        "$type": "dimension",
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        },
+        "$description": "Separación texto → botones en modales.",
+        "$extensions": {
+          "canek": {
+            "rule": "Modales"
+          }
+        }
+      },
+      "7-5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 60,
+          "unit": "px"
+        },
+        "$description": "Padding de modales y alertas (arriba, abajo y lados).",
+        "$extensions": {
+          "canek": {
+            "rule": "Modales · Alertas"
+          }
+        }
+      }
+    },
+    "radius": {
+      "input": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Inputs outlined (TextField, Select, pickers)."
+      },
+      "button": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Botones de la app (Modales, Tabla básica). Correos usan `radius-mail-button`.",
+        "$extensions": {
+          "canek": {
+            "code": "7px",
+            "rule": "Modales · Tabla básica"
+          }
+        }
+      },
+      "code": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Código en línea del editor Tiptap."
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": {
+          "value": 999,
+          "unit": "px"
+        },
+        "$description": "Button `shape=\"pill\"`, Tabs `pill`."
+      },
+      "card": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Cards, tablas, modales, banners (marco Cards: «Redondeo de bordes 12px»).",
+        "$extensions": {
+          "canek": {
+            "rule": "Cards"
+          }
+        }
+      },
+      "toast": {
+        "$type": "dimension",
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        },
+        "$description": "Sweet alerts.",
+        "$extensions": {
+          "canek": {
+            "rule": "Modales y Alertas"
+          }
+        }
+      },
+      "panel": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Panel del menú de módulos.",
+        "$extensions": {
+          "canek": {
+            "rule": "Modulos"
+          }
+        }
+      },
+      "status": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Chip de estado mediano (29px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes"
+          }
+        }
+      },
+      "status-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 11,
+          "unit": "px"
+        },
+        "$description": "Chip de estado chico (18px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Tabla básica"
+          }
+        }
+      },
+      "mail-button": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Botones dentro de correos.",
+        "$extensions": {
+          "canek": {
+            "rule": "Correos"
+          }
+        }
+      }
+    },
+    "input": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 45,
+          "unit": "px"
+        },
+        "$description": "Altura mínima de OutlinedInput, FilledInput, MenuItem y ToggleButton."
+      }
+    },
+    "chip": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Chip mediano (small 28px, large 40px)."
+      }
+    },
+    "tab": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "Tabs mediano (small 36px, large 56px)."
+      }
+    },
+    "icon": {
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Tamaño por defecto de Material Symbols."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Icono Small.",
+        "$extensions": {
+          "canek": {
+            "rule": "Tipografía · Escala iconos"
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Icono Medium.",
+        "$extensions": {
+          "canek": {
+            "rule": "Tipografía · Escala iconos"
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 35,
+          "unit": "px"
+        },
+        "$description": "Icono Large.",
+        "$extensions": {
+          "canek": {
+            "rule": "Tipografía · Escala iconos"
+          }
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 42,
+          "unit": "px"
+        },
+        "$description": "Icono XL.",
+        "$extensions": {
+          "canek": {
+            "rule": "Tipografía · Escala iconos"
+          }
+        }
+      }
+    },
+    "tooltip": {
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        },
+        "$description": "Ancho máximo de Tooltip."
+      }
+    },
+    "menu": {
+      "max-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 300,
+          "unit": "px"
+        },
+        "$description": "Alto máximo de Menu antes de hacer scroll."
+      }
+    },
+    "button": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Botón primario de página (Registrar …).",
+        "$extensions": {
+          "canek": {
+            "rule": "Tabla básica"
+          }
+        }
+      },
+      "height-dialog": {
+        "$type": "dimension",
+        "$value": {
+          "value": 43,
+          "unit": "px"
+        },
+        "$description": "Botones de modales y alertas (ancho 148px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Modales · Alertas"
+          }
+        }
+      },
+      "height-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        },
+        "$description": "Botones de exportar en barra de tabla (ancho 100px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Tabla"
+          }
+        }
+      },
+      "height-mail": {
+        "$type": "dimension",
+        "$value": {
+          "value": 34,
+          "unit": "px"
+        },
+        "$description": "Botones de correo (ancho 120px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Correos"
+          }
+        }
+      }
+    },
+    "status": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 29,
+          "unit": "px"
+        },
+        "$description": "Chip de estado mediano (ancho 100px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes"
+          }
+        }
+      },
+      "height-sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        },
+        "$description": "Chip de estado chico (ancho 70px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Tabla básica"
+          }
+        }
+      }
+    },
+    "dialog": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$description": "Ancho de modales, alertas y correos.",
+        "$extensions": {
+          "canek": {
+            "rule": "Modales · Correos"
+          }
+        }
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": {
+          "value": 126,
+          "unit": "px"
+        },
+        "$description": "Círculo del icono de modal.",
+        "$extensions": {
+          "canek": {
+            "rule": "Modales"
+          }
+        }
+      }
+    },
+    "toast": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 333,
+          "unit": "px"
+        },
+        "$description": "Sweet alert con barra lateral (variante filled: 395px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Modales y Alertas"
+          }
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 72,
+          "unit": "px"
+        },
+        "$description": "Alto de sweet alert.",
+        "$extensions": {
+          "canek": {
+            "rule": "Modales y Alertas"
+          }
+        }
+      }
+    },
+    "navbar": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 85,
+          "unit": "px"
+        },
+        "$description": "Navbar azul.",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes"
+          }
+        }
+      }
+    },
+    "module": {
+      "tile-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 132,
+          "unit": "px"
+        },
+        "$description": "Tile del menú de módulos (alto 120).",
+        "$extensions": {
+          "canek": {
+            "rule": "Modulos"
+          }
+        }
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": {
+          "value": 60,
+          "unit": "px"
+        },
+        "$description": "Contenedor del icono de módulo (radio 12).",
+        "$extensions": {
+          "canek": {
+            "rule": "Modulos"
+          }
+        }
+      }
+    },
+    "banner": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 125,
+          "unit": "px"
+        },
+        "$description": "Banner de módulo.",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes"
+          }
+        }
+      }
+    },
+    "table": {
+      "head-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        },
+        "$description": "Encabezado de tabla.",
+        "$extensions": {
+          "canek": {
+            "rule": "Tabla"
+          }
+        }
+      },
+      "row-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "Fila de tabla compacta (Tabla básica: 60px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Tabla"
+          }
+        }
+      }
+    },
+    "avatar": {
+      "table": {
+        "$type": "dimension",
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        },
+        "$description": "Avatar en celda de tabla compacta (Tabla básica: 37px).",
+        "$extensions": {
+          "canek": {
+            "rule": "Tabla"
+          }
+        }
+      }
+    },
+    "alpha": {
+      "hover": {
+        "$type": "number",
+        "$value": 0.04,
+        "$description": "Hover de MenuItem y tabs: `rgba(var(--color-rgb-brand-700), .04)`."
+      },
+      "ghost-hover": {
+        "$type": "number",
+        "$value": 0.06,
+        "$description": "Hover de chip ghost, fondo de tabs soft, hover del menú lateral."
+      },
+      "selected": {
+        "$type": "number",
+        "$value": 0.08,
+        "$description": "Seleccionado de MenuItem y navegación, fondo de alerta standard, hover de botones outlined/text."
+      },
+      "soft": {
+        "$type": "number",
+        "$value": 0.12,
+        "$description": "Fondo de chip soft, hover de MenuItem seleccionado, fondos de eventos de calendario."
+      },
+      "border-soft": {
+        "$type": "number",
+        "$value": 0.25,
+        "$description": "Borde de alerta standard y chip light."
+      }
+    },
+    "shadow": {
+      "s1": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.03
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 3,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Card `shadow=\"s1\"`."
+      },
+      "s2": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Card `shadow=\"s2\"`."
+      },
+      "s3": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 16,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Card `shadow=\"s3\"`."
+      },
+      "s4": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 16,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 16,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Card `shadow=\"s4\"`."
+      },
+      "s5": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 12,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 24,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 32,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Card `shadow=\"s5\"`."
+      },
+      "card-lift": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.1
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 6,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 20,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Hover de `.tb-card-lift`, junto con translateY(-2px)."
+      },
+      "metric": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.04
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.02
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "MetricCard por defecto, con borde 1px `color-neutral-200`."
+      },
+      "metric-elevated": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.1
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.04
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "MetricCard `variant=\"elevated\"`."
+      },
+      "section-1": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 3,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.04
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "SectionCard `elevation={1}`."
+      },
+      "section-2": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "SectionCard `elevation={2}`."
+      },
+      "section-3": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 10,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 15,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.05
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "SectionCard `elevation={3}`."
+      }
+    },
+    "elevation": {
+      "0": {
+        "$type": "shadow",
+        "$value": [],
+        "$description": "Card plana (sin sombra ni borde).",
+        "$extensions": {
+          "canek": {
+            "rule": "Cards"
+          }
+        }
+      },
+      "1": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 3,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Elevación por defecto de las cards.",
+        "$extensions": {
+          "canek": {
+            "rule": "Cards"
+          }
+        }
+      },
+      "2": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.25
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 4,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Card elevada 2.",
+        "$extensions": {
+          "canek": {
+            "rule": "Cards"
+          }
+        }
+      },
+      "3": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.25
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 5,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Card elevada 3.",
+        "$extensions": {
+          "canek": {
+            "rule": "Cards"
+          }
+        }
+      },
+      "4": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.25
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 7,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 12,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Card elevada 4 (máxima).",
+        "$extensions": {
+          "canek": {
+            "rule": "Cards"
+          }
+        }
+      },
+      "soft": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 3,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Card Tipo 2, sweet alerts, banner informativo de Tabla básica.",
+        "$extensions": {
+          "canek": {
+            "rule": "Cards · Modales · Tabla básica"
+          }
+        }
+      },
+      "dialog": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Modales.",
+        "$extensions": {
+          "canek": {
+            "rule": "Modales"
+          }
+        }
+      },
+      "subheader": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.25
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 3,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Barra superior (subheader) bajo el Navbar.",
+        "$extensions": {
+          "canek": {
+            "rule": "Componentes"
+          }
+        }
+      },
+      "switch-thumb": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.2
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Perilla del Switch.",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "navbar": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.18
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 10,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 22,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Navbar tal como está en el sitio (Navbar/Sitio).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "avatar": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0, 0, 0],
+              "hex": "#000000",
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 3,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 3,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Avatar de 83 px (perfil).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "module-morado": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0.4941, 0.3412, 0.7608],
+              "hex": "#7e57c2",
+              "alpha": 0.13
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1.5,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Icono del módulo (morado): color del icono al 13% (marco Modulos).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "module-rojo": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0.9569, 0.2627, 0.2118],
+              "hex": "#f44336",
+              "alpha": 0.13
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1.5,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Icono del módulo (rojo): color del icono al 13% (marco Modulos).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "module-verde": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0.4, 0.7333, 0.4157],
+              "hex": "#66bb6a",
+              "alpha": 0.13
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1.5,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Icono del módulo (verde): color del icono al 13% (marco Modulos).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "module-azul": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [0.4353, 0.6863, 0.9137],
+              "hex": "#6fafe9",
+              "alpha": 0.13
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1.5,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Icono del módulo (azul): color del icono al 13% (marco Modulos).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      },
+      "module-ambar": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [1, 0.6275, 0],
+              "hex": "#ffa000",
+              "alpha": 0.13
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1.5,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ],
+        "$description": "Icono del módulo (ambar): color del icono al 13% (marco Modulos).",
+        "$extensions": {
+          "canek": {
+            "rule": "Auditoría Figma"
+          }
+        }
+      }
+    },
+    "font": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": ["Roboto", "Segoe UI", "Helvetica", "Arial", "sans-serif"]
+      },
+      "icons": {
+        "$type": "fontFamily",
+        "$value": ["Material Symbols Outlined"]
+      }
+    },
+    "type": {
+      "$description": "Escala fija del marco «Escala tipográfica» (Roboto). Pesos permitidos: 300, 400, 500, 700 (marco Tipografía). No uses 600, 800 ni 900. En código los tamaños siguen siendo los clamp() de globals.css, cuyo máximo coincide con esta escala salvo «minimum» (código 11px, regla 10px).",
+      "$extensions": {
+        "canek": {
+          "fonts": [
+            {
+              "family": "Roboto",
+              "file": "fonts/roboto-normal-latin.woff2",
+              "weight": "300 700",
+              "style": "normal"
+            },
+            {
+              "family": "Roboto",
+              "file": "fonts/roboto-italic-latin.woff2",
+              "weight": "300 700",
+              "style": "italic"
+            }
+          ]
+        }
+      },
+      "h1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 36,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Título h1 en `color-heading`. Cualquier peso de la regla; por defecto Regular.",
+        "$extensions": {
+          "canek": {
+            "group": "Encabezados",
+            "sample": "Gestión de talento",
+            "code": "2.25rem / 300"
+          }
+        }
+      },
+      "h3": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 32,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Título h3 en `color-heading`.",
+        "$extensions": {
+          "canek": {
+            "group": "Encabezados",
+            "sample": "Planes de trabajo",
+            "code": "2rem / 300"
+          }
+        }
+      },
+      "h4": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 28,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Título h4 en `color-heading`.",
+        "$extensions": {
+          "canek": {
+            "group": "Encabezados",
+            "sample": "Requisiciones",
+            "code": "1.75rem / 300"
+          }
+        }
+      },
+      "h5": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 26,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Título h5 en `color-heading`.",
+        "$extensions": {
+          "canek": {
+            "group": "Encabezados",
+            "sample": "Documentos",
+            "code": "1.625rem / 300"
+          }
+        }
+      },
+      "page-title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 26,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Título de página (PageContainer): h5 en Bold. El sitio lo pinta a 800; la regla tope es 700.",
+        "$extensions": {
+          "canek": {
+            "group": "Encabezados",
+            "sample": "Portal de comunicación",
+            "code": "1.625rem / 800"
+          }
+        }
+      },
+      "h2": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 36,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "El Figma no define h2. Se conserva del código; no lo uses en diseños nuevos.",
+        "$extensions": {
+          "canek": {
+            "group": "Encabezados",
+            "sample": "Sin uso",
+            "code": "2.25rem / 400"
+          }
+        }
+      },
+      "h6": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 18,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "El Figma no define h6. Equivale a subtitle2 Medium.",
+        "$extensions": {
+          "canek": {
+            "group": "Encabezados",
+            "sample": "Sin uso",
+            "code": "1.625rem / 500"
+          }
+        }
+      },
+      "card-title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 22,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Título de Card Tipo 1 (Roboto Bold 22, `color-heading`).",
+        "$extensions": {
+          "canek": {
+            "group": "Tarjetas",
+            "sample": "Comunicados recientes",
+            "code": "22px / 500"
+          }
+        }
+      },
+      "card-subtitle": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 18,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Subtítulo de tarjeta (Medium 18, `color-text-primary`).",
+        "$extensions": {
+          "canek": {
+            "group": "Tarjetas",
+            "sample": "Subtítulo",
+            "code": "16px / 400"
+          }
+        }
+      },
+      "card-subtitle2": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Segundo subtítulo (Medium 14, `color-text-secondary`).",
+        "$extensions": {
+          "canek": {
+            "group": "Tarjetas",
+            "sample": "Subtítulo 2"
+          }
+        }
+      },
+      "card-description": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.5
+        },
+        "$description": "Cuerpo de tarjeta (Regular 16, `color-text-primary`).",
+        "$extensions": {
+          "canek": {
+            "group": "Tarjetas",
+            "sample": "Texto de la tarjeta",
+            "code": "14px / 400"
+          }
+        }
+      },
+      "card-data": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Datos y metadatos (Regular 12, `color-text-secondary`).",
+        "$extensions": {
+          "canek": {
+            "group": "Tarjetas",
+            "sample": "Publicado: 10/10/26"
+          }
+        }
+      },
+      "card-data-min": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 10,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Datos más pequeños (Regular 10).",
+        "$extensions": {
+          "canek": {
+            "group": "Tarjetas",
+            "sample": "Procedimientos"
+          }
+        }
+      },
+      "subtitle1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 22,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "subtitle1 en `color-heading`.",
+        "$extensions": {
+          "canek": {
+            "group": "Texto",
+            "sample": "Subtítulo de sección",
+            "code": "1.375rem / 300"
+          }
+        }
+      },
+      "subtitle2": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 18,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "subtitle2 en `color-text-primary`.",
+        "$extensions": {
+          "canek": {
+            "group": "Texto",
+            "sample": "Subtítulo",
+            "code": "1.125rem / 300"
+          }
+        }
+      },
+      "body1": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.5
+        },
+        "$description": "Texto general.",
+        "$extensions": {
+          "canek": {
+            "group": "Texto",
+            "sample": "Texto general",
+            "code": "1rem / 400"
+          }
+        }
+      },
+      "body2": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.5
+        },
+        "$description": "Inputs, celdas de Tabla básica, menús.",
+        "$extensions": {
+          "canek": {
+            "group": "Texto",
+            "sample": "Texto general 2",
+            "code": "0.875rem / 400"
+          }
+        }
+      },
+      "small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Celdas de tabla compacta, metadatos, paginación.",
+        "$extensions": {
+          "canek": {
+            "group": "Texto",
+            "sample": "Texto pequeño"
+          }
+        }
+      },
+      "minimum": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 10,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Chip chico, etiquetas de banner. Nunca menos de 10px.",
+        "$extensions": {
+          "canek": {
+            "group": "Texto",
+            "sample": "Texto mínimo"
+          }
+        }
+      },
+      "button": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.5
+        },
+        "$description": "Texto de botón: 14 Medium en MAYÚSCULAS («Textos especiales»). El código usa textTransform none; ver VERIFICACION.md.",
+        "$extensions": {
+          "canek": {
+            "group": "Texto",
+            "sample": "GUARDAR CAMBIOS",
+            "code": "0.875rem / 500",
+            "textTransform": "uppercase"
+          }
+        }
+      },
+      "caption": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Caption: 16 Regular en `color-text-caption`.",
+        "$extensions": {
+          "canek": {
+            "group": "Texto",
+            "sample": "Texto de apoyo",
+            "code": "0.75rem / 400"
+          }
+        }
+      },
+      "overline": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 10,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Overline 10 Regular.",
+        "$extensions": {
+          "canek": {
+            "group": "Texto",
+            "sample": "Etiqueta",
+            "code": "0.6875rem / 400"
+          }
+        }
+      },
+      "helper-text": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Texto de ayuda de inputs.",
+        "$extensions": {
+          "canek": {
+            "group": "Texto",
+            "sample": "Campo obligatorio",
+            "code": "0.75rem / 400"
+          }
+        }
+      },
+      "dialog-title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 22,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.3
+        },
+        "$description": "Título de modal (Medium 22, `color-text-title`).",
+        "$extensions": {
+          "canek": {
+            "group": "Componentes",
+            "sample": "Eliminar este elemento"
+          }
+        }
+      },
+      "dialog-body": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Descripción de modal (`color-text-muted`).",
+        "$extensions": {
+          "canek": {
+            "group": "Componentes",
+            "sample": "¿Estás seguro de querer eliminar este registro?"
+          }
+        }
+      },
+      "toast-title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.15
+        },
+        "$description": "Título de sweet alert (Bold 14).",
+        "$extensions": {
+          "canek": {
+            "group": "Componentes",
+            "sample": "Notificación"
+          }
+        }
+      },
+      "toast-body": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.15
+        },
+        "$description": "Cuerpo de sweet alert (Regular 12).",
+        "$extensions": {
+          "canek": {
+            "group": "Componentes",
+            "sample": "Detalle de la notificación"
+          }
+        }
+      },
+      "table-head": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Encabezado de Tabla básica (Medium 14). Tabla compacta: 12 Bold.",
+        "$extensions": {
+          "canek": {
+            "group": "Componentes",
+            "sample": "Nombre"
+          }
+        }
+      },
+      "mail-title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 26,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Título de correo (Medium 26).",
+        "$extensions": {
+          "canek": {
+            "group": "Componentes",
+            "sample": "Título de la acción"
+          }
+        }
+      },
+      "mail-crumb": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Ruta del correo (Medium 16, `color-heading`).",
+        "$extensions": {
+          "canek": {
+            "group": "Componentes",
+            "sample": "Módulo / Sub módulo"
+          }
+        }
+      },
+      "mail-footer": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.4
+        },
+        "$description": "Pie de correo (Regular 13).",
+        "$extensions": {
+          "canek": {
+            "group": "Componentes",
+            "sample": "Si tienes algún problema…"
+          }
+        }
+      },
+      "module-label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 14,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Etiqueta de tile de módulo (`color-core-module-label`).",
+        "$extensions": {
+          "canek": {
+            "group": "Componentes",
+            "sample": "Capacitaciones"
+          }
+        }
+      },
+      "w12-medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Tamaño 12 de la escala en peso 500. Estilo de la escala «Pesos/…».",
+        "$extensions": {
+          "canek": {
+            "group": "Pesos",
+            "sample": "Gestión de talento"
+          }
+        }
+      },
+      "w10-bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 10,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Tamaño 10 de la escala en peso 700. Estilo de la escala «Pesos/…».",
+        "$extensions": {
+          "canek": {
+            "group": "Pesos",
+            "sample": "Gestión de talento"
+          }
+        }
+      },
+      "w12-bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 12,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Tamaño 12 de la escala en peso 700. Estilo de la escala «Pesos/…».",
+        "$extensions": {
+          "canek": {
+            "group": "Pesos",
+            "sample": "Gestión de talento"
+          }
+        }
+      },
+      "w18-medium-upper": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 18,
+            "unit": "px"
+          },
+          "fontWeight": 500,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Tamaño 18 de la escala en peso 500. Estilo de la escala «Pesos/…».",
+        "$extensions": {
+          "canek": {
+            "group": "Pesos",
+            "sample": "Gestión de talento",
+            "textTransform": "uppercase"
+          }
+        }
+      },
+      "w16-bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Tamaño 16 de la escala en peso 700. Estilo de la escala «Pesos/…».",
+        "$extensions": {
+          "canek": {
+            "group": "Pesos",
+            "sample": "Gestión de talento"
+          }
+        }
+      },
+      "w28-bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 28,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Tamaño 28 de la escala en peso 700. Estilo de la escala «Pesos/…».",
+        "$extensions": {
+          "canek": {
+            "group": "Pesos",
+            "sample": "Gestión de talento"
+          }
+        }
+      },
+      "w18-bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 18,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Tamaño 18 de la escala en peso 700. Estilo de la escala «Pesos/…».",
+        "$extensions": {
+          "canek": {
+            "group": "Pesos",
+            "sample": "Gestión de talento"
+          }
+        }
+      },
+      "w13-italic": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{ref.font.sans}",
+          "fontSize": {
+            "value": 13,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          },
+          "lineHeight": 1.2
+        },
+        "$description": "Tamaño 13 de la escala en peso 400 itálica (enlace de soporte en correos). Estilo de la escala «Pesos/…».",
+        "$extensions": {
+          "canek": {
+            "group": "Pesos",
+            "sample": "Gestión de talento",
+            "fontStyle": "italic"
+          }
+        }
+      }
+    }
+  }
+}

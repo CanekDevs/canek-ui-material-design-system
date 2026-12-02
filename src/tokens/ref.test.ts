@@ -1,14 +1,12 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { flatten, loadContract } from "../../scripts/tokens/dtcg.mjs";
 import { ref, refVar } from "./ref";
 
-const source = JSON.parse(
-  readFileSync(resolve(process.cwd(), "tokens/base.tokens.json"), "utf8"),
-) as { color: { tokens: { name: string }[] } };
+const { files } = loadContract(process.cwd());
+const sourceColors = flatten(files.core).filter(({ token }) => token.$type === "color");
 
 describe("capa ref (marca)", () => {
   it("incluye todos los colores del JSON fuente", () => {
-    expect(Object.keys(ref.color)).toHaveLength(source.color.tokens.length);
+    expect(Object.keys(ref.color)).toHaveLength(sourceColors.length);
   });
 
   it("resuelve los alias de la marca a valores literales", () => {

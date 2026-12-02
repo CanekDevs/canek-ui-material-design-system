@@ -1,199 +1,224 @@
-import { readFile, writeFile } from "node:fs/promises";
+// Genera las capas ref y sys (CSS + TS) desde los archivos DTCG de tokens/ y el tema.
+// Antes de generar valida los contratos DS-TOK-001 y DS-THM-001: si no se cumplen, el build falla.
+import { writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  aliasTarget,
+  cssValue,
+  flatten,
+  literalValue,
+  loadContract,
+  resolutionIndex,
+  resolvedRaw,
+  formatDimension,
+  formatFamily,
+  validateContract,
+} from "./tokens/dtcg.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const sourcePath = resolve(root, "tokens/base.tokens.json");
-const cssPath = resolve(root, "src/styles/tokens.ref.css");
-const tsPath = resolve(root, "src/tokens/ref.ts");
+const contract = loadContract(root);
 
-const source = JSON.parse(await readFile(sourcePath, "utf8"));
+const errors = validateContract(contract);
+if (errors.length) {
+  console.error(`El contrato de tokens no se cumple (${errors.length}):\n- ${errors.join("\n- ")}`);
+  process.exit(1);
+}
 
-const PREFIX = "--cn-ref-";
-const HEADER =
-  "Archivo generado por scripts/build-tokens.mjs desde tokens/base.tokens.json. No editar a mano.";
+const [theme] = contract.themes;
+const { manifest } = theme;
+const HEADER = (source) =>
+  `Archivo generado por scripts/build-tokens.mjs desde ${source}. No editar a mano.`;
+const cssName = (path) => `--cn-${path.join("-")}`;
+const shortName = (path) => path.slice(1).join("-");
 
-const toVar = (name) => `${PREFIX}${name}`;
-const aliasPattern = /\{([a-z0-9-]+)\}/g;
+// ---------- capa ref ----------
+const refIndex = resolutionIndex(contract, null);
+const refTokens = flatten(contract.files.core);
+const byType = (type) => refTokens.filter(({ token }) => token.$type === type);
 
-const colorNames = new Set(source.color.tokens.map((token) => token.name));
-
-const resolveCss = (value) =>
-  String(value).replace(aliasPattern, (_, name) => {
-    if (!colorNames.has(name)) throw new Error(`Alias desconocido: {${name}}`);
-    return `var(${toVar(name)})`;
-  });
-
-const resolveLiteral = (name, seen = new Set()) => {
-  if (seen.has(name)) throw new Error(`Alias circular: ${[...seen, name].join(" -> ")}`);
-  const token = source.color.tokens.find((item) => item.name === name);
-  return String(token.value).replace(aliasPattern, (_, inner) =>
-    resolveLiteral(inner, new Set([...seen, name])),
-  );
-};
-
-const groups = [
-  { key: "color", tokens: source.color.tokens },
-  { key: "space", tokens: source.spacing.tokens },
-  { key: "radius", tokens: source.radius.tokens },
-  { key: "shadow", tokens: source.shadow.tokens },
-  { key: "size", tokens: source.size.tokens },
-  { key: "opacity", tokens: source.opacity.tokens },
-];
-
-const typeStyles = source.type.groups.flatMap((group) =>
-  group.styles.map((style) => ({ ...style, group: group.name })),
-);
-
-const cssLines = [`/* ${HEADER} */`, ":root {"];
-for (const { key, tokens } of groups) {
-  cssLines.push(`  /* ${key} */`);
-  for (const token of tokens) cssLines.push(`  ${toVar(token.name)}: ${resolveCss(token.value)};`);
+const cssLines = [`/* ${HEADER("tokens/core.tokens.json")} */`, ":root {"];
+for (const [label, type] of [
+  ["color", "color"],
+  ["dimension", "dimension"],
+  ["number", "number"],
+  ["shadow", "shadow"],
+]) {
+  cssLines.push(`  /* ${label} */`);
+  for (const { path, token } of byType(type))
+    cssLines.push(`  ${cssName(path)}: ${cssValue(token)};`);
 }
 cssLines.push("  /* font */");
-for (const [name, value] of Object.entries(source.type.families))
-  cssLines.push(`  ${toVar(`font-${name}`)}: ${value};`);
+for (const { path, token } of byType("fontFamily"))
+  cssLines.push(`  ${cssName(path)}: ${cssValue(token)};`);
 cssLines.push("  /* type */");
+const typeStyles = byType("typography").map(({ path, token }) => {
+  const value = resolvedRaw(token.$value, refIndex);
+  return {
+    name: path[path.length - 1],
+    fontSize: formatDimension(resolvedRaw(value.fontSize, refIndex)),
+    fontWeight: resolvedRaw(value.fontWeight, refIndex),
+    lineHeight: resolvedRaw(value.lineHeight, refIndex),
+    fontFamily: value.fontFamily,
+  };
+});
 for (const style of typeStyles) {
-  cssLines.push(`  ${toVar(`type-${style.name}-size`)}: ${style.fontSize};`);
-  cssLines.push(`  ${toVar(`type-${style.name}-weight`)}: ${style.fontWeight};`);
-  cssLines.push(`  ${toVar(`type-${style.name}-line-height`)}: ${style.lineHeight};`);
+  cssLines.push(`  --cn-ref-type-${style.name}-size: ${style.fontSize};`);
+  cssLines.push(`  --cn-ref-type-${style.name}-weight: ${style.fontWeight};`);
+  cssLines.push(`  --cn-ref-type-${style.name}-line-height: ${style.lineHeight};`);
 }
 cssLines.push("}", "");
 
-const literalMap = (tokens, resolver) =>
-  Object.fromEntries(tokens.map((token) => [token.name, resolver(token)]));
-
-const ref = {
-  color: literalMap(source.color.tokens, (token) => resolveLiteral(token.name)),
-  space: literalMap(source.spacing.tokens, (token) => token.value),
-  radius: literalMap(source.radius.tokens, (token) => token.value),
-  shadow: literalMap(source.shadow.tokens, (token) => token.value),
-  size: literalMap(source.size.tokens, (token) => token.value),
-  opacity: literalMap(source.opacity.tokens, (token) => Number(token.value)),
-  font: source.type.families,
-  type: Object.fromEntries(
-    typeStyles.map((style) => [
-      style.name,
-      { fontSize: style.fontSize, fontWeight: style.fontWeight, lineHeight: style.lineHeight },
-    ]),
-  ),
+// Categorías históricas del objeto `ref` (se conservan para no romper a quien lo importa).
+const category = ({ path, token }) => {
+  if (token.$type === "color") return "color";
+  if (token.$type === "number") return "opacity";
+  if (token.$type === "shadow") return "shadow";
+  if (token.$type === "dimension")
+    return path[1] === "space" ? "space" : shortName(path).includes("radius") ? "radius" : "size";
+  return null;
 };
+const ref = { color: {}, space: {}, radius: {}, shadow: {}, size: {}, opacity: {} };
+for (const entry of refTokens) {
+  const key = category(entry);
+  if (!key) continue;
+  const literal = literalValue(entry.token, refIndex);
+  ref[key][shortName(entry.path)] = key === "opacity" ? Number(literal) : literal;
+}
+ref.font = Object.fromEntries(
+  byType("fontFamily").map(({ path, token }) => [
+    path[path.length - 1],
+    formatFamily(resolvedRaw(token.$value, refIndex)),
+  ]),
+);
+ref.type = Object.fromEntries(
+  typeStyles.map((style) => [
+    style.name,
+    { fontSize: style.fontSize, fontWeight: style.fontWeight, lineHeight: style.lineHeight },
+  ]),
+);
 
+const source = contract.files.core.ref.$extensions?.canek?.source ?? {};
 const ts = [
-  `// ${HEADER}`,
-  `export const refSource = ${JSON.stringify({ source: source.meta.source, ref: source.meta.ref, synced: source.meta.synced })} as const;`,
+  `// ${HEADER("tokens/core.tokens.json")}`,
+  `export const refSource = ${JSON.stringify({ source: source.source, ref: source.ref, synced: source.synced })} as const;`,
   "",
   `export const ref = ${JSON.stringify(ref, null, 2)} as const;`,
   "",
   "export type CnRefColor = keyof typeof ref.color;",
   "export type CnRefTypeStyle = keyof typeof ref.type;",
   "",
-  `export const refVar = (name: string): string => \`var(${PREFIX}\${name})\`;`,
+  "export const refVar = (name: string): string => `var(--cn-ref-${name})`;",
   "",
 ].join("\n");
 
-await writeFile(cssPath, cssLines.join("\n"));
-await writeFile(tsPath, ts);
+await writeFile(resolve(root, "src/styles/tokens.ref.css"), cssLines.join("\n"));
+await writeFile(resolve(root, "src/tokens/ref.ts"), ts);
+const refCount =
+  refTokens.filter(({ token }) => token.$type !== "typography").length + typeStyles.length * 3;
+console.log(`Capa ref: ${refCount} variables -> src/styles/tokens.ref.css, src/tokens/ref.ts`);
 
-const count =
-  groups.reduce((total, group) => total + group.tokens.length, 0) + typeStyles.length * 3;
-console.log(`Capa ref: ${count} variables -> src/styles/tokens.ref.css, src/tokens/ref.ts`);
-
-const sys = JSON.parse(await readFile(resolve(root, "tokens/sys.tokens.json"), "utf8"));
-const SYS = "--cn-sys-";
-const SYS_HEADER =
-  "Archivo generado por scripts/build-tokens.mjs desde tokens/sys.tokens.json. No editar a mano.";
-
-const refLookup = new Map(
-  [...groups.flatMap(({ tokens }) => tokens)].map((token) => [token.name, token.value]),
+// ---------- capa sys ----------
+const modeIndex = Object.fromEntries(
+  manifest.modes.map((mode) => [mode, resolutionIndex(contract, theme, mode)]),
 );
-const sysCss = (value) =>
-  String(value).replace(aliasPattern, (_, name) => {
-    if (!refLookup.has(name)) throw new Error(`sys apunta a un ref inexistente: {${name}}`);
-    return `var(${toVar(name)})`;
+const sysTokens = flatten(contract.files.sys);
+const scalars = sysTokens.filter(({ path }) => path[1] !== "type");
+const typeRoles = sysTokens
+  .filter(({ path }) => path[1] === "type")
+  .map(({ path, token }) => {
+    const target = aliasTarget(token.$value);
+    const style = typeStyles.find((item) => `ref.type.${item.name}` === target);
+    if (!style) throw new Error(`Rol ${path.join(".")}: estilo base inexistente ${token.$value}`);
+    const extra = token.$extensions?.canek ?? {};
+    return {
+      role: path[2],
+      style,
+      alias: extra.alias ?? [],
+      textTransform: extra.textTransform ?? "none",
+    };
   });
-const sysLiteral = (value) =>
-  String(value).replace(aliasPattern, (_, name) =>
-    colorNames.has(name) ? resolveLiteral(name) : sysLiteral(refLookup.get(name)),
-  );
+const colorRoles = (mode) => flatten(theme.modes[mode]);
 
-const scalarGroups = ["state", "shape", "elevation", "motion"];
-const typeRoles = Object.entries(sys.type.roles).map(([role, def]) => {
-  const style = typeStyles.find((item) => item.name === def.from);
-  if (!style) throw new Error(`Rol ${role}: estilo base inexistente ${def.from}`);
-  return { role, def, style };
-});
-
-const lightLines = [`/* ${SYS_HEADER} */`, ":root {"];
-const darkLines = ['[data-cn-theme="dark"] {'];
-for (const [name, def] of Object.entries(sys.color)) {
-  lightLines.push(`  ${SYS}color-${name}: ${sysCss(def.light)};`);
-  darkLines.push(`  ${SYS}color-${name}: ${sysCss(def.dark)};`);
-}
-for (const group of scalarGroups) {
-  for (const [name, value] of Object.entries(sys[group])) {
-    if (name === "note") continue;
-    lightLines.push(`  ${SYS}${group}-${name}: ${sysCss(value)};`);
+const familyVar = (style) => {
+  const target = aliasTarget(style.fontFamily);
+  return target ? `var(--cn-${target.replaceAll(".", "-")})` : formatFamily(style.fontFamily);
+};
+const sysLines = (mode) => {
+  const selector = mode === manifest.defaultMode ? ":root" : `[data-cn-theme="${mode}"]`;
+  const lines = [`${selector} {`];
+  for (const { path, token } of colorRoles(mode))
+    lines.push(`  ${cssName(path)}: ${cssValue(token)};`);
+  if (mode === manifest.defaultMode) {
+    for (const { path, token } of scalars) lines.push(`  ${cssName(path)}: ${cssValue(token)};`);
+    for (const { role, style, textTransform } of typeRoles) {
+      lines.push(`  --cn-sys-type-${role}-font: ${familyVar(style)};`);
+      lines.push(`  --cn-sys-type-${role}-size: var(--cn-ref-type-${style.name}-size);`);
+      lines.push(`  --cn-sys-type-${role}-weight: var(--cn-ref-type-${style.name}-weight);`);
+      lines.push(
+        `  --cn-sys-type-${role}-line-height: var(--cn-ref-type-${style.name}-line-height);`,
+      );
+      lines.push(`  --cn-sys-type-${role}-transform: ${textTransform};`);
+    }
   }
-}
-for (const { role, def, style } of typeRoles) {
-  lightLines.push(`  ${SYS}type-${role}-font: var(${toVar("font-sans")});`);
-  lightLines.push(`  ${SYS}type-${role}-size: var(${toVar(`type-${style.name}-size`)});`);
-  lightLines.push(`  ${SYS}type-${role}-weight: var(${toVar(`type-${style.name}-weight`)});`);
-  lightLines.push(
-    `  ${SYS}type-${role}-line-height: var(${toVar(`type-${style.name}-line-height`)});`,
-  );
-  lightLines.push(`  ${SYS}type-${role}-transform: ${def.textTransform ?? "none"};`);
-}
-lightLines.push("}", "");
-darkLines.push("}", "");
+  lines.push("}", "");
+  return lines;
+};
+const orderedModes = [
+  manifest.defaultMode,
+  ...manifest.modes.filter((mode) => mode !== manifest.defaultMode),
+];
+const sysCss = [
+  `/* ${HEADER(`tokens/sys.tokens.json y el tema tokens/themes/${manifest.id}`)} */`,
+  ...orderedModes.flatMap(sysLines),
+];
 
-const scalars = Object.fromEntries(
-  scalarGroups.map((group) => [
-    group,
-    Object.fromEntries(
-      Object.entries(sys[group])
-        .filter(([name]) => name !== "note")
-        .map(([name, value]) => [name, sysLiteral(value)]),
-    ),
-  ]),
-);
+const defaultIndex = modeIndex[manifest.defaultMode];
+const groups = [...new Set(scalars.map(({ path }) => path[1]))];
 const sysTs = {
-  color: {
-    light: Object.fromEntries(
-      Object.entries(sys.color).map(([name, def]) => [name, sysLiteral(def.light)]),
-    ),
-    dark: Object.fromEntries(
-      Object.entries(sys.color).map(([name, def]) => [name, sysLiteral(def.dark)]),
-    ),
-  },
-  ...scalars,
+  color: Object.fromEntries(
+    manifest.modes.map((mode) => [
+      mode,
+      Object.fromEntries(
+        colorRoles(mode).map(({ path, token }) => [path[2], literalValue(token, modeIndex[mode])]),
+      ),
+    ]),
+  ),
+  ...Object.fromEntries(
+    groups.map((group) => [
+      group,
+      Object.fromEntries(
+        scalars
+          .filter(({ path }) => path[1] === group)
+          .map(({ path, token }) => [shortName(path.slice(1)), literalValue(token, defaultIndex)]),
+      ),
+    ]),
+  ),
   type: Object.fromEntries(
-    typeRoles.map(({ role, def, style }) => [
+    typeRoles.map(({ role, style, alias, textTransform }) => [
       role,
       {
-        fontFamily: source.type.families.sans,
+        fontFamily: formatFamily(resolvedRaw(style.fontFamily, defaultIndex)),
         fontSize: style.fontSize,
         fontWeight: style.fontWeight,
         lineHeight: style.lineHeight,
-        textTransform: def.textTransform ?? "none",
-        source: def.from,
-        alias: def.alias,
+        textTransform,
+        source: style.name,
+        alias,
       },
     ]),
   ),
 };
 
 const sysTsFile = [
-  `// ${SYS_HEADER}`,
+  `// ${HEADER(`tokens/sys.tokens.json y el tema tokens/themes/${manifest.id}`)}`,
   `export const sys = ${JSON.stringify(sysTs, null, 2)} as const;`,
   "",
   "export type CnSysColor = keyof typeof sys.color.light;",
   "export type CnSysTypeRole = keyof typeof sys.type;",
   "export type CnThemeMode = keyof typeof sys.color;",
   "",
-  `export const sysVar = (name: string): string => \`var(${SYS}\${name})\`;`,
+  "export const sysVar = (name: string): string => `var(--cn-sys-${name})`;",
   "",
   "export const typeAlias: Record<string, CnSysTypeRole> = Object.fromEntries(",
   "  Object.entries(sys.type).flatMap(([role, def]) =>",
@@ -203,11 +228,8 @@ const sysTsFile = [
   "",
 ].join("\n");
 
-await writeFile(
-  resolve(root, "src/styles/tokens.sys.css"),
-  [...lightLines, ...darkLines].join("\n"),
-);
+await writeFile(resolve(root, "src/styles/tokens.sys.css"), sysCss.join("\n"));
 await writeFile(resolve(root, "src/tokens/sys.ts"), sysTsFile);
 console.log(
-  `Capa sys: ${Object.keys(sys.color).length} roles de color (claro + oscuro), ${typeRoles.length} roles de texto -> src/styles/tokens.sys.css, src/tokens/sys.ts`,
+  `Capa sys: ${colorRoles(manifest.defaultMode).length} roles de color (${manifest.modes.join(" + ")}), ${typeRoles.length} roles de texto -> src/styles/tokens.sys.css, src/tokens/sys.ts`,
 );

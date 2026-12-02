@@ -1,4 +1,4 @@
-// Archivo generado por scripts/build-tokens.mjs desde tokens/sys.tokens.json. No editar a mano.
+// Archivo generado por scripts/build-tokens.mjs desde tokens/sys.tokens.json y el tema tokens/themes/canek. No editar a mano.
 export const sys = {
   color: {
     light: {

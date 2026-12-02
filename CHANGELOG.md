@@ -19,6 +19,14 @@ incluir cambios incompatibles; se marcan como **Cambios de comportamiento**.
   repositorio decide), política de cambio y excepción y registro de excepciones. Prueba de gobierno
   `governance.test.ts` (un solo aprobador por actividad, ADR completos e indexados, excepciones con
   motivo, responsable, revisión y plan).
+- Contratos de tokens (DS-TOK-001) y temas (DS-THM-001): la fuente de tokens pasa al formato
+  DTCG 2025.10 (`tokens/core.tokens.json`, `tokens/sys.tokens.json` y el tema
+  `tokens/themes/canek/` con su manifiesto `theme.json` y un archivo por modo), con esquemas
+  ejecutables en `schemas/` y validación semántica en `scripts/tokens/`. `npm run tokens` falla si
+  el contrato no se cumple. Prueba de gobierno `tokens-contract.test.ts`. Las variables
+  `--cn-ref-*`/`--cn-sys-*` y los objetos `ref`/`sys` no cambian (se quitó
+  `--cn-ref-elevation-module-icon`, una sombra sin color que no se usaba; usa
+  `--cn-ref-elevation-module-<color>`). ADR-003.
 - `CnDocCard`: tarjeta de documento con tipo por mime/extensión, miniatura, metadatos, estado,
   etiquetas, versión, acciones (ver, descargar, compartir, menú), selección, progreso de carga y error;
   vista previa de imágenes, video, audio y PDF.

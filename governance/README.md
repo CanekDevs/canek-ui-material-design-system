@@ -24,15 +24,17 @@ en TypeScript, por sí solo, no basta.
 
 | Id         | Contrato    | Dónde vive hoy                                                   | Estado    |
 | ---------- | ----------- | ---------------------------------------------------------------- | --------- |
-| DS-TOK-001 | Tokens      | `tokens/*.json`, `src/styles/tokens.css`, `src/tokens/`          | Parcial   |
-| DS-THM-001 | Temas       | Claro y oscuro por `data-cn-theme`                               | Parcial   |
+| DS-TOK-001 | Tokens      | `tokens/*.tokens.json` (DTCG) + `schemas/tokens.schema.json`     | Vigente   |
+| DS-THM-001 | Temas       | `tokens/themes/<id>/theme.json` + `schemas/theme.schema.json`    | Vigente   |
 | DS-CMP-001 | Componentes | `src/catalog/` + tipos `<Nombre>Props` + pruebas de cada carpeta | Parcial   |
 | DS-UXP-001 | Patrones UX | —                                                                | Pendiente |
 | DS-AI-001  | IA          | [`AGENTS.md`](../AGENTS.md)                                      | Parcial   |
 | DS-PRD-001 | Producto    | —                                                                | Pendiente |
 
+"Vigente" quiere decir que tiene esquema y validador, y que el build falla si no se cumple.
 "Parcial" quiere decir que la pieza existe pero aún no tiene esquema ni validador propio. Cada
-contrato que se complete se anota aquí y se registra con su ADR.
+contrato que se complete se anota aquí y se registra con su ADR (tokens y temas:
+[ADR-003](./adr/ADR-003-tokens-dtcg-y-manifiesto-de-tema.md)).
 
 ## Puertas de calidad
 
