@@ -14,6 +14,11 @@ incluir cambios incompatibles; se marcan como **Cambios de comportamiento**.
   (`[data-cn-theme="dark"]`) y 15 roles de texto. `npm run tokens` los regenera; se exportan `ref`,
   `refVar`, `sys`, `sysVar` y `typeAlias`, y `styles.css` los incluye. Pruebas de contraste AA para
   cada par texto/fondo de la capa `sys`.
+- Gobierno del sistema de diseño en `governance/`: manifiesto, fronteras y niveles de
+  personalización, matriz RACI, ADR-001 (arquitectura híbrida), ADR-002 (el diseño explora, el
+  repositorio decide), política de cambio y excepción y registro de excepciones. Prueba de gobierno
+  `governance.test.ts` (un solo aprobador por actividad, ADR completos e indexados, excepciones con
+  motivo, responsable, revisión y plan).
 - `CnDocCard`: tarjeta de documento con tipo por mime/extensión, miniatura, metadatos, estado,
   etiquetas, versión, acciones (ver, descargar, compartir, menú), selección, progreso de carga y error;
   vista previa de imágenes, video, audio y PDF.
