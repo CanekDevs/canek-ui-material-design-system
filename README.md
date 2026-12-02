@@ -1201,12 +1201,13 @@ canek-ui-design-system/
 │   └── pull_request_template.md   # definición de terminado
 ├── .storybook/                    # Storybook 8 (preview con CanekThemeProvider y tokens)
 ├── docs/                          # GENERADO por npm run docs:catalog: catalog.json, ROADMAP.md, governance/
+├── governance/                    # A MANO: manifiesto, fronteras, RACI, ADR, política de cambio, excepciones
 ├── scripts/
 │   ├── new-component.mjs          # andamiaje: npm run new:component -- CnNombre --category <cat>
 │   ├── docs-catalog.mjs           # regenera README (catálogo), docs/catalog.json y docs/ROADMAP.md
 │   └── copy-css.mjs               # copia tokens.css a dist/ después del build
 ├── src/
-│   ├── __governance__/            # pruebas de gobierno: estructura, exports, colores, catálogo, docs
+│   ├── __governance__/            # pruebas de gobierno: estructura, exports, colores, catálogo, docs, governance/
 │   ├── catalog/
 │   │   ├── entries/*.ts           # "Para qué sirve / Cuándo NO usarlo / Relación con vecinos"
 │   │   ├── roadmap.ts             # componentes planeados (genera docs/ROADMAP.md)
