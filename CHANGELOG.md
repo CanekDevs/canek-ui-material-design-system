@@ -27,6 +27,10 @@ incluir cambios incompatibles; se marcan como **Cambios de comportamiento**.
   `--cn-ref-*`/`--cn-sys-*` y los objetos `ref`/`sys` no cambian (se quitó
   `--cn-ref-elevation-module-icon`, una sombra sin color que no se usaba; usa
   `--cn-ref-elevation-module-<color>`). ADR-003.
+- Contrato de componente (DS-CMP-001), piloto con `CnButton`, `CnTextField` y `CnDataTable`:
+  anatomía, todas las props propias, estados, eventos, teclado, foco, accesibilidad y ejemplos en
+  `src/catalog/contracts/`. Prueba de gobierno `component-contract.test.ts`: falla con una prop sin
+  documentar o inventada. ADR-004.
 - `CnDocCard`: tarjeta de documento con tipo por mime/extensión, miniatura, metadatos, estado,
   etiquetas, versión, acciones (ver, descargar, compartir, menú), selección, progreso de carga y error;
   vista previa de imágenes, video, audio y PDF.

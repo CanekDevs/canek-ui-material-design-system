@@ -11,6 +11,7 @@ que deja de valer pasa a estado `reemplazado` y enlaza la que la sustituye.
 | [ADR-001](./ADR-001-arquitectura-hibrida.md)             | Arquitectura híbrida                     | propuesto |
 | [ADR-002](./ADR-002-diseno-explora-repo-decide.md)       | El diseño explora, el repositorio decide | propuesto |
 | [ADR-003](./ADR-003-tokens-dtcg-y-manifiesto-de-tema.md) | Tokens en DTCG y manifiesto de tema      | propuesto |
+| [ADR-004](./ADR-004-contrato-de-componente.md)           | Contrato de componente                   | propuesto |
 
 ## Cómo escribir uno
 

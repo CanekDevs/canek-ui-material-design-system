@@ -75,6 +75,15 @@ backticks) y `neighbors` (relación con vecinos). Las historias toman su descrip
 `catalogDocs("CnX")`; el README, `docs/catalog.json` y `docs/ROADMAP.md` se generan con
 `npm run docs:catalog`. Nunca dupliques esos textos en las historias.
 
+### Contratos de componente
+
+Algunos componentes tienen además un **contrato** (DS-CMP-001) en
+`src/catalog/contracts/CnX.contract.ts`: anatomía, todas sus props propias con descripción y valor
+por defecto, estados, eventos, teclado, foco, accesibilidad y ejemplos correcto/incorrecto.
+`component-contract.test.ts` lo compara con el tipo `CnXProps` del código: **si agregas, quitas o
+renombras una prop de un componente con contrato, actualiza el contrato** o la prueba falla. Piloto:
+`CnButton`, `CnTextField`, `CnDataTable`.
+
 ## Regla de utilidad primero
 
 Crear un componente es la última opción. Antes, responde por escrito (en el PR o en el issue):
@@ -141,16 +150,17 @@ qué haría. Después, la lista completa (la misma que la plantilla de PR):
 
 ### Pruebas de gobierno (`src/__governance__`)
 
-| Archivo                   | Regla                                                                                                                                                                                           |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `forbidden-terms.test.ts` | Ningún archivo versionado menciona sistemas externos ni prefijos ajenos.                                                                                                                        |
-| `catalog.test.ts`         | Cada carpeta tiene entrada de catálogo con las tres secciones y cada historia usa `catalogDocs`.                                                                                                |
-| `structure.test.ts`       | Cada carpeta tiene `index.ts`, `*Skeleton.tsx`, `*.test.tsx`, `*.stories.tsx` y su componente acepta `skeleton` (excepciones justificadas en el archivo).                                       |
-| `exports.test.ts`         | Lo que exporta cada carpeta llega a su entrada pública; `package.json#exports` = entradas de Vite; la entrada principal no arrastra tiptap ni `@mui/x-charts`.                                  |
-| `colors.test.ts`          | Trinquete de hex sin token: ningún archivo puede subir su conteo de `hardcoded-colors.baseline.json`; archivos nuevos, cero.                                                                    |
-| `catalog-docs.test.ts`    | README, `docs/catalog.json` y `docs/ROADMAP.md` al día; la hoja de ruta no repite componentes existentes y sus dependencias existen.                                                            |
-| `tokens-contract.test.ts` | `tokens/` cumple DS-TOK-001 y DS-THM-001: esquema, tipos, alias que existen y del mismo tipo, sin ciclos, hex = componentes, tema compatible con el núcleo y con los mismos roles en cada modo. |
-| `governance.test.ts`      | `governance/` completo: cada actividad RACI con un solo aprobador, ADR con campos, secciones e índice, y excepciones con motivo, responsable, revisión y plan.                                  |
+| Archivo                      | Regla                                                                                                                                                                                           |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `forbidden-terms.test.ts`    | Ningún archivo versionado menciona sistemas externos ni prefijos ajenos.                                                                                                                        |
+| `catalog.test.ts`            | Cada carpeta tiene entrada de catálogo con las tres secciones y cada historia usa `catalogDocs`.                                                                                                |
+| `structure.test.ts`          | Cada carpeta tiene `index.ts`, `*Skeleton.tsx`, `*.test.tsx`, `*.stories.tsx` y su componente acepta `skeleton` (excepciones justificadas en el archivo).                                       |
+| `exports.test.ts`            | Lo que exporta cada carpeta llega a su entrada pública; `package.json#exports` = entradas de Vite; la entrada principal no arrastra tiptap ni `@mui/x-charts`.                                  |
+| `colors.test.ts`             | Trinquete de hex sin token: ningún archivo puede subir su conteo de `hardcoded-colors.baseline.json`; archivos nuevos, cero.                                                                    |
+| `catalog-docs.test.ts`       | README, `docs/catalog.json` y `docs/ROADMAP.md` al día; la hoja de ruta no repite componentes existentes y sus dependencias existen.                                                            |
+| `component-contract.test.ts` | Cada contrato de `src/catalog/contracts` coincide con el código: ni props sin documentar ni inventadas, eventos completos, estados obligatorios, teclado, foco y accesibilidad.                 |
+| `tokens-contract.test.ts`    | `tokens/` cumple DS-TOK-001 y DS-THM-001: esquema, tipos, alias que existen y del mismo tipo, sin ciclos, hex = componentes, tema compatible con el núcleo y con los mismos roles en cada modo. |
+| `governance.test.ts`         | `governance/` completo: cada actividad RACI con un solo aprobador, ADR con campos, secciones e índice, y excepciones con motivo, responsable, revisión y plan.                                  |
 
 Si una regla de gobierno estorba, no la apagues: agrega una excepción con su motivo en el mismo
 archivo, regístrala en `governance/excepciones/registro.json` y explícala en el PR.
